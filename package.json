@@ -14,7 +14,7 @@
     "content:seed": "node scripts/seed-firestore.mjs",
     "content:export": "node scripts/export-firestore.mjs",
     "admin:grant": "node scripts/set-admin-claim.mjs",
-    "test": "node --test tests/"
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

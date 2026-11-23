@@ -1,0 +1,76 @@
+# Builds the site from Firestore and deploys it to Firebase Hosting.
+# Started by the admin's Publish button (publishSite function -> repository_dispatch), or by hand from the Actions tab.
+# Setup (once): docs/SETUP.md, "GitHub Actions".
+name: Publish site
+
+on:
+  repository_dispatch:
+    types: [publish-site]
+  workflow_dispatch:
+
+# one publish at a time; a second press waits for the first instead of racing it
+concurrency:
+  group: publish-site
+  cancel-in-progress: false
+
+permissions:
+  contents: write     # commit the published content snapshot
+  id-token: write     # Workload Identity Federation: no service-account key stored in GitHub
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+      PUBLISH_ID: ${{ github.event.client_payload.publishId }}
+      PUBLIC_FIREBASE_API_KEY: ${{ vars.PUBLIC_FIREBASE_API_KEY }}
+      PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ vars.PUBLIC_FIREBASE_AUTH_DOMAIN }}
+      PUBLIC_FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+      PUBLIC_FIREBASE_STORAGE_BUCKET: ${{ vars.PUBLIC_FIREBASE_STORAGE_BUCKET }}
+      PUBLIC_FIREBASE_APP_ID: ${{ vars.PUBLIC_FIREBASE_APP_ID }}
+      PUBLIC_RECAPTCHA_SITE_KEY: ${{ vars.PUBLIC_RECAPTCHA_SITE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - name: Mark the publish as building
+        run: node scripts/report-publish.mjs building
+
+      - name: Build from Firestore
+        run: npm run build
+        env:
+          CONTENT_SOURCE: firestore   # a failed read stops here; the live site is untouched
+
+      - name: Deploy to Firebase Hosting
+        run: npx --yes firebase-tools@latest deploy --only hosting --project "$FIREBASE_PROJECT_ID" --non-interactive
+
+      - name: Mark the publish as live
+        run: node scripts/report-publish.mjs live
+
+      - name: Commit the published content (history and rollback)
+        continue-on-error: true   # the site is already live; a failed snapshot commit must not report the publish as failed
+        run: |
+          node scripts/export-firestore.mjs content/site-content.json
+          if ! git diff --quiet -- content/site-content.json; then
+            git config user.name "manidhay-publish"
+            git config user.email "publish@users.noreply.github.com"
+            git add content/site-content.json
+            git commit -m "Published content ($(date -u +%Y-%m-%dT%H:%MZ))"
+            git push
+          fi
+
+      - name: Mark the publish as failed
+        if: failure()
+        run: node scripts/report-publish.mjs failed

@@ -1,0 +1,78 @@
+{
+  "hosting": {
+    "public": "dist",
+    "cleanUrls": true,
+    "trailingSlash": false,
+    "ignore": ["firebase.json", "**/.*"],
+    "redirects": [
+      { "source": "/about-us{,/**}", "destination": "/about", "type": 301 },
+      { "source": "/contact-us{,/**}", "destination": "/contact", "type": 301 },
+      { "source": "/projects/**", "destination": "/projects", "type": 301 },
+      { "source": "/services/**", "destination": "/services", "type": 301 },
+      { "source": "/blog{,/**}", "destination": "/", "type": 301 },
+      { "source": "/podcasts{,/**}", "destination": "/", "type": 301 },
+      { "source": "/wp-admin{,/**}", "destination": "/", "type": 301 },
+      { "source": "/wp-content/**", "destination": "/", "type": 301 },
+      { "source": "/index", "destination": "/", "type": 301 },
+      { "source": "/kn/index", "destination": "/kn", "type": 301 }
+    ],
+    "rewrites": [
+      { "source": "/api/enquiry", "function": { "functionId": "submitEnquiry", "region": "asia-south1" } },
+      { "source": "/admin{,/**}", "destination": "/admin.html" }
+    ],
+    "headers": [
+      {
+        "source": "**",
+        "headers": [
+          { "key": "X-Content-Type-Options", "value": "nosniff" },
+          { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+          { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+          { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        ]
+      },
+      {
+        "source": "**/*.html",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }]
+      },
+      {
+        "source": "/_astro/**",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      },
+      {
+        "source": "/@(models|draco)/**",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
+      },
+      {
+        "source": "/admin{,/**}",
+        "headers": [
+          { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+          { "key": "Cache-Control", "value": "no-store" }
+        ]
+      }
+    ]
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "runtime": "nodejs22",
+      "ignore": ["node_modules", ".git", "*.log", "test"]
+    }
+  ],
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json",
+    "location": "asia-south1"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "emulators": {
+    "auth": { "port": 9099 },
+    "firestore": { "port": 8080 },
+    "functions": { "port": 5001 },
+    "storage": { "port": 9199 },
+    "hosting": { "port": 5000 },
+    "ui": { "enabled": true }
+  }
+}

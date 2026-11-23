@@ -1,0 +1,20 @@
+rules_version = '2';
+
+// Uploaded images. Only admins can upload, only images, at most 8 MB (the admin resizes to WebP first, so real
+// uploads are far smaller). Admins can read them for previews; the public site serves its own optimised copies
+// made at build time, so there is no public read.
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+    match /uploads/{allPaths=**} {
+      allow read: if isAdmin();
+      allow write: if isAdmin()
+        && request.resource.size < 8 * 1024 * 1024
+        && request.resource.contentType.matches('image/(webp|jpeg|png|avif)');
+      allow delete: if isAdmin();
+    }
+    match /{allPaths=**} { allow read, write: if false; }
+  }
+}
