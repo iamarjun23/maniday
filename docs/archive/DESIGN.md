@@ -1,3 +1,6 @@
+> **Archived (24 Nov 2026).** Written for the earlier static site and its older Hoysala-temple design; parts are out of date.
+> Current setup: `docs/SETUP.md`. Current decisions: `docs/MIGRATION-ASTRO-FIREBASE.md`.
+
 # Manidhay: design notes
 
 > **Update, 19 Nov 2026:** `index.html` now follows a "modern living" reference layout:

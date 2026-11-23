@@ -1,7 +1,21 @@
 # Manidhay: migration plan to Astro + Firebase
 
-**Status:** planning document only. Nothing in this plan has been built yet.
-**Written:** 24 Nov 2026, after a read-through of every page, `css/styles.css`, `js/main.js`, `js/projects.js`, `admin/index.html`, the `live/` copy and the two older docs.
+**Status:** built on branch `migrate/astro-firebase` (24 Nov 2026). Not yet connected to a Firebase project or deployed; `docs/SETUP.md` lists the steps that need the client's accounts.
+**Written:** 24 Nov 2026, after a read-through of every page, `css/styles.css`, `js/main.js`, `js/projects.js`, `admin/index.html`, the `live/` copy and the two older docs. The old files now live in `archive/static-site/`.
+
+### What changed from this plan while building it
+
+| Plan said | Built instead | Why |
+|---|---|---|
+| Admin forms written per page (§6) | One form builder that reads each document's shape (`src/admin/form.ts`); `src/admin/fields.ts` only adds labels, dropdowns and limits | Every field is editable with no per-page form code, including fields added later |
+| `revisions` collection, last 20 per document (§6.2) | Each publish commits the live content to `content/site-content.json`; `npm run content:seed -- <file>` restores any of them | Full history for free in git, no extra code in the admin |
+| Media library with "used by" (§6.1) | Photo picker on each field: resized to WebP in the browser, uploaded to Storage | Nobody needs the library yet |
+| Rate-limit enquiries by IP (§9) | Honeypot, server validation, App Check when a reCAPTCHA key is set | Rate limiting needs stored state; traffic does not justify it |
+| Email through the Trigger Email extension (§9) | `nodemailer` over SMTP from the function (Gmail app password or Resend) | One secret, no extension to install |
+| Poster image for the 3D hero (§7.2) | The headline is real HTML and paints at once; the 3D loads after page load, only on capable devices | The text is the largest element, so no poster is needed for LCP |
+| Wheel hijack replaced or dropped (§7.2) | Dropped; CSS `scroll-snap` still gives one section per screen | Natural scrolling for keyboards, trackpads and screen readers |
+| Sports car from the three.js CDN | Removed; the model's own car drives home | Unknown licence and 2 MB more |
+| (not in the plan) | Kannada: every text field has an optional Kannada version; `/kn` pages build when switched on in Site settings | Client asked for it |
 
 **Goal.** A landing site that renders fast, where every part of every page can be edited by the client from an admin panel, running on Firebase as the client asked.
 
@@ -180,7 +194,7 @@ manidhay/
 
 ## 4. Content model (Firestore)
 
-Principle: **the layout stays fixed, every piece of content is editable.** The client edits text, images, links, lists and can hide an optional section. He cannot break the design. (A free-form page builder is deliberately out of scope.)
+Principle: **the layout stays fixed, every piece of content is editable.** The client edits text, images, links, lists and can hide an optional section. The client cannot break the design. (A free-form page builder is deliberately out of scope.)
 
 ### 4.1 Collections
 

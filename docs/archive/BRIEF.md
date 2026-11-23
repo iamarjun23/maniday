@@ -1,3 +1,6 @@
+> **Archived (24 Nov 2026).** Written for the earlier static site and its older Hoysala-temple design; parts are out of date.
+> Current setup: `docs/SETUP.md`. Current decisions: `docs/MIGRATION-ASTRO-FIREBASE.md`.
+
 # Manidhay redesign: section-by-section brief
 
 This brief maps every piece of content on the live WordPress site (www.manidhay.com, audited 19 Nov 2026) onto the one-page redesign in `index.html`. The visual system (the Hoysala temple wall, palette, type and motion) lives in [DESIGN.md](DESIGN.md); this file covers **what goes in each section and what is still missing**.
