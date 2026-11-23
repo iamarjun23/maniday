@@ -1,0 +1,19 @@
+---
+// Inner-page hero: heading, lead and the big outlined page word ("Projects") behind them.
+import RichText from './RichText.astro';
+import type { Text } from '../lib/types';
+import { tr, type Locale } from '../lib/i18n';
+
+interface Props { locale: Locale; heading: Text; lead: Text; word: Text }
+const { locale, heading, lead, word } = Astro.props;
+const w = tr(word, locale);
+---
+<section class="page-hero">
+  <div class="panel">
+    <div class="ph-text">
+      <RichText as="h1" text={heading} locale={locale} />
+      <p class="lead">{tr(lead, locale)}</p>
+    </div>
+    <div class="ph-word" aria-hidden="true"><span><b>{w.slice(0, 1)}</b>{w.slice(1)}</span></div>
+  </div>
+</section>

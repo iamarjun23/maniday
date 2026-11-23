@@ -1,0 +1,30 @@
+---
+// The two-column section opener: eyebrow (or numbered chapter label) and heading on the left, intro and link on the right.
+import RichText from './RichText.astro';
+import Icon from './Icon.astro';
+import type { Text } from '../lib/types';
+import { tr, href, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  heading: Text;
+  intro?: Text;
+  eyebrow?: Text;
+  /** numbered chapter label instead of an eyebrow, e.g. { n: '02', label } */
+  chapter?: { n: string; label: Text };
+  link?: { label: Text; href: string };
+}
+const { locale, heading, intro, eyebrow, chapter, link } = Astro.props;
+---
+<div class="head" data-r>
+  <div>
+    {chapter ? <span class="chap"><b>{chapter.n}</b>{tr(chapter.label, locale)}</span> : eyebrow && <p class="eyebrow">{tr(eyebrow, locale)}</p>}
+    <RichText as="h2" text={heading} locale={locale} words />
+  </div>
+  {link ? (
+    <div>
+      {intro && <p>{tr(intro, locale)}</p>}
+      <a class="link" href={href(link.href, locale)}>{tr(link.label, locale)} <Icon name="r" /></a>
+    </div>
+  ) : intro && <p>{tr(intro, locale)}</p>}
+</div>

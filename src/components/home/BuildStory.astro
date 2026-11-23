@@ -1,0 +1,50 @@
+---
+// "Bhoomi puja to griha pravesha": a pinned 3D stage builds the home while the process cards scroll past.
+// The cards are plain HTML; the scene and the card deck motion come from src/scripts/home-scenes.js.
+import RichText from '../RichText.astro';
+import Icon from '../Icon.astro';
+import type { PageDoc, ProcessStep } from '../../lib/types';
+import { tr, ui, href, type Locale } from '../../lib/i18n';
+
+interface Props { block: PageDoc['story']; steps: ProcessStep[]; locale: Locale }
+const { block: b, steps, locale } = Astro.props;
+const t = ui(locale);
+const total = String(steps.length).padStart(2, '0');
+---
+<section class="story" id="story" aria-labelledby="story-h">
+  <div class="story-intro sec" style="padding-bottom:clamp(24px,calc(4*var(--vw)),48px)">
+    <p class="eyebrow">{tr(b.eyebrow, locale)}</p>
+    <RichText as="h2" id="story-h" text={b.heading} locale={locale} words />
+    <p>{tr(b.intro, locale)}</p>
+    <span class="hint" aria-hidden="true"><i></i>{t('scroll')}</span>
+  </div>
+  <div class="story-grid" id="storyGrid">
+   <div class="story-pin">
+    <div class="story-stage">
+      <div class="story-frame">
+        <canvas id="build" role="img" aria-label={tr(b.sceneDescription, locale)}></canvas>
+        <p class="story-now" aria-hidden="true"><span class="story-num" id="storyNum">01</span><span><small>{t('stepOf')} {total}</small><b id="storyLabel">{tr(steps[0]?.title, locale)}</b></span></p>
+        <ol class="story-rail glass" aria-hidden="true">{steps.map(s => <li>{tr(s.railLabel, locale)}</li>)}</ol>
+      </div>
+    </div>
+    <ol class="story-steps">
+      {steps.map((s, i) => (
+        <li class="story-step" data-title={tr(s.title, locale)}>
+          <article class="story-card">
+            <div class="top-line"><span class="sq soft"><Icon name={s.icon} /></span><span class="tag">{tr(s.tag, locale)}</span><span class="n">{s.number}<small>/{total}</small></span></div>
+            <h3>{tr(s.title, locale)}</h3>
+            <p>{tr(s.summary, locale)}</p>
+            {s.checklist.length > 0 && <ul>{s.checklist.map(c => <li><Icon name="ok" />{tr(c, locale)}</li>)}</ul>}
+            {s.decoration === 'stamp' && <span class="stamp"><Icon name="seal" />{tr(s.decorationLabel, locale)}</span>}
+            {s.decoration === 'tranche' && <><div class="tranche" aria-hidden="true"><i></i><i></i><i></i><i></i></div><small aria-hidden="true"><span>{tr(s.decorationLabel, locale)}</span></small></>}
+            {s.decoration === 'keys' && <span class="keys" aria-hidden="true"><Icon name="key" class="i" /></span>}
+            {i < steps.length - 1
+              ? <p class="next">{t('next')}<b>{tr(steps[i + 1].title, locale)}</b></p>
+              : <div class="ctas"><a class="btn btn-or" href={href(b.ctaHref, locale)}>{tr(b.ctaLabel, locale)}</a></div>}
+          </article>
+        </li>
+      ))}
+    </ol>
+   </div>
+  </div>
+</section>

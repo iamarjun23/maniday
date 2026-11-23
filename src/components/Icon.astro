@@ -1,0 +1,6 @@
+---
+// A line icon from IconSprite.astro. Decorative by default (hidden from screen readers).
+interface Props { name: string; class?: string }
+const { name, class: cls = 'i' } = Astro.props;
+---
+<svg class={cls} aria-hidden="true"><use href={`#i-${name}`} /></svg>

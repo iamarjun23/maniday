@@ -1,0 +1,92 @@
+---
+// Every page: <head> (SEO, share tags, hreflang, structured data), header, mobile drawer, bottom dock and footer.
+import '../styles/global.css';
+import IconSprite from '../components/IconSprite.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import MobileDrawer from '../components/MobileDrawer.astro';
+import BottomDock from '../components/BottomDock.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import type { SiteContent, Seo } from '../lib/types';
+import { tr, ui, href, switchLocale, type Locale } from '../lib/i18n';
+
+interface Props {
+  content: SiteContent;
+  locale: Locale;
+  seo: Seo;
+  /** The page's own path without the language prefix, e.g. "/services". Marks the current nav link. */
+  path: string;
+  shareImage?: string;
+}
+const { content, locale, seo, path, shareImage } = Astro.props;
+const site = content.settings.site;
+const t = ui(locale);
+const title = tr(seo.title, locale);
+const description = tr(seo.description, locale);
+const origin = site.seo.siteUrl.replace(/\/$/, '');
+const canonical = origin + (href(path, locale) === '/' ? '/' : href(path, locale));
+const kannada = site.languages.kannadaEnabled;
+const alternates = kannada ? [['en', switchLocale(path, 'en')], ['kn', switchLocale(path, 'kn')]] : [];
+const ogImage = shareImage ? new URL(shareImage, origin).href : undefined;
+
+const sameAs = [site.social.facebook, site.social.instagram, site.social.youtube].filter(Boolean);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: site.legalName,
+  url: origin + '/',
+  description: site.seo.businessDescription,
+  areaServed: site.seo.areaServed,
+  foundingDate: site.seo.foundingDate,
+  telephone: site.phone,
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress', streetAddress: site.seo.streetAddress, addressLocality: site.seo.locality,
+    postalCode: site.seo.postalCode, addressRegion: site.seo.region, addressCountry: site.seo.country,
+  },
+  ...(sameAs.length ? { sameAs } : {}),
+};
+const ann = site.announcement;
+---
+<!doctype html>
+<html lang={locale}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F1E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0A" media="(prefers-color-scheme: dark)">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+{alternates.map(([lang, p]) => <link rel="alternate" hreflang={lang} href={origin + (p === '/' ? '/' : p)}>)}
+{kannada && <link rel="alternate" hreflang="x-default" href={origin + (switchLocale(path, 'en') === '/' ? '/' : switchLocale(path, 'en'))}>}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={site.legalName}>
+<meta property="og:title" content={tr(seo.shareTitle, locale) || title}>
+<meta property="og:description" content={tr(seo.shareDescription, locale) || description}>
+<meta property="og:url" content={canonical}>
+<meta property="og:locale" content={locale === 'kn' ? 'kn_IN' : 'en_IN'}>
+{ogImage && <meta property="og:image" content={ogImage}>}
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script is:inline>document.documentElement.classList.add('js');try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+<slot name="head" />
+</head>
+<body>
+<IconSprite />
+<a class="skip" href="#main">{t('skip')}</a>
+{ann.enabled && tr(ann.text, locale) && (
+  <p class="announce">{ann.href ? <a href={href(ann.href, locale)}>{tr(ann.text, locale)}</a> : tr(ann.text, locale)}</p>
+)}
+<SiteHeader content={content} locale={locale} path={path} />
+<MobileDrawer content={content} locale={locale} path={path} />
+<main id="main">
+  <slot />
+</main>
+<SiteFooter content={content} locale={locale} />
+<BottomDock content={content} locale={locale} path={path} />
+<script>
+  import '../scripts/site.ts';
+</script>
+<slot name="scripts" />
+</body>
+</html>

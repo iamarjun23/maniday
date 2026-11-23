@@ -1,0 +1,113 @@
+/* 9. HOME HERO (3D street scene) ========================================== */
+/* The scene is a dusk street in both themes, so the panel carries its own dark tokens. Text waits for the camera:
+   "built" when it pulls back from the door, "open" at the end. */
+
+.hero-panel{
+  --ink:#F4EFE6;--ink-2:#D8D1C5;--muted:#A29B91;--soft:#A29B91;--line:rgba(244,239,230,.14);--line-2:rgba(244,239,230,.22);
+  --accent:#EDB655;--accent-2:#F2C26E;--accent-3:#D99F3A;--accent-ink:#EDB655;--on-accent:#14110E;
+}
+.hero{padding:var(--gut)}
+.hero-panel{position:relative;height:clamp(720px,calc(calc(100*var(--svh)) - 2*var(--gut)),940px);border-radius:var(--r-lg);overflow:hidden;background:#1A1612;color:var(--ink)}
+#house{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s var(--ease)}
+#house.ready{opacity:1}
+.hero [data-at]{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.hero-panel.built [data-at="built"],.hero-panel.open [data-at]{opacity:1;transform:none}
+.hero .m{display:block;overflow:hidden;padding-bottom:.08em;margin:0}
+/* The panel ships with .built and .open already set, so the headline is visible on first paint (it is the page's
+   largest text) and rises in with CSS alone; the 3D scene fades in behind it once it has loaded. */
+.hero .m>span{display:block;animation:hero-rise 1.3s var(--ease) both calc(var(--i,0) * 160ms)}
+@keyframes hero-rise{from{transform:translateY(110%)}}
+
+/* your plot -> your keys, joined by a dashed journey line over the house */
+.hero-head{position:absolute;z-index:2;left:clamp(16px,calc(5*var(--vw)),72px);right:clamp(16px,calc(5*var(--vw)),72px);top:calc(84px + calc(6*var(--vh)));display:flex;align-items:flex-start;gap:28px;pointer-events:none}
+.hero .blk{flex:none}
+.hero .blk.right{text-align:right}
+.hero .kick{display:block;min-height:1.1em;margin:0 0 6px;font-size:.7rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
+.hero .big{display:block;font:500 clamp(3rem,calc(6.2*var(--vw)),6.6rem)/.95 var(--f);letter-spacing:-.045em;color:var(--ink)}
+.hero .big em{font-style:italic;font-weight:300;color:var(--muted);letter-spacing:-.03em}
+.hero .dim{display:flex;align-items:center;gap:10px;height:12px;margin:16px 0 0;border-left:1px solid var(--accent);border-right:1px solid var(--accent);
+  font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+.hero .dim::before,.hero .dim::after{content:"";flex:1;height:1px;background:rgba(237,182,85,.5)}
+.hero .journey{flex:1;position:relative;height:1px;margin-top:calc(1.1em + 6px + clamp(1.43rem,calc(2.95*var(--vw)),3.13rem));
+  background:repeating-linear-gradient(90deg,rgba(237,182,85,.65) 0 6px,transparent 6px 12px)}
+.hero .journey::after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:1px solid var(--accent);border-right:1px solid var(--accent);transform:rotate(45deg)}
+.hero .journey p{position:absolute;left:50%;bottom:14px;margin:0;transform:translateX(-50%);white-space:nowrap;font-size:.95rem;font-weight:500;color:var(--ink)}
+.hero .journey em{color:var(--muted)}
+.hero .journey i{position:absolute;top:-3px;left:0;width:7px;height:7px;background:var(--accent);animation:travel 5.5s var(--ease) infinite}
+@keyframes travel{0%{left:0;opacity:0}12%,88%{opacity:1}100%{left:calc(100% - 7px);opacity:0}}
+
+/* callouts pinned to the model (positioned by the hero script) */
+.hero .pins{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero-panel:not(.pinned) .pins{display:none}
+.hero .leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hero .leaders path{fill:none;stroke:rgba(237,182,85,.9);stroke-width:1}
+.hero .leaders .dot{fill:var(--accent)}
+.hero .leaders .ring{fill:none;stroke:var(--accent);transform-box:fill-box;transform-origin:center;animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{from{transform:scale(.7);opacity:1}to{transform:scale(2.6);opacity:0}}
+.hero .pin{position:absolute;left:0;top:0;white-space:nowrap;font-size:.8rem;font-weight:500;color:var(--ink);background:rgba(16,13,10,.82);
+  border:1px solid rgba(237,182,85,.4);padding:6px 11px;will-change:transform}
+
+/* bottom: scroll cue on the left, one square call to action on the right */
+.hero .scroll{position:absolute;z-index:2;left:clamp(16px,calc(5*var(--vw)),72px);bottom:calc(5*var(--vh));display:flex;align-items:center;gap:14px;font-size:.78rem;letter-spacing:.06em;color:var(--ink-2);text-decoration:none}
+.hero .scroll i{position:relative;width:1px;height:46px;overflow:hidden;background:var(--line)}
+.hero .scroll i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--accent);animation:drip 2.2s var(--ease) infinite}
+@keyframes drip{to{top:100%}}
+.hero .go{position:absolute;z-index:2;right:clamp(16px,calc(5*var(--vw)),72px);bottom:calc(5*var(--vh));display:flex;text-decoration:none}
+.hero .go span{background:var(--accent);color:var(--on-accent);padding:14px 24px;font-weight:600;font-size:1rem;line-height:1.2}
+.hero .go small{display:block;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;opacity:.65;margin-bottom:3px}
+.hero .go b{width:58px;display:grid;place-items:center;border:1px solid var(--accent);color:var(--accent);font-size:1.2rem;font-weight:400;transition:background-color var(--t),color var(--t)}
+.hero .go:hover b{background:var(--accent);color:var(--on-accent)}
+
+@media (max-width:860px){
+  .hero-head{flex-direction:column;gap:2px;top:calc(84px + calc(2*var(--vh)))}
+  .hero .journey,.hero .pins,.hero .scroll,.hero .dim,.hero .blk.right .kick{display:none}
+  .hero .blk.right{text-align:left}
+  .hero .go{left:16px;right:16px;bottom:16px}
+  .hero .go span{flex:1}
+}
+
+/* --- "What we do" bento (home): photo tiles for the big services, plain tiles for the rest --- */
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(230px,auto);gap:var(--s4)}
+.bt{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:var(--s5);padding:clamp(20px,calc(2.2*var(--vw)),28px);border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-1);color:var(--ink);text-decoration:none;isolation:isolate;transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+.bt:hover{transform:translateY(-5px);box-shadow:var(--sh-2)}
+.bt:focus-visible{outline:2px solid var(--accent-2);outline-offset:3px}
+.bt-big{grid-column:span 2;grid-row:span 2}
+.bt-all{grid-column:span 2;background:var(--panel-dark);border-color:transparent;color:var(--on-panel);flex-direction:row;align-items:flex-end}
+.bt h3{font-size:clamp(1.2rem,calc(1.6*var(--vw)),1.4rem);letter-spacing:-.02em;line-height:1.2}
+.bt-big h3{font-size:clamp(1.8rem,calc(3*var(--vw)),2.6rem)}
+.bt p{color:var(--muted);font-size:.93rem;line-height:1.55;margin-top:6px}
+.bt-n{display:block;font-size:.75rem;font-weight:600;letter-spacing:.14em;color:var(--muted);margin-bottom:8px}
+.bt ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.bt li{padding:5px 11px;border-radius:var(--r-pill);background:var(--accent-soft);color:var(--accent-ink);font-size:.8rem;font-weight:500;line-height:1.3}
+.bt-go{position:absolute;top:clamp(16px,calc(2*var(--vw)),22px);right:clamp(16px,calc(2*var(--vw)),22px);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--surface-2);color:var(--ink);transition:transform var(--t) var(--ease),background-color var(--t),color var(--t)}
+.bt:hover .bt-go{transform:rotate(45deg);background:var(--accent);color:var(--on-accent)}
+.bt-all h3{color:var(--on-panel);font-size:clamp(1.4rem,calc(2.2*var(--vw)),1.9rem)}
+.bt-all em{color:var(--on-panel-m)}
+.bt-all p{color:var(--on-panel-m)}
+.bt-all .btn{flex:none}
+/* photo tiles: image fills the tile, text sits on a dark scrim, the list slides up on hover */
+.bt-photo{justify-content:flex-end;color:#FBF6EF;border-color:transparent;background:#2A2622}
+.bt-photo img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.bt-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(30,24,19,.88) 0%,rgba(30,24,19,.45) 45%,rgba(30,24,19,.05) 75%)}
+.bt-photo:hover img{transform:scale(1.06)}
+.bt-photo h3{color:#FBF6EF}
+.bt-photo p,.bt-photo .bt-n{color:rgba(251,246,239,.78)}
+.bt-photo li{background:rgba(251,246,239,.16);color:#FBF6EF;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.bt-photo .bt-go{background:rgba(251,246,239,.9);color:#2A2622}
+@media (hover:hover){
+  .bt-photo ul{max-height:0;opacity:0;margin-top:0;overflow:hidden;transition:max-height .5s var(--ease),opacity .4s,margin-top .4s}
+  .bt-photo:hover ul,.bt-photo:focus-visible ul{max-height:160px;opacity:1;margin-top:12px}
+}
+@media (hover:none){.bt-photo::after{background:linear-gradient(to top,rgba(30,24,19,.92) 0%,rgba(30,24,19,.7) 50%,rgba(30,24,19,.1) 85%)}}
+@media (max-width:1000px){
+  .bento{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bt-big{grid-row:span 1;min-height:340px}
+}
+@media (max-width:560px){
+  .bento{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+  .bt,.bt-big,.bt-all{grid-column:auto}
+  .bt{min-height:200px}
+  .bt-photo{min-height:300px}
+  .bt-big{min-height:440px}
+  .bt-all{flex-direction:column;align-items:flex-start}
+}

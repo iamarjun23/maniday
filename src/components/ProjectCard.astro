@@ -1,0 +1,17 @@
+---
+// A project photo with its tag (Building / Compound wall / Under construction) and caption.
+// data-type feeds the filter on the projects page.
+import Photo from './Photo.astro';
+import type { Project, PageDoc } from '../lib/types';
+import { tr, type Locale } from '../lib/i18n';
+
+interface Props { project: Project; tags: PageDoc['tags']; locale: Locale; layout?: 'normal' | 'wide' | 'big' }
+const { project: p, tags, locale, layout = p.layout } = Astro.props;
+const types = [p.type, p.ongoing && 'ongoing'].filter(Boolean).join(' ');
+const sizes = layout === 'normal' ? '(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 25vw' : '(max-width: 560px) 100vw, 50vw';
+---
+<figure class:list={['proj', layout !== 'normal' && layout]} data-type={types}>
+  <Photo photo={p.photo} locale={locale} sizes={sizes} />
+  <span class:list={['tagc glass', p.ongoing && 'live']}>{tr(p.ongoing ? tags.ongoing : tags[p.type], locale)}</span>
+  <figcaption class="glass"><b>{tr(p.name, locale)}</b><span>{tr(p.place, locale)}</span></figcaption>
+</figure>

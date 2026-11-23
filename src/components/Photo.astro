@@ -1,0 +1,36 @@
+---
+// Every content photo: resized to several widths, served as WebP from our own domain, with width and height set
+// so nothing jumps while it loads. Below-the-fold photos load lazily; pass priority for the one above the fold.
+import { Image } from 'astro:assets';
+import type { Photo } from '../lib/types';
+import { imageProps } from '../lib/images';
+import { tr, type Locale } from '../lib/i18n';
+
+interface Props {
+  photo: Photo;
+  locale: Locale;
+  /** CSS sizes hint, e.g. "(max-width: 900px) 100vw, 50vw" */
+  sizes?: string;
+  widths?: number[];
+  priority?: boolean;
+  /** decorative=true drops the alt text (the photo repeats something said in words next to it) */
+  decorative?: boolean;
+  class?: string;
+}
+const { photo, locale, sizes = '(max-width: 900px) 100vw, 50vw', widths = [480, 800, 1200, 1600], priority = false, decorative = false, class: cls } = Astro.props;
+const props = imageProps(photo);
+const max = 'width' in props ? props.width : (props.src as { width: number }).width;
+const usable = widths.filter(w => w <= max);
+---
+<Image
+  {...props}
+  alt={decorative ? '' : tr(photo.alt, locale)}
+  widths={usable.length ? usable : [max]}
+  sizes={sizes}
+  format="webp"
+  quality={78}
+  class={cls}
+  loading={priority ? 'eager' : 'lazy'}
+  decoding="async"
+  fetchpriority={priority ? 'high' : undefined}
+/>

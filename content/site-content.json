@@ -1,0 +1,675 @@
+{
+  "settings": {
+    "site": {
+      "brandName": "Manidhay",
+      "legalName": "Manidhay Business Services",
+      "phone": "+919986470846",
+      "phoneDisplay": "+91 99864 70846",
+      "whatsapp": "",
+      "whatsappDisplay": "",
+      "email": "info@manidhay.com",
+      "offices": [
+        { "label": { "en": "Head office" }, "address": { "en": "Raghavendra Swamy Math Building, Basavanahalli, Chikmagalur 577101" }, "mapQuery": "Raghavendra Swamy Math Building Basavanahalli Chikmagalur 577101" },
+        { "label": { "en": "Branch" }, "address": { "en": "Bangalore" }, "mapQuery": "" }
+      ],
+      "social": {
+        "facebook": "https://www.facebook.com/ManidhayBusinessServices",
+        "instagram": "https://www.instagram.com/manidhay",
+        "youtube": ""
+      },
+      "nav": [
+        { "label": { "en": "Home", "kn": "ಮುಖಪುಟ" }, "href": "/" },
+        { "label": { "en": "Services", "kn": "ಸೇವೆಗಳು" }, "href": "/services" },
+        { "label": { "en": "Projects", "kn": "ಯೋಜನೆಗಳು" }, "href": "/projects" },
+        { "label": { "en": "Academy", "kn": "ಅಕಾಡೆಮಿ" }, "href": "/academy" },
+        { "label": { "en": "About", "kn": "ನಮ್ಮ ಬಗ್ಗೆ" }, "href": "/about" }
+      ],
+      "quoteCta": { "label": { "en": "Get a quote", "kn": "ದರ ಕೇಳಿ" }, "shortLabel": { "en": "Quote", "kn": "ದರ" }, "href": "/contact" },
+      "footer": {
+        "blurb": { "en": "Civil engineering services and training from one team in Karnataka. Head office: Basavanahalli, Chikmagalur 577101. Branch in Bangalore." },
+        "servicesTitle": { "en": "Services", "kn": "ಸೇವೆಗಳು" },
+        "companyTitle": { "en": "Company", "kn": "ಸಂಸ್ಥೆ" },
+        "contactTitle": { "en": "Contact", "kn": "ಸಂಪರ್ಕ" },
+        "companyLinks": [
+          { "label": { "en": "About us", "kn": "ನಮ್ಮ ಬಗ್ಗೆ" }, "href": "/about" },
+          { "label": { "en": "Projects", "kn": "ಯೋಜನೆಗಳು" }, "href": "/projects" },
+          { "label": { "en": "Academy", "kn": "ಅಕಾಡೆಮಿ" }, "href": "/academy" },
+          { "label": { "en": "Contact", "kn": "ಸಂಪರ್ಕಿಸಿ" }, "href": "/contact" }
+        ],
+        "copyright": { "en": "Manidhay Business Services. All rights reserved." }
+      },
+      "announcement": { "enabled": false, "text": { "en": "" }, "href": "" },
+      "seo": {
+        "siteUrl": "https://www.manidhay.com",
+        "foundingDate": "2018",
+        "areaServed": "Karnataka, India",
+        "businessDescription": "Civil engineering services: engineering design, architecture, government approvals, loans, construction, readymade concrete walls, education and training.",
+        "streetAddress": "Raghavendra Swamy Math Building, Basavanahalli",
+        "locality": "Chikmagalur",
+        "postalCode": "577101",
+        "region": "Karnataka",
+        "country": "IN"
+      },
+      "languages": { "kannadaEnabled": false }
+    }
+  },
+
+  "pages": {
+    "home": {
+      "seo": {
+        "title": { "en": "Manidhay Business Services | Civil Engineering, Construction & Academy, Karnataka" },
+        "description": { "en": "Design, government approvals, loans, construction and readymade compound walls from one team in Karnataka, plus practical courses at the Manidhay Academy." },
+        "shareTitle": { "en": "Manidhay Business Services: from plot to keys" },
+        "shareDescription": { "en": "Seven building services from one team in Karnataka, and an academy for engineers and homeowners." }
+      },
+      "hero": {
+        "kicker": { "en": "Civil engineering · Karnataka" },
+        "headlineStart": { "en": "Your *plot.*" },
+        "headlineEnd": { "en": "Your *keys.*" },
+        "summary": { "en": "Your keys. Everything in between, handled by one team." },
+        "startCaption": { "en": "Where we start" },
+        "finishCaption": { "en": "Where we finish" },
+        "journey": { "en": "Everything in between, *one team.*" },
+        "pinLabels": [{ "en": "Design" }, { "en": "Construction" }, { "en": "Compound walls" }],
+        "scrollLabel": { "en": "Scroll to see how we build" },
+        "ctaKicker": { "en": "Start here" },
+        "ctaLabel": { "en": "Book a site visit" },
+        "ctaHref": "/contact",
+        "sceneDescription": { "en": "3D model of a modern home being built on its plot. A car drives in and parks, the front door opens and the rooms light up." }
+      },
+      "whyOneTeam": {
+        "eyebrow": { "en": "Why one team" },
+        "heading": { "en": "Six people to manage, *or one team*" },
+        "intro": { "en": "It is common for a family to chase an architect, a structural designer, a licensing agent, an engineer and an interior designer, then try to make them work together. We bring every one of them under one roof." },
+        "withoutCaption": { "en": "Without us" },
+        "withCaption": { "en": "With Manidhay" },
+        "recentsTitle": { "en": "Recents" },
+        "missedLabel": { "en": "Missed call" },
+        "missedCalls": [
+          { "initials": "Ar", "name": { "en": "Architect" }, "badge": "3", "time": { "en": "10:02" } },
+          { "initials": "SD", "name": { "en": "Structural designer" }, "badge": "", "time": { "en": "09:47" } },
+          { "initials": "Ag", "name": { "en": "Approvals agent" }, "badge": "2", "time": { "en": "Yesterday" } },
+          { "initials": "Ln", "name": { "en": "Loan consultant" }, "badge": "", "time": { "en": "Yesterday" } },
+          { "initials": "Co", "name": { "en": "Contractor" }, "badge": "4", "time": { "en": "Mon" } },
+          { "initials": "ID", "name": { "en": "Interior designer" }, "badge": "", "time": { "en": "Sun" } }
+        ],
+        "callSummary": { "en": "Outgoing · 4 min" },
+        "callTime": { "en": "10:05" },
+        "messages": [
+          { "en": "Drawings are with the structural engineer. Approval file goes in on Monday." },
+          { "en": "Bank valuation booked. We'll meet them at site." }
+        ],
+        "centreText": { "en": "Every specialist, one phone number. We make the calls so you don't have to." }
+      },
+      "story": {
+        "eyebrow": { "en": "How we work" },
+        "heading": { "en": "Bhoomi puja *to* griha pravesha" },
+        "intro": { "en": "Every home begins with a bhoomi puja and ends with a housewarming. Scroll to watch one come together, step by step, the way we deliver it." },
+        "scrollHint": { "en": "Scroll" },
+        "ctaLabel": { "en": "Start your home" },
+        "ctaHref": "/contact?service=complete",
+        "sceneDescription": { "en": "3D model of a home that is built step by step as you scroll" }
+      },
+      "services": {
+        "eyebrow": { "en": "What we do" },
+        "heading": { "en": "Seven services, *one roof*" },
+        "intro": { "en": "Choose one service from us, or hand us the whole project. Each one is run by the same team that would build your home." },
+        "linkLabel": { "en": "See every service in detail" },
+        "wholeProjectHeading": { "en": "Or hand us the *whole* project." },
+        "wholeProjectText": { "en": "All seven, plot to keys, with one team and one phone number." },
+        "wholeProjectButton": { "en": "Get a quote" },
+        "wholeProjectHref": "/contact?service=complete"
+      },
+      "projects": {
+        "eyebrow": { "en": "Our projects" },
+        "heading": { "en": "Built *with* care" },
+        "intro": { "en": "Temples, resorts, homestays, schools and boundaries across Chikmagalur, Kodagu and Bangalore." },
+        "linkLabel": { "en": "See all projects" }
+      },
+      "academy": {
+        "visible": true,
+        "eyebrow": { "en": "Manidhay Academy" },
+        "heading": { "en": "Learn from *real* sites" },
+        "intro": { "en": "Practical courses built from our own projects. You learn with the same drawings, estimates and approval files our engineers use every day." },
+        "ticks": [
+          { "en": "Live classes with practising engineers" },
+          { "en": "Guided visits to active sites" },
+          { "en": "For students, engineers and homeowners" },
+          { "en": "Certificate on completion" }
+        ],
+        "flagshipLabel": { "en": "Flagship" },
+        "durationLabel": { "en": "Duration" },
+        "coursesLabel": { "en": "Courses" },
+        "coursesValue": { "en": "{count} shorter courses" },
+        "buttonLabel": { "en": "Explore the Academy" }
+      },
+      "cta": {
+        "heading": { "en": "Let's build it *together*" },
+        "text": { "en": "Tell us about your plot or your project. We will call you back and walk you through the next step." },
+        "primaryLabel": { "en": "Request a call back" },
+        "primaryHref": "/contact"
+      }
+    },
+
+    "services": {
+      "seo": {
+        "title": { "en": "Services | Manidhay Business Services" },
+        "description": { "en": "Engineering design, architecture, government approvals, loans, construction, readymade compound walls and training, from one team in Karnataka." }
+      },
+      "intro": {
+        "eyebrow": { "en": "What we do" },
+        "heading": { "en": "Seven services, *one roof*" },
+        "lead": { "en": "Scroll down. Each service stacks on the last, in the order a project needs them." }
+      },
+      "process": {
+        "eyebrow": { "en": "How we work" },
+        "heading": { "en": "Bhoomi puja *to*\ngriha pravesha" },
+        "intro": { "en": "When you hand us the whole project, we stay with you on every step between the first puja and the housewarming." }
+      },
+      "cta": {
+        "heading": { "en": "Not sure where *to start?*" },
+        "text": { "en": "Tell us about your plot and what you have in mind. We will tell you which services you need, and which you don't." },
+        "primaryLabel": { "en": "Request a call back" },
+        "primaryHref": "/contact?service=complete"
+      }
+    },
+
+    "projects": {
+      "seo": {
+        "title": { "en": "Projects | Manidhay Business Services" },
+        "description": { "en": "Temples, resorts, homestays, schools and readymade compound walls built by Manidhay across Chikmagalur, Kodagu and Bangalore." }
+      },
+      "hero": {
+        "heading": { "en": "Built *with* care" },
+        "lead": { "en": "Temples, resorts, homestays, schools and boundaries across Chikmagalur, Kodagu and Bangalore. Every photo here is a Manidhay site." },
+        "word": { "en": "Projects" }
+      },
+      "filters": {
+        "groupLabel": { "en": "Filter projects" },
+        "all": { "en": "All projects" },
+        "building": { "en": "Buildings" },
+        "wall": { "en": "Compound walls" },
+        "ongoing": { "en": "Under construction" }
+      },
+      "tags": {
+        "building": { "en": "Building" },
+        "wall": { "en": "Compound wall" },
+        "ongoing": { "en": "Under construction" }
+      },
+      "cta": {
+        "heading": { "en": "Your project *could be next*" },
+        "text": { "en": "Homes, commercial buildings or a boundary wall: tell us what you are planning and where." },
+        "primaryLabel": { "en": "Request a call back" },
+        "primaryHref": "/contact",
+        "secondaryLabel": { "en": "See our services" },
+        "secondaryHref": "/services"
+      }
+    },
+
+    "academy": {
+      "seo": {
+        "title": { "en": "Academy | Manidhay Business Services" },
+        "description": { "en": "Practical civil engineering courses from the Manidhay Academy, taught by the engineers who run our sites." }
+      },
+      "hero": {
+        "eyebrow": { "en": "Manidhay Academy" },
+        "heading": { "en": "Learn to build *from the people who build*" },
+        "lead": { "en": "Practical civil engineering courses taught by our own engineers, with real drawings, real estimates and visits to live Manidhay sites." },
+        "primaryLabel": { "en": "Browse courses" },
+        "secondaryLabel": { "en": "12-week programme" },
+        "facts": [
+          { "value": { "en": "6" }, "label": { "en": "courses" } },
+          { "value": { "en": "2–12" }, "label": { "en": "weeks long" } },
+          { "value": { "en": "Weekends" }, "label": { "en": "live classes" } },
+          { "value": { "en": "Live sites" }, "label": { "en": "guided visits" } }
+        ],
+        "mainPhoto": { "src": "projects/compound-wall-st-marys-school-chikmagalur.jpg", "alt": { "en": "St. Mary's School, a Manidhay project in Chikmagalur" } },
+        "secondPhoto": { "src": "projects/commercial-building-tc-palya-bangalore.jpg", "alt": { "en": "" } },
+        "batchLabel": { "en": "Next batch" },
+        "batchDate": { "en": "January 2027" },
+        "batchNote": { "en": "20 seats · weekends" },
+        "taughtBy": { "en": "Taught by our engineers" }
+      },
+      "flagship": {
+        "visible": true,
+        "chapter": { "en": "Flagship programme" },
+        "badge": { "en": "Flagship · 12 weeks" },
+        "title": { "en": "The Site-Ready *Engineer*" },
+        "description": { "en": "Follow one building from plot to handover, the way we deliver it. You finish with a portfolio of real project work and a certificate." },
+        "duration": { "en": "12 weeks" },
+        "steps": [
+          { "title": { "en": "Plan" }, "detail": { "en": "plot and bylaws" }, "weeks": { "en": "Wk 1–2" } },
+          { "title": { "en": "Structure" }, "detail": { "en": "frame and footings" }, "weeks": { "en": "Wk 3–5" } },
+          { "title": { "en": "Estimate" }, "detail": { "en": "BOQ and costing" }, "weeks": { "en": "Wk 6–8" } },
+          { "title": { "en": "Approve" }, "detail": { "en": "sanction file" }, "weeks": { "en": "Wk 9–10" } },
+          { "title": { "en": "Build" }, "detail": { "en": "site visits and handover" }, "weeks": { "en": "Wk 11–12" } }
+        ],
+        "price": { "en": "₹24,999" },
+        "priceNote": { "en": "Full programme · EMI available" },
+        "homePriceNote": { "en": "Flagship programme, EMI available" },
+        "primaryLabel": { "en": "Reserve a seat" },
+        "secondaryLabel": { "en": "Get the syllabus" },
+        "photo": { "src": "projects/vistara-county-resort-chikmagalur.jpg", "alt": { "en": "Vistara County Resort, a Manidhay project in Chikmagalur" } }
+      },
+      "courses": {
+        "chapter": { "en": "Short courses" },
+        "heading": { "en": "Pick a course, *start this month*" },
+        "intro": { "en": "Tap any course to see what you will learn, who teaches it and what it costs." },
+        "tabsLabel": { "en": "Show courses for" },
+        "tabs": {
+          "all": { "en": "All courses" },
+          "students": { "en": "Students & graduates" },
+          "engineers": { "en": "Practising engineers" },
+          "homeowners": { "en": "Homeowners" }
+        },
+        "viewLabel": { "en": "View course" },
+        "withLabel": { "en": "with" },
+        "learnHeading": { "en": "What you will learn" },
+        "forLabel": { "en": "For" },
+        "durationLabel": { "en": "Duration" },
+        "formatLabel": { "en": "Format" },
+        "instructorSuffix": { "en": "your instructor" },
+        "enrolLabel": { "en": "Enrol now" },
+        "callLabel": { "en": "Call to ask" }
+      },
+      "team": {
+        "chapter": { "en": "Your instructors" },
+        "heading": { "en": "Taught by the people *who run our sites*" },
+        "intro": { "en": "No full-time lecturers. Every class is led by an engineer who is designing, costing or building a real project that week." }
+      },
+      "how": {
+        "chapter": { "en": "How you learn" },
+        "heading": { "en": "Class, site, *portfolio*" },
+        "intro": { "en": "Every course follows the same rhythm, so you learn it, see it and then do it yourself." },
+        "items": [
+          { "key": { "en": "Step 1" }, "title": { "en": "Learn from real drawings" }, "text": { "en": "Live weekend classes using plans, structural drawings and BOQs from our projects." }, "photo": { "src": "projects/residence-mudigere.jpg", "alt": { "en": "" } } },
+          { "key": { "en": "Step 2" }, "title": { "en": "Walk a live site" }, "text": { "en": "Visit an active Manidhay project and see the drawing become a building." }, "photo": { "src": "projects/mahalakshmi-temple-chikmagalur.jpg", "alt": { "en": "" } } },
+          { "key": { "en": "Step 3" }, "title": { "en": "Leave with a portfolio" }, "text": { "en": "Finish with project work you can show a client or an employer." }, "photo": { "src": "projects/aura-homestay-chikmagalur.jpg", "alt": { "en": "" } } }
+        ]
+      },
+      "closing": {
+        "chapter": { "en": "Talk to us" },
+        "heading": { "en": "Not sure which *course?*" },
+        "text": { "en": "Tell us where you are in your studies or career and we will suggest where to start." },
+        "primaryLabel": { "en": "Ask the Academy" },
+        "primaryHref": "/contact?service=academy",
+        "callPrefix": { "en": "Call" }
+      }
+    },
+
+    "about": {
+      "seo": {
+        "title": { "en": "About us | Manidhay Business Services" },
+        "description": { "en": "Manidhay began in 2018 in Chikmagalur. Meet the family firm and the team behind your build." }
+      },
+      "hero": {
+        "heading": { "en": "Rooted in *Chikmagalur*" },
+        "lead": { "en": "A family firm from the town where coffee was first grown in India, building across Karnataka with a young team and three decades of family experience in construction." },
+        "word": { "en": "About" }
+      },
+      "began": {
+        "chapter": { "en": "How it began" },
+        "heading": { "en": "Before the company, *there was a family on site*" },
+        "paragraphs": [
+          { "en": "Our family has been in construction for three decades. We grew up around sites and drawings, and we saw how hard building was for the families around us: an architect here, a structural designer there, a licensing agent, a bank, a contractor, and nobody joining it all up." },
+          { "en": "In 2018 we started Manidhay in Chikmagalur with one small service, readymade concrete walls. Clients kept asking us for more. So in 2019 we brought every wing of civil engineering into one team." }
+        ],
+        "pullQuote": { "en": "We didn't want to be one more name on your list. We wanted to be the one you call." },
+        "beats": [
+          { "year": { "en": "30+ years" }, "title": { "en": "A family in building" }, "text": { "en": "Three decades in construction, long before Manidhay had a name." }, "icon": "user" },
+          { "year": { "en": "2018" }, "title": { "en": "One wall in Chikmagalur" }, "text": { "en": "Manidhay begins with readymade concrete wall panels." }, "icon": "wall" },
+          { "year": { "en": "2019" }, "title": { "en": "One team for everything" }, "text": { "en": "Design, architecture, approvals, loans and construction join the walls." }, "icon": "design" },
+          { "year": { "en": "Today" }, "title": { "en": "Eight people, two offices" }, "text": { "en": "A head office in Chikmagalur and a branch in Bangalore." }, "icon": "pin" }
+        ]
+      },
+      "people": {
+        "chapter": { "en": "The people" },
+        "heading": { "en": "None of us is as smart *as all of us*" },
+        "intro": { "en": "Eight people now carry that promise. Here they are, in the order you'll meet them on your project." },
+        "groups": [
+          { "id": "leadership", "title": { "en": "Running the show" } },
+          { "id": "design-finance", "title": { "en": "Drawing it and paying for it" } },
+          { "id": "services", "title": { "en": "Inside the walls" } },
+          { "id": "site", "title": { "en": "On site, every day" } }
+        ]
+      },
+      "promises": {
+        "chapter": { "en": "How we work with you" },
+        "heading": { "en": "Your time *is money*" },
+        "intro": { "en": "A young, energetic team that keeps you informed and explains every step." },
+        "items": [
+          { "title": { "en": "On schedule" }, "text": { "en": "Each service is delivered on time to keep your project moving." } },
+          { "title": { "en": "Updates online" }, "text": { "en": "Most meetings happen online, so you don't travel to site for every question." } },
+          { "title": { "en": "Engineering made simple" }, "text": { "en": "We explain the why behind each step, so you understand what you are paying for." } }
+        ]
+      },
+      "closing": {
+        "chapter": { "en": "What we work by" },
+        "quote": { "en": "Work performed with higher knowledge or skill, capacity or ambition, usually brings a correspondingly higher reward." },
+        "quoteAuthor": { "en": "Sir M. Visvesvaraya" },
+        "quoteNote": { "en": "engineer from Karnataka and the father of Indian engineering" },
+        "heading": { "en": "The next chapter *is yours*" },
+        "text": { "en": "Visit our head office in Basavanahalli, Chikmagalur, or our branch in Bangalore. Or set up an online meeting with the team." },
+        "primaryLabel": { "en": "Meet the team" },
+        "primaryHref": "/contact",
+        "callPrefix": { "en": "Call" }
+      }
+    },
+
+    "contact": {
+      "seo": {
+        "title": { "en": "Contact | Manidhay Business Services" },
+        "description": { "en": "Call, WhatsApp or request a call back from Manidhay Business Services in Chikmagalur and Bangalore." }
+      },
+      "hero": {
+        "heading": { "en": "Let's build it *together*" },
+        "lead": { "en": "Tell us about your plot, your project or the course you are interested in. Leave your number and we will call you back." },
+        "word": { "en": "Contact" }
+      },
+      "details": {
+        "heading": { "en": "Contact details" },
+        "phoneLabel": { "en": "Phone" },
+        "whatsappLabel": { "en": "WhatsApp" },
+        "emailLabel": { "en": "Email" }
+      },
+      "map": {
+        "visible": true,
+        "title": { "en": "Map showing the Manidhay head office in Basavanahalli, Chikmagalur" },
+        "loadLabel": { "en": "Show the map" },
+        "openLabel": { "en": "Open in Google Maps" },
+        "note": { "en": "The map loads from Google when you ask for it." }
+      },
+      "form": {
+        "heading": { "en": "Request a call back" },
+        "nameLabel": { "en": "Your name" },
+        "phoneLabel": { "en": "Phone number" },
+        "emailLabel": { "en": "Email" },
+        "optional": { "en": "(optional)" },
+        "serviceLabel": { "en": "I need help with" },
+        "serviceOptions": [
+          { "value": "complete", "label": { "en": "Complete project (plot to keys)" } },
+          { "value": "design", "label": { "en": "Engineering design" } },
+          { "value": "architecture", "label": { "en": "Architecture" } },
+          { "value": "approvals", "label": { "en": "Government approvals" } },
+          { "value": "loans", "label": { "en": "Loans and finance" } },
+          { "value": "construction", "label": { "en": "Construction" } },
+          { "value": "walls", "label": { "en": "Readymade compound wall" } },
+          { "value": "academy", "label": { "en": "Academy course" } }
+        ],
+        "messageLabel": { "en": "Your message" },
+        "messagePlaceholder": { "en": "Plot location, size, or the course you are interested in" },
+        "submitLabel": { "en": "Request a call back" },
+        "sendingLabel": { "en": "Sending…" },
+        "thanks": { "en": "Dhanyavadagalu! We will call you back soon." },
+        "error": { "en": "Sorry, that didn't go through. Please call us instead." },
+        "privacyNote": { "en": "We use your number only to call you back about this enquiry." }
+      }
+    }
+  },
+
+  "services": [
+    {
+      "id": "design", "order": 1, "visible": true, "number": "01", "icon": "design",
+      "title": { "en": "Engineering design" }, "shortTitle": { "en": "Engineering design" },
+      "audience": { "en": "Homes, commercial buildings, institutions" },
+      "summary": { "en": "Structural design, analysis and working drawings, done to code and checked before anything is built." },
+      "checklist": [
+        { "en": "RCC structural design" }, { "en": "Steel structural design" }, { "en": "MEP: mechanical, electrical and plumbing layouts" },
+        { "en": "Fire fighting design" }, { "en": "Heating, ventilation and air conditioning (HVAC)" }, { "en": "RCC detailing" },
+        { "en": "Steel detailing" }, { "en": "Geotechnical investigation and soil testing" }
+      ],
+      "photo": { "src": "services/engineering-design-blueprint.jpg", "alt": { "en": "Close-up of a structural blueprint" } },
+      "photoCaption": { "en": "" },
+      "tone": "a",
+      "primaryButton": { "label": { "en": "Enquire about design" }, "href": "/contact?service=design" },
+      "secondaryButton": { "label": { "en": "" }, "href": "" },
+      "tile": {
+        "order": 2, "size": "normal", "summary": { "en": "" },
+        "tags": [{ "en": "RCC and steel design" }, { "en": "Detailing" }, { "en": "MEP, fire, HVAC" }, { "en": "Soil testing" }],
+        "photo": { "src": "projects/commercial-building-tc-palya-bangalore.jpg", "alt": { "en": "" } },
+        "href": ""
+      }
+    },
+    {
+      "id": "architecture", "order": 2, "visible": true, "number": "02", "icon": "arch",
+      "title": { "en": "Architecture" }, "shortTitle": { "en": "Architecture" },
+      "audience": { "en": "Families building a home" },
+      "summary": { "en": "Space planning, elevations, 3D views and interiors, designed around how your family lives and what your plot and the bylaws allow." },
+      "checklist": [
+        { "en": "Building planning" }, { "en": "Interior design" }, { "en": "3D visualisation" }, { "en": "Landscape design" }, { "en": "Residential layout planning" }
+      ],
+      "photo": { "src": "services/architecture-house-plan.jpg", "alt": { "en": "Hand pointing at a room on a house plan" } },
+      "photoCaption": { "en": "" },
+      "tone": "b",
+      "primaryButton": { "label": { "en": "Enquire about architecture" }, "href": "/contact?service=architecture" },
+      "secondaryButton": { "label": { "en": "" }, "href": "" },
+      "tile": {
+        "order": 3, "size": "normal", "summary": { "en": "" },
+        "tags": [{ "en": "Building planning" }, { "en": "Interiors" }, { "en": "3D views" }, { "en": "Landscape" }],
+        "photo": { "src": "projects/vistara-county-resort-chikmagalur.jpg", "alt": { "en": "" } },
+        "href": ""
+      }
+    },
+    {
+      "id": "approvals", "order": 3, "visible": true, "number": "03", "icon": "stamp",
+      "title": { "en": "Government approvals" }, "shortTitle": { "en": "Approvals" },
+      "audience": { "en": "Anyone who needs a sanction" },
+      "summary": { "en": "We know the offices and the paperwork. We prepare the drawings and documents, file them, and follow up until the approval is in your hands." },
+      "checklist": [{ "en": "Blueprint online approval" }, { "en": "PWD SR estimation" }, { "en": "Local body plan approvals" }],
+      "photo": { "src": "services/government-approvals-stamp.jpg", "alt": { "en": "Hands stamping an official document" } },
+      "photoCaption": { "en": "" },
+      "tone": "a",
+      "primaryButton": { "label": { "en": "Enquire about approvals" }, "href": "/contact?service=approvals" },
+      "secondaryButton": { "label": { "en": "" }, "href": "" },
+      "tile": {
+        "order": 5, "size": "normal", "summary": { "en": "" },
+        "tags": [{ "en": "Blueprint online approval" }, { "en": "PWD SR estimation" }, { "en": "Local body approvals" }],
+        "photo": { "src": "projects/aura-homestay-chikmagalur.jpg", "alt": { "en": "" } },
+        "href": ""
+      }
+    },
+    {
+      "id": "loans", "order": 4, "visible": true, "number": "04", "icon": "rupee",
+      "title": { "en": "Loans & finance" }, "shortTitle": { "en": "Loans & finance" },
+      "audience": { "en": "Home builders and buyers" },
+      "summary": { "en": "Help with construction and mortgage loans, and the estimates and valuation reports banks ask for, so funds are released in step with the work." },
+      "checklist": [{ "en": "Bank loan approvals for construction and mortgage" }, { "en": "Building estimation and valuation reports" }],
+      "photo": { "src": "services/loans-money-and-keys.jpg", "alt": { "en": "Money and house keys on a house plan" } },
+      "photoCaption": { "en": "" },
+      "tone": "c",
+      "primaryButton": { "label": { "en": "Enquire about loans" }, "href": "/contact?service=loans" },
+      "secondaryButton": { "label": { "en": "" }, "href": "" },
+      "tile": {
+        "order": 6, "size": "small", "summary": { "en": "Construction and mortgage loans, valuation reports." },
+        "tags": [],
+        "photo": { "src": "projects/mrf-showroom-chikmagalur.jpg", "alt": { "en": "" } },
+        "href": ""
+      }
+    },
+    {
+      "id": "construction", "order": 5, "visible": true, "number": "05", "icon": "crane",
+      "title": { "en": "Construction" }, "shortTitle": { "en": "Construction" },
+      "audience": { "en": "Homes, shops, schools, factories" },
+      "summary": { "en": "Residential, commercial, institutional and industrial buildings, supervised with quality checks at every stage from the foundation to the housewarming." },
+      "checklist": [
+        { "en": "RCC and steel building construction" }, { "en": "Layout development: roads, drains, water supply, power" }, { "en": "Low-cost housing inputs" },
+        { "en": "Renovation, retrofitting and rehabilitation" }, { "en": "Building estimation and BOQ preparation" }, { "en": "Project quality and site coordination" },
+        { "en": "Project management consultancy (PMC)" }
+      ],
+      "photo": { "src": "projects/residence-mudigere.jpg", "alt": { "en": "Residence, Mudigere" } },
+      "photoCaption": { "en": "Residence, Mudigere" },
+      "tone": "dark",
+      "primaryButton": { "label": { "en": "Enquire about construction" }, "href": "/contact?service=construction" },
+      "secondaryButton": { "label": { "en": "" }, "href": "" },
+      "tile": {
+        "order": 1, "size": "big", "summary": { "en": "Supervised building from foundation to handover." },
+        "tags": [{ "en": "Residential and commercial buildings" }, { "en": "Layout development" }, { "en": "Renovation and retrofitting" }, { "en": "Estimation and BOQ" }, { "en": "Project management" }],
+        "photo": { "src": "projects/residence-mudigere.jpg", "alt": { "en": "" } },
+        "href": ""
+      }
+    },
+    {
+      "id": "walls", "order": 6, "visible": true, "number": "06", "icon": "wall",
+      "title": { "en": "Readymade compound walls" }, "shortTitle": { "en": "Compound walls" },
+      "audience": { "en": "Where we started · 2018" },
+      "summary": { "en": "Posts go in first, then factory-made aerated concrete panels slide into the slots. Your plot is secured quickly, with a neat finish and very little work on site." },
+      "checklist": [
+        { "en": "Made off-site, cast under controlled conditions" }, { "en": "Quick to install, little work on site" }, { "en": "No plastering or curing" },
+        { "en": "For homes, schools, farms, godowns and factories" }
+      ],
+      "photo": { "src": "projects/compound-wall-sai-angels-school-chikmagalur.jpg", "alt": { "en": "Readymade concrete compound wall at Sai Angels School, Chikmagalur" } },
+      "photoCaption": { "en": "Sai Angels School, Chikmagalur" },
+      "tone": "b",
+      "primaryButton": { "label": { "en": "Get a wall quote" }, "href": "/contact?service=walls" },
+      "secondaryButton": { "label": { "en": "See wall projects" }, "href": "/projects?type=wall" },
+      "tile": {
+        "order": 4, "size": "normal", "summary": { "en": "" },
+        "tags": [{ "en": "Readymade concrete walls" }, { "en": "Design and installation" }],
+        "photo": { "src": "projects/compound-wall-vcnr-group-nelamangala.jpg", "alt": { "en": "" } },
+        "href": ""
+      }
+    },
+    {
+      "id": "training", "order": 7, "visible": true, "number": "07", "icon": "cap",
+      "title": { "en": "Education & training" }, "shortTitle": { "en": "Education & training" },
+      "audience": { "en": "Students, engineers, homeowners" },
+      "summary": { "en": "Practical teaching from the engineers who run our sites." },
+      "checklist": [
+        { "en": "Civil engineering software" }, { "en": "Estimation, BOQ and valuation to bank standards" }, { "en": "Site engineer training, basic and advanced" },
+        { "en": "Civil engineering subjects for Diploma, BE and M.Tech" }, { "en": "Material testing, including soil" }
+      ],
+      "photo": { "src": "services/education-students-whiteboard.jpg", "alt": { "en": "Students discussing at a whiteboard" } },
+      "photoCaption": { "en": "" },
+      "tone": "a",
+      "primaryButton": { "label": { "en": "Visit the Academy" }, "href": "/academy" },
+      "secondaryButton": { "label": { "en": "" }, "href": "" },
+      "tile": {
+        "order": 7, "size": "small", "summary": { "en": "Practical courses taught by our own engineers." },
+        "tags": [],
+        "photo": { "src": "projects/compound-wall-st-marys-school-chikmagalur.jpg", "alt": { "en": "" } },
+        "href": "/academy"
+      }
+    }
+  ],
+
+  "process": [
+    {
+      "id": "site", "order": 1, "visible": true, "number": "01", "tag": { "en": "Bhoomi" }, "title": { "en": "Site selection" }, "railLabel": { "en": "Site" }, "icon": "pin",
+      "summary": { "en": "Before you buy or build, we check that the plot can carry the home you have in mind." },
+      "shortSummary": { "en": "Plot feasibility, soil and zoning checks before you buy or build." },
+      "checklist": [{ "en": "Plot feasibility and zoning checks" }, { "en": "Soil testing and geotechnical investigation" }, { "en": "Setbacks and layout planning for your plot" }],
+      "decoration": "none", "decorationLabel": { "en": "" }
+    },
+    {
+      "id": "design", "order": 2, "visible": true, "number": "02", "tag": { "en": "Nakshe" }, "title": { "en": "Design" }, "railLabel": { "en": "Design" }, "icon": "arch",
+      "summary": { "en": "Architecture and structure are drawn together, so the plan you love is one that can be built, and is costed early." },
+      "shortSummary": { "en": "Architecture and structure drawn together and costed early." },
+      "checklist": [{ "en": "Building planning and 3D views" }, { "en": "RCC and steel structural design" }, { "en": "MEP, fire fighting and HVAC layouts" }, { "en": "Estimation and BOQ" }],
+      "decoration": "none", "decorationLabel": { "en": "" }
+    },
+    {
+      "id": "approvals", "order": 3, "visible": true, "number": "03", "tag": { "en": "Anumati" }, "title": { "en": "Approvals" }, "railLabel": { "en": "Approvals" }, "icon": "stamp",
+      "summary": { "en": "We prepare the drawings and documents, file them, and follow up until the approval is in your hands." },
+      "shortSummary": { "en": "Plan sanction and licences filed and followed up." },
+      "checklist": [{ "en": "Blueprint online approval" }, { "en": "Local body plan approvals" }, { "en": "PWD SR estimation" }],
+      "decoration": "stamp", "decorationLabel": { "en": "Approved" }
+    },
+    {
+      "id": "finance", "order": 4, "visible": true, "number": "04", "tag": { "en": "Saala" }, "title": { "en": "Finance" }, "railLabel": { "en": "Finance" }, "icon": "rupee",
+      "summary": { "en": "Construction and mortgage loans arranged, with the estimates and valuation reports banks ask for, so money is released in step with the work." },
+      "shortSummary": { "en": "Loans arranged and released in step with the work." },
+      "checklist": [{ "en": "Bank loan approvals for construction and mortgage" }, { "en": "Building estimation and valuation reports" }],
+      "decoration": "tranche", "decorationLabel": { "en": "Released in step with the work" }
+    },
+    {
+      "id": "construction", "order": 5, "visible": true, "number": "05", "tag": { "en": "Nirmana" }, "title": { "en": "Construction" }, "railLabel": { "en": "Build" }, "icon": "crane",
+      "summary": { "en": "Our engineers supervise the build with quality checks at every stage, and keep you updated in online meetings." },
+      "shortSummary": { "en": "Supervised building with quality checks at every stage." },
+      "checklist": [{ "en": "RCC and steel construction" }, { "en": "Project quality and site coordination" }, { "en": "Project management consultancy" }, { "en": "Progress updates without travelling to site" }],
+      "decoration": "none", "decorationLabel": { "en": "" }
+    },
+    {
+      "id": "handover", "order": 6, "visible": true, "number": "06", "tag": { "en": "Griha pravesha" }, "title": { "en": "Handover" }, "railLabel": { "en": "Handover" }, "icon": "key",
+      "summary": { "en": "Completion documents in order and the keys in your hand. The lights are on, and it is time for the housewarming." },
+      "shortSummary": { "en": "Completion documents and the keys to your home." },
+      "checklist": [],
+      "decoration": "keys", "decorationLabel": { "en": "" }
+    }
+  ],
+
+  "projects": [
+    { "id": "mahalakshmi-temple", "order": 1, "visible": true, "name": { "en": "Mahalakshmi Temple" }, "place": { "en": "Chikmagalur" }, "type": "building", "ongoing": false, "layout": "big", "photo": { "src": "projects/mahalakshmi-temple-chikmagalur.jpg", "alt": { "en": "Mahalakshmi Temple, Chikmagalur" } }, "home": { "featured": true, "order": 1, "layout": "big" } },
+    { "id": "vistara-county-resort", "order": 2, "visible": true, "name": { "en": "Vistara County Resort" }, "place": { "en": "Chikmagalur" }, "type": "building", "ongoing": false, "layout": "normal", "photo": { "src": "projects/vistara-county-resort-chikmagalur.jpg", "alt": { "en": "Vistara County Resort, Chikmagalur" } }, "home": { "featured": true, "order": 2, "layout": "wide" } },
+    { "id": "vcnr-group-wall", "order": 3, "visible": true, "name": { "en": "VCNR Group" }, "place": { "en": "Nelamangala, Bangalore" }, "type": "wall", "ongoing": false, "layout": "normal", "photo": { "src": "projects/compound-wall-vcnr-group-nelamangala.jpg", "alt": { "en": "Readymade concrete wall for VCNR Group, Nelamangala" } }, "home": { "featured": true, "order": 3, "layout": "wide" } },
+    { "id": "mrf-showroom", "order": 4, "visible": true, "name": { "en": "MRF Showroom" }, "place": { "en": "I G Road, Chikmagalur" }, "type": "building", "ongoing": true, "layout": "wide", "photo": { "src": "projects/mrf-showroom-chikmagalur.jpg", "alt": { "en": "MRF Showroom under construction on I G Road, Chikmagalur" } }, "home": { "featured": true, "order": 5, "layout": "normal" } },
+    { "id": "aura-homestay", "order": 5, "visible": true, "name": { "en": "Aura Homestay" }, "place": { "en": "Chikmagalur · 3,500 sq ft, 5 guest rooms" }, "type": "building", "ongoing": false, "layout": "wide", "photo": { "src": "projects/aura-homestay-chikmagalur.jpg", "alt": { "en": "Aura Homestay, Chikmagalur" } }, "home": { "featured": false, "order": 0, "layout": "normal" } },
+    { "id": "st-marys-school-wall", "order": 6, "visible": true, "name": { "en": "St Mary's School" }, "place": { "en": "Chikmagalur" }, "type": "wall", "ongoing": false, "layout": "normal", "photo": { "src": "projects/compound-wall-st-marys-school-chikmagalur.jpg", "alt": { "en": "Readymade concrete wall at St Mary's School, Chikmagalur" } }, "home": { "featured": false, "order": 0, "layout": "normal" } },
+    { "id": "madapura-godown-wall", "order": 7, "visible": true, "name": { "en": "Godown & labour shed" }, "place": { "en": "Madapura, Somwarpet" }, "type": "wall", "ongoing": false, "layout": "normal", "photo": { "src": "projects/compound-wall-madapura-somwarpet.jpg", "alt": { "en": "Readymade concrete wall, godown and labour shed at Madapura, Somwarpet" } }, "home": { "featured": false, "order": 0, "layout": "normal" } },
+    { "id": "mudigere-residence", "order": 8, "visible": true, "name": { "en": "Residence" }, "place": { "en": "Mudigere" }, "type": "building", "ongoing": true, "layout": "big", "photo": { "src": "projects/residence-mudigere.jpg", "alt": { "en": "Residence under construction in Mudigere" } }, "home": { "featured": true, "order": 4, "layout": "wide" } },
+    { "id": "hosur-wall", "order": 9, "visible": true, "name": { "en": "Hosur project" }, "place": { "en": "Hosur" }, "type": "wall", "ongoing": false, "layout": "normal", "photo": { "src": "projects/compound-wall-hosur.jpg", "alt": { "en": "Readymade concrete wall project in Hosur" } }, "home": { "featured": false, "order": 0, "layout": "normal" } },
+    { "id": "sai-angels-school-wall", "order": 10, "visible": true, "name": { "en": "Sai Angels School" }, "place": { "en": "Chikmagalur" }, "type": "wall", "ongoing": false, "layout": "normal", "photo": { "src": "projects/compound-wall-sai-angels-school-chikmagalur.jpg", "alt": { "en": "Readymade concrete wall at Sai Angels School, Chikmagalur" } }, "home": { "featured": false, "order": 0, "layout": "normal" } },
+    { "id": "tc-palya-commercial", "order": 11, "visible": true, "name": { "en": "Commercial building" }, "place": { "en": "T C Palya, Bangalore" }, "type": "building", "ongoing": true, "layout": "wide", "photo": { "src": "projects/commercial-building-tc-palya-bangalore.jpg", "alt": { "en": "Commercial building under construction at T C Palya, Bangalore" } }, "home": { "featured": true, "order": 6, "layout": "normal" } }
+  ],
+
+  "courses": [
+    {
+      "id": "residential-planning", "order": 1, "visible": true,
+      "title": { "en": "Residential planning: plot to plan" }, "summary": { "en": "Setbacks, bylaws and a home plan that works on site" },
+      "description": { "en": "Go from an empty plot to a home plan you could submit. You learn the bylaws, setbacks and space planning our architect uses on every house." },
+      "level": { "en": "Beginners" }, "audiences": ["students"], "duration": { "en": "6 weeks" }, "format": { "en": "Weekend classes" }, "fee": { "en": "₹7,999" },
+      "instructor": "sridevi", "photo": { "src": "projects/aura-homestay-chikmagalur.jpg", "alt": { "en": "" } },
+      "learn": [{ "en": "Read a site survey and plot sketch" }, { "en": "Apply setbacks and local bylaws" }, { "en": "Plan rooms, light and ventilation" }, { "en": "Draw a submission-ready plan" }]
+    },
+    {
+      "id": "structural-design", "order": 2, "visible": true,
+      "title": { "en": "Structural design for practising engineers" }, "summary": { "en": "Beams, columns, slabs and footings, detailed and checked" },
+      "description": { "en": "Design and detail the frame of a real building, then have it checked the way our technical head checks every structure before it is built." },
+      "level": { "en": "Engineers" }, "audiences": ["engineers"], "duration": { "en": "8 weeks" }, "format": { "en": "Weekend classes" }, "fee": { "en": "₹12,999" },
+      "instructor": "sri-rama-rao", "photo": { "src": "projects/commercial-building-tc-palya-bangalore.jpg", "alt": { "en": "" } },
+      "learn": [{ "en": "Load calculations to code" }, { "en": "Beam, column and slab design" }, { "en": "Footing design from soil reports" }, { "en": "Detailing and bar bending schedules" }]
+    },
+    {
+      "id": "estimation-boq", "order": 3, "visible": true,
+      "title": { "en": "Estimation, costing & BOQ" }, "summary": { "en": "Quantity take-offs, rate analysis and bank-standard valuation" },
+      "description": { "en": "Price a building line by line. You prepare the same BOQs and valuation reports banks ask us for before releasing a loan." },
+      "level": { "en": "All levels" }, "audiences": ["students", "engineers", "homeowners"], "duration": { "en": "4 weeks" }, "format": { "en": "Weekend classes" }, "fee": { "en": "₹5,999" },
+      "instructor": "raghavendra", "photo": { "src": "projects/mrf-showroom-chikmagalur.jpg", "alt": { "en": "" } },
+      "learn": [{ "en": "Quantity take-off from drawings" }, { "en": "Rate analysis with current prices" }, { "en": "Prepare a full BOQ" }, { "en": "Bank-standard valuation reports" }]
+    },
+    {
+      "id": "site-execution", "order": 4, "visible": true,
+      "title": { "en": "Site execution & quality control" }, "summary": { "en": "Sequencing, checklists, material tests and daily reports" },
+      "description": { "en": "Learn to run a site day to day: what to check, in what order, and how to record it. Includes visits to an active Manidhay site." },
+      "level": { "en": "Engineers" }, "audiences": ["students", "engineers"], "duration": { "en": "6 weeks" }, "format": { "en": "Weekend classes" }, "fee": { "en": "₹9,999" },
+      "instructor": "madhan", "photo": { "src": "projects/vistara-county-resort-chikmagalur.jpg", "alt": { "en": "" } },
+      "learn": [{ "en": "Plan the work sequence" }, { "en": "Quality checklists for each stage" }, { "en": "Material and soil tests" }, { "en": "Daily reports and site records" }]
+    },
+    {
+      "id": "approvals-licensing", "order": 5, "visible": true,
+      "title": { "en": "Approvals & building licensing" }, "summary": { "en": "Documents, drawings, fees and follow-ups at each step" },
+      "description": { "en": "Get through the approval process without guesswork. We walk through the documents, fees and follow-ups for each office." },
+      "level": { "en": "All levels" }, "audiences": ["students", "engineers", "homeowners"], "duration": { "en": "3 weeks" }, "format": { "en": "Weekend classes" }, "fee": { "en": "₹4,999" },
+      "instructor": "prajna", "photo": { "src": "projects/mahalakshmi-temple-chikmagalur.jpg", "alt": { "en": "" } },
+      "learn": [{ "en": "Blueprint online approval" }, { "en": "Documents each office asks for" }, { "en": "Fees and timelines" }, { "en": "Following up until sanction" }]
+    },
+    {
+      "id": "build-your-home", "order": 6, "visible": true,
+      "title": { "en": "Build your own home, wisely" }, "summary": { "en": "Budgets, loans, contracts and what to check before you pay" },
+      "description": { "en": "A short course for families building a home. Learn enough to read your drawings, plan your budget and ask your builder the right questions." },
+      "level": { "en": "Homeowners" }, "audiences": ["homeowners"], "duration": { "en": "2 weeks" }, "format": { "en": "Weekend classes" }, "fee": { "en": "₹2,999" },
+      "instructor": "sagar", "photo": { "src": "projects/residence-mudigere.jpg", "alt": { "en": "" } },
+      "learn": [{ "en": "Set a realistic budget" }, { "en": "Construction loans and EMIs" }, { "en": "Contracts and payment stages" }, { "en": "What to check on site before you pay" }]
+    }
+  ],
+
+  "team": [
+    { "id": "prajna", "order": 1, "visible": true, "name": { "en": "Prajna Ganapathy P" }, "initials": "PG", "role": { "en": "Administrator" }, "academyRole": { "en": "Administrator" }, "bio": { "en": "Keeps the office, the paperwork and the schedule running, so nothing falls between the cracks." }, "group": "leadership", "tile": "t2", "showOnAcademy": false, "photo": { "src": "team/prajna.jpg", "alt": { "en": "" } } },
+    { "id": "sri-rama-rao", "order": 2, "visible": true, "name": { "en": "Sri Rama Rao T A" }, "initials": "SR", "role": { "en": "Technical head" }, "academyRole": { "en": "Technical head" }, "bio": { "en": "Leads the engineering on every project and signs off on how it is designed and built." }, "group": "leadership", "tile": "t1", "showOnAcademy": true, "photo": { "src": "team/sri-rama-rao.jpg", "alt": { "en": "" } } },
+    { "id": "sridevi", "order": 3, "visible": true, "name": { "en": "Sridevi S Bhat" }, "initials": "SB", "role": { "en": "Architect & interior designer" }, "academyRole": { "en": "Architect" }, "bio": { "en": "Turns your plot and your wishes into plans, elevations and interiors." }, "group": "design-finance", "tile": "t4", "showOnAcademy": true, "photo": { "src": "team/sridevi.jpg", "alt": { "en": "" } } },
+    { "id": "raghavendra", "order": 4, "visible": true, "name": { "en": "Raghavendra J" }, "initials": "RJ", "role": { "en": "Financial & real estate advisor" }, "academyRole": { "en": "Financial advisor" }, "bio": { "en": "Helps with bank loans, estimates, valuation and property questions." }, "group": "design-finance", "tile": "t3", "showOnAcademy": true, "photo": { "src": "team/raghavendra.jpg", "alt": { "en": "" } } },
+    { "id": "usha", "order": 5, "visible": true, "name": { "en": "Usha H J" }, "initials": "UH", "role": { "en": "Manager, electrical" }, "academyRole": { "en": "" }, "bio": { "en": "Plans and manages the electrical work, from layout to final connection." }, "group": "services", "tile": "t2", "showOnAcademy": false, "photo": { "src": "team/usha.jpg", "alt": { "en": "" } } },
+    { "id": "shruthi", "order": 6, "visible": true, "name": { "en": "Shruthi L C" }, "initials": "SL", "role": { "en": "Manager, plumbing" }, "academyRole": { "en": "" }, "bio": { "en": "Plans and manages water supply and drainage across the building." }, "group": "services", "tile": "t1", "showOnAcademy": false, "photo": { "src": "team/shruthi.jpg", "alt": { "en": "" } } },
+    { "id": "madhan", "order": 7, "visible": true, "name": { "en": "Madhan N R" }, "initials": "MN", "role": { "en": "Site engineer" }, "academyRole": { "en": "Site engineer" }, "bio": { "en": "Runs the work on site and checks quality at every stage." }, "group": "site", "tile": "t4", "showOnAcademy": true, "photo": { "src": "team/madhan.jpg", "alt": { "en": "" } } },
+    { "id": "sagar", "order": 8, "visible": true, "name": { "en": "Sagar Naik B S" }, "initials": "SN", "role": { "en": "Site engineer" }, "academyRole": { "en": "Site engineer" }, "bio": { "en": "Runs the work on site and keeps the job on schedule." }, "group": "site", "tile": "t3", "showOnAcademy": false, "photo": { "src": "team/sagar.jpg", "alt": { "en": "" } } }
+  ]
+}

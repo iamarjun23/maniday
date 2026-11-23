@@ -1,0 +1,37 @@
+/* =========================================================================
+   Manidhay: shared styles, imported once by BaseLayout.astro.
+   Calm, warm and easy on the eyes: no pure black or pure white, soft
+   shadows instead of hard borders, generous line height, slow easing.
+   Light theme: espresso and gold. Dark theme: deep black and gold.
+
+   Files are numbered in cascade order; keep that order when adding one.
+   Page-only styles live next to their page in src/styles/pages/.
+   ========================================================================= */
+
+@import '@fontsource-variable/fraunces/opsz.css';
+@import '@fontsource-variable/fraunces/opsz-italic.css';
+@import '@fontsource-variable/instrument-sans/index.css';
+/* Kannada glyphs: each face is split by unicode-range, so English pages never download these files */
+@import '@fontsource-variable/noto-sans-kannada/index.css';
+@import '@fontsource-variable/noto-serif-kannada/index.css';
+
+@import './01-tokens.css';
+@import './02-base.css';
+@import './03-typography.css';
+@import './04-layout.css';
+@import './05-motion.css';
+@import './06-components.css';
+@import './07-header.css';
+@import './08-page-hero.css';
+@import './09-home-hero.css';
+@import './10-sections.css';
+@import './11-forms.css';
+@import './12-cta-and-footer.css';
+@import './13-scrollbar-and-print.css';
+@import './14-animations-and-story.css';
+@import './15-bottom-dock.css';
+@import './16-section-snapping.css';
+@import './17-about.css';
+@import './18-type-system.css';
+@import './19-responsive-scale.css';
+@import './20-additions.css';

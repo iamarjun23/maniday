@@ -1,0 +1,38 @@
+---
+// Home hero: the headline is real HTML and visible on first paint; the 3D street scene (src/scripts/home-scenes.js)
+// loads after the page is up, only on devices that can afford it, and fades in behind the text.
+import type { PageDoc } from '../../lib/types';
+import { accent, tr, href, type Locale } from '../../lib/i18n';
+
+interface Props { hero: PageDoc['hero']; locale: Locale }
+const { hero, locale } = Astro.props;
+// Where each callout points on the model (model space) and how far its label sits from that point (px). Part of the scene, not content.
+const PINS = [{ p: '-1.5,7.9,-1', o: '-80,-64' }, { p: '2.6,2.4,3.6', o: '-150,96' }, { p: '-10,.6,9.6', o: '-40,-56' }];
+---
+<section class="hero">
+  <div class="hero-panel built open">
+    <canvas id="house" role="img" aria-label={tr(hero.sceneDescription, locale)}></canvas>
+
+    <div class="hero-head">
+      <div class="blk">
+        <p class="kick" data-at="built">{tr(hero.kicker, locale)}</p>
+        <h1 class="m"><span class="big" set:html={accent(tr(hero.headlineStart, locale))} /><span class="sr"> {tr(hero.summary, locale)}</span></h1>
+        <p class="dim" data-at="built">{tr(hero.startCaption, locale)}</p>
+      </div>
+      <div class="journey" data-at="open" aria-hidden="true"><p set:html={accent(tr(hero.journey, locale))} /><i></i></div>
+      <div class="blk right" aria-hidden="true">
+        <span class="kick"></span>
+        <div class="m" style="--i:2"><span class="big" set:html={accent(tr(hero.headlineEnd, locale))} /></div>
+        <p class="dim" data-at="built">{tr(hero.finishCaption, locale)}</p>
+      </div>
+    </div>
+
+    <div class="pins" data-at="open" aria-hidden="true">
+      <svg class="leaders"></svg>
+      {hero.pinLabels.map((label: any, i: number) => PINS[i] && <div class="pin" data-p={PINS[i].p} data-o={PINS[i].o}>{tr(label, locale)}</div>)}
+    </div>
+
+    <a class="scroll" href="#story" data-at="open"><i aria-hidden="true"></i>{tr(hero.scrollLabel, locale)}</a>
+    <a class="go" href={href(hero.ctaHref, locale)} data-at="open"><span><small>{tr(hero.ctaKicker, locale)}</small>{tr(hero.ctaLabel, locale)}</span><b aria-hidden="true">→</b></a>
+  </div>
+</section>

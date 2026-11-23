@@ -1,10 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "manidhay", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "5174"], "port": 5174 },
-    { "name": "manidhay-alt", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "5176"], "port": 5176, "autoPort": false },
-    { "name": "manidhay-py", "runtimeExecutable": "py", "runtimeArgs": ["-m", "http.server", "5177"], "port": 5177, "autoPort": false },
-    { "name": "manidhay-live", "runtimeExecutable": "py", "runtimeArgs": ["-m", "http.server", "5186", "-d", "D:/Projects/Landing_Page/manidhay/live"], "port": 5186, "autoPort": false },
-    { "name": "manidhay-5191", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "5191"], "port": 5191, "autoPort": false }
+    { "name": "manidhay", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev", "--", "--port", "4321"], "port": 4321 },
+    { "name": "manidhay-build", "runtimeExecutable": "npm", "runtimeArgs": ["run", "preview", "--", "--port", "4322"], "port": 4322 }
   ]
 }

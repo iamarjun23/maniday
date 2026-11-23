@@ -1,0 +1,61 @@
+---
+// Projects: hero, type filter, the full gallery and a closing band.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getContent, shown } from '../../lib/content';
+import { localePaths, tr, type Locale } from '../../lib/i18n';
+
+export async function getStaticPaths() {
+  const c = await getContent();
+  return localePaths(c.settings.site.languages.kannadaEnabled);
+}
+const { locale } = Astro.props as { locale: Locale };
+const content = await getContent();
+const site = content.settings.site;
+const page = content.pages.projects;
+const filters = ['all', 'building', 'wall', 'ongoing'] as const;
+---
+<BaseLayout content={content} locale={locale} seo={page.seo} path="/projects">
+  <PageHero locale={locale} heading={page.hero.heading} lead={page.hero.lead} word={page.hero.word} />
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="filter" role="group" aria-label={tr(page.filters.groupLabel, locale)}>
+        {filters.map(f => <button type="button" data-f={f} aria-pressed={f === 'all' ? 'true' : 'false'}>{tr(page.filters[f], locale)}</button>)}
+      </div>
+      <div class="gallery" data-stagger="tile">
+        {shown(content.projects).map(p => <ProjectCard project={p} tags={page.tags} locale={locale} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec tight">
+    <div class="wrap">
+      <CtaBand locale={locale} cta={page.cta} phone={site.phone} phoneDisplay={site.phoneDisplay} />
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Filter by type; ?type=wall pre-selects a filter (linked from the compound walls service card).
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filter button')];
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  buttons.forEach(b => b.addEventListener('click', () => {
+    buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const f = b.dataset.f!;
+    let i = 0;
+    document.querySelectorAll<HTMLElement>('.proj').forEach(p => {
+      const hide = f !== 'all' && !p.dataset.type!.split(' ').includes(f);
+      p.classList.toggle('out', hide);
+      p.classList.remove('pop');
+      if (hide || still) return;
+      void p.offsetWidth;   // restart the animation
+      p.style.setProperty('--d', (i++ * 0.06).toFixed(2) + 's');
+      p.classList.add('in', 'pop');
+    });
+  }));
+  const pre = new URLSearchParams(location.search).get('type');
+  if (pre) buttons.find(b => b.dataset.f === pre)?.click();
+</script>

@@ -1,0 +1,37 @@
+---
+// Footer: about blurb, every visible service, company links, contact links and copyright.
+import type { SiteContent } from '../lib/types';
+import { shown } from '../lib/content';
+import { tr, ui, href, type Locale } from '../lib/i18n';
+
+interface Props { content: SiteContent; locale: Locale }
+const { content, locale } = Astro.props;
+const site = content.settings.site;
+const f = site.footer;
+const t = ui(locale);
+const year = new Date().getFullYear();
+const social = [['Facebook', site.social.facebook], ['Instagram', site.social.instagram], ['YouTube', site.social.youtube]].filter(([, url]) => url);
+---
+<footer class="ftr">
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a href={href('/', locale)} class="brand"><svg aria-hidden="true"><use href="#logo" /></svg>{site.brandName}</a>
+        <p>{tr(f.blurb, locale)}</p>
+      </div>
+      <div><h4>{tr(f.servicesTitle, locale)}</h4><ul>
+        {shown(content.services).map(s => <li><a href={href(`/services#${s.id}`, locale)}>{tr(s.shortTitle, locale)}</a></li>)}
+      </ul></div>
+      <div><h4>{tr(f.companyTitle, locale)}</h4><ul>
+        {f.companyLinks.map(l => <li><a href={href(l.href, locale)}>{tr(l.label, locale)}</a></li>)}
+      </ul></div>
+      <div><h4>{tr(f.contactTitle, locale)}</h4><ul>
+        <li><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></li>
+        {site.whatsapp && <li><a href={`https://wa.me/${site.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener">WhatsApp</a></li>}
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        {social.map(([name, url]) => <li><a href={url} target="_blank" rel="noopener">{name}</a></li>)}
+      </ul></div>
+    </div>
+    <div class="fb"><span>© {year} {tr(f.copyright, locale)}</span><a href="#main">{t('backToTop')}</a></div>
+  </div>
+</footer>

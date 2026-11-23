@@ -1,0 +1,31 @@
+---
+// One service on the services page: a card that sticks and stacks on the one before it as you scroll.
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+import type { Service } from '../lib/types';
+import { tr, href, type Locale } from '../lib/i18n';
+
+interface Props { service: Service; index: number; locale: Locale }
+const { service: s, index, locale } = Astro.props;
+const second = s.secondaryButton?.href && tr(s.secondaryButton.label, locale);
+---
+<article class={`pk-card t-${s.tone}`} id={s.id} style={`--i:${index}`}>
+  <div class="pk-l">
+    <span class="pk-big" aria-hidden="true">{s.number}</span>
+    <small>{tr(s.audience, locale)}</small>
+    <h2>{tr(s.title, locale)}</h2>
+    <p>{tr(s.summary, locale)}</p>
+    <div class="ctas">
+      <a class="btn btn-or" href={href(s.primaryButton.href, locale)}>{tr(s.primaryButton.label, locale)}</a>
+      {second && <a class="btn btn-ghost" href={href(s.secondaryButton.href, locale)}>{second}</a>}
+    </div>
+  </div>
+  <div class="pk-r">
+    <span class="sq sq-lg"><Icon name={s.icon} /></span>
+    <div class="photo pk-photo">
+      <Photo photo={s.photo} locale={locale} sizes="(max-width: 860px) 100vw, 45vw" />
+      {tr(s.photoCaption, locale) && <span class="tagc glass">{tr(s.photoCaption, locale)}</span>}
+    </div>
+    <ul>{s.checklist.map(c => <li><Icon name="ok" />{tr(c, locale)}</li>)}</ul>
+  </div>
+</article>

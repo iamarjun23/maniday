@@ -1,0 +1,18 @@
+---
+// Not found. Firebase Hosting serves this for any unknown path.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getContent } from '../lib/content';
+import { ui } from '../lib/i18n';
+
+const content = await getContent();
+const t = ui('en');
+const seo = { title: { en: `${t('notFoundTitle')} | ${content.settings.site.legalName}` }, description: { en: t('notFoundText') } };
+---
+<BaseLayout content={content} locale="en" seo={seo} path="/404">
+  <meta slot="head" name="robots" content="noindex">
+  <section class="nf">
+    <h1>{t('notFoundTitle')}</h1>
+    <p class="lead">{t('notFoundText')}</p>
+    <div class="ctas"><a class="btn btn-or" href="/">{t('notFoundHome')}</a></div>
+  </section>
+</BaseLayout>

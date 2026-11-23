@@ -1,0 +1,19 @@
+/* 8. PAGE HERO (inner pages) ============================================== */
+
+.page-hero{padding:var(--gut)}
+.page-hero .panel{
+  position:relative;overflow:visible;border-radius:var(--r-lg);background:var(--bg-2);
+  display:flex;flex-direction:column;justify-content:center;
+}
+.page-hero .ph-text{position:relative;z-index:1;padding:clamp(140px,calc(16*var(--vw)),190px) clamp(24px,calc(5*var(--vw)),72px) clamp(110px,calc(15*var(--vw)),230px);min-width:0}
+.page-hero h1{font-size:clamp(2.3rem,calc(6*var(--vw)),5.6rem)}
+.page-hero .lead{margin-top:var(--s5)}
+/* one large outlined page name, sitting on the bottom-right edge */
+.page-hero .ph-word{position:absolute;right:clamp(16px,calc(3*var(--vw)),48px);bottom:clamp(8px,calc(1.4*var(--vw)),20px);pointer-events:none;user-select:none;
+  font-family:var(--f-display);font-weight:400;letter-spacing:.02em;line-height:.8;white-space:nowrap;
+  font-size:clamp(3rem,calc(11.5*var(--vw)),10.6rem);
+  /* outline drawn under a fill in the panel colour, so overlapping glyph contours stay hidden */
+  color:var(--bg-2);-webkit-text-stroke:2.4px var(--line-2);paint-order:stroke fill}
+.page-hero .ph-word span{display:block}
+.page-hero .ph-word b{font-weight:400;color:var(--accent);opacity:.22;-webkit-text-stroke:0}
+@media (max-width:600px){.page-hero .ph-word{right:12px;font-size:calc(12.5*var(--vw));-webkit-text-stroke-width:2px}}

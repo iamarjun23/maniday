@@ -1,0 +1,53 @@
+---
+// Services: intro, the stacked service cards, the six-step process and a closing band.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RichText from '../../components/RichText.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getContent, shown } from '../../lib/content';
+import { localePaths, tr, type Locale } from '../../lib/i18n';
+
+export async function getStaticPaths() {
+  const c = await getContent();
+  return localePaths(c.settings.site.languages.kannadaEnabled);
+}
+const { locale } = Astro.props as { locale: Locale };
+const content = await getContent();
+const site = content.settings.site;
+const page = content.pages.services;
+---
+<BaseLayout content={content} locale={locale} seo={page.seo} path="/services">
+  <section class="pk-intro">
+    <div class="wrap">
+      <p class="eyebrow">{tr(page.intro.eyebrow, locale)}</p>
+      <RichText as="h1" text={page.intro.heading} locale={locale} />
+      <p class="lead">{tr(page.intro.lead, locale)}</p>
+    </div>
+  </section>
+
+  <section class="pk-sec">
+    <div class="wrap pk-stack">
+      {shown(content.services).map((s, i) => <ServiceCard service={s} index={i} locale={locale} />)}
+    </div>
+  </section>
+
+  <section>
+    <div class="dark-panel">
+      <div class="wrap" style="width:100%">
+        <SectionHead locale={locale} eyebrow={page.process.eyebrow} heading={page.process.heading} intro={page.process.intro} />
+        <ol class="steps">
+          {shown(content.process).map((s, i) => (
+            <li data-r style={`--d:${(i * 0.08).toFixed(2)}s`}><span class="n">{s.number}</span><span class="tag">{tr(s.tag, locale)}</span><h3>{tr(s.title, locale)}</h3><p>{tr(s.shortSummary, locale)}</p></li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <CtaBand locale={locale} cta={page.cta} phone={site.phone} phoneDisplay={site.phoneDisplay} />
+    </div>
+  </section>
+</BaseLayout>

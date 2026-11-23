@@ -1,0 +1,147 @@
+---
+// Academy: hero collage, flagship programme, short courses (filter tabs and a dialog per course), instructors,
+// how you learn, and a closing band.
+import '../../styles/pages/academy.css';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import RichText from '../../components/RichText.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import TeamCard from '../../components/TeamCard.astro';
+import Photo from '../../components/Photo.astro';
+import CourseCard from '../../components/academy/CourseCard.astro';
+import CourseDialog from '../../components/academy/CourseDialog.astro';
+import { getContent, shown } from '../../lib/content';
+import { localePaths, tr, href, type Locale } from '../../lib/i18n';
+
+export async function getStaticPaths() {
+  const c = await getContent();
+  return localePaths(c.settings.site.languages.kannadaEnabled);
+}
+const { locale } = Astro.props as { locale: Locale };
+const content = await getContent();
+const site = content.settings.site;
+const page = content.pages.academy;
+const { hero, flagship: f, courses: labels, team: teamBlock, how, closing } = page;
+const courses = shown(content.courses);
+const team = shown(content.team);
+const instructors = team.filter(m => m.showOnAcademy);
+const byId = new Map(team.map(m => [m.id, m]));
+const tabs = ['all', 'students', 'engineers', 'homeowners'] as const;
+const enquiry = '/contact?service=academy';
+const price = tr(f.price, locale);
+// chapter numbers follow the sections that are actually shown
+let n = 0;
+const chap = () => String(++n).padStart(2, '0');
+---
+<BaseLayout content={content} locale={locale} seo={page.seo} path="/academy">
+  <section class="ac-hero">
+    <div class="ac-hp">
+      <div>
+        <p class="eyebrow">{tr(hero.eyebrow, locale)}</p>
+        <RichText as="h1" text={hero.heading} locale={locale} />
+        <p class="lead">{tr(hero.lead, locale)}</p>
+        <div class="ctas">
+          <a class="btn btn-or" href="#courses">{tr(hero.primaryLabel, locale)}</a>
+          {f.visible !== false && <a class="btn btn-line" href="#flagship">{tr(hero.secondaryLabel, locale)}</a>}
+        </div>
+        <div class="ac-facts">{hero.facts.map((x: any) => <div><b>{tr(x.value, locale)}</b><span>{tr(x.label, locale)}</span></div>)}</div>
+      </div>
+      <div class="ac-col" data-r="scale">
+        <div class="main"><Photo photo={hero.mainPhoto} locale={locale} priority sizes="(max-width: 1000px) 100vw, 45vw" /></div>
+        <div class="sub"><Photo photo={hero.secondPhoto} locale={locale} decorative sizes="(max-width: 1000px) 44vw, 20vw" widths={[320, 480, 640]} /></div>
+        {tr(hero.batchDate, locale) && <div class="batch glass"><small>{tr(hero.batchLabel, locale)}</small><b>{tr(hero.batchDate, locale)}</b><span>{tr(hero.batchNote, locale)}</span></div>}
+        <div class="by glass">
+          <div class="avs">{instructors.slice(0, 4).map(m => <Photo photo={m.photo} locale={locale} decorative sizes="34px" widths={[68]} />)}</div>
+          <span>{tr(hero.taughtBy, locale)}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {f.visible !== false && (
+    <section class="sec" id="flagship">
+      <div class="wrap">
+        <div class="ac-flag" data-r>
+          <div class="pic">
+            <Photo photo={f.photo} locale={locale} sizes="(max-width: 1000px) 100vw, 48vw" />
+            <span class="tagc glass" style="position:absolute;top:18px;left:18px;padding:8px 14px;font-size:.82rem;font-weight:600;border-radius:var(--r-pill)">{tr(f.badge, locale)}</span>
+          </div>
+          <div class="body">
+            <span class="chap"><b>{chap()}</b>{tr(f.chapter, locale)}</span>
+            <RichText as="h2" text={f.title} locale={locale} />
+            <p>{tr(f.description, locale)}</p>
+            <ol class="ac-steps">
+              {f.steps.map((s: any) => <li><b>{tr(s.title, locale)}<span>{tr(s.detail, locale)}</span></b><small>{tr(s.weeks, locale)}</small></li>)}
+            </ol>
+            <div class="ac-buy">
+              {price ? <p class="price">{price}<small>{tr(f.priceNote, locale)}</small></p> : <span></span>}
+              <div class="ctas">
+                <a class="btn btn-or" href={href(enquiry, locale)}>{tr(f.primaryLabel, locale)}</a>
+                <a class="btn btn-line" href={href(enquiry, locale)}>{tr(f.secondaryLabel, locale)}</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="sec alt" id="courses">
+    <div class="wrap">
+      <SectionHead locale={locale} chapter={{ n: chap(), label: labels.chapter }} heading={labels.heading} intro={labels.intro} />
+      <div class="ac-tabs" role="group" aria-label={tr(labels.tabsLabel, locale)}>
+        {tabs.map(tab => <button type="button" aria-pressed={tab === 'all' ? 'true' : 'false'} data-f={tab}>{tr(labels.tabs[tab], locale)}</button>)}
+      </div>
+      <div class="ac-grid">
+        {courses.map((c, i) => <CourseCard course={c} instructor={byId.get(c.instructor)} labels={labels} index={i} locale={locale} />)}
+      </div>
+    </div>
+  </section>
+
+  {instructors.length > 0 && (
+    <section class="sec" id="team">
+      <div class="wrap">
+        <SectionHead locale={locale} chapter={{ n: chap(), label: teamBlock.chapter }} heading={teamBlock.heading} intro={teamBlock.intro} />
+        <div class="ac-team" data-stagger>{instructors.map(m => <TeamCard member={m} locale={locale} showBio={false} academy />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="sec alt" id="how">
+    <div class="wrap">
+      <SectionHead locale={locale} chapter={{ n: chap(), label: how.chapter }} heading={how.heading} intro={how.intro} />
+      <div class="ac-how" data-stagger>
+        {how.items.map((item: any) => (
+          <figure>
+            <div class="pic"><Photo photo={item.photo} locale={locale} decorative sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw" widths={[480, 800]} /></div>
+            <figcaption><span class="k">{tr(item.key, locale)}</span><h3>{tr(item.title, locale)}</h3><p>{tr(item.text, locale)}</p></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="dark">
+      <span class="chap"><b>{chap()}</b>{tr(closing.chapter, locale)}</span>
+      <RichText as="h2" text={closing.heading} locale={locale} class="closing-h" />
+      <p class="next">{tr(closing.text, locale)}</p>
+      <div class="ctas">
+        <a class="btn btn-or" href={href(closing.primaryHref, locale)}>{tr(closing.primaryLabel, locale)}</a>
+        <a class="btn btn-line" href={`tel:${site.phone}`}>{tr(closing.callPrefix, locale)} {site.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+
+  {courses.map(c => <CourseDialog course={c} instructor={byId.get(c.instructor)} labels={labels} site={site} enquiryHref={enquiry} locale={locale} />)}
+</BaseLayout>
+
+<script>
+  // Audience tabs filter the course cards; each "View course" opens its dialog; clicking the backdrop closes it.
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('.ac-tabs button')];
+  tabs.forEach(b => b.addEventListener('click', () => {
+    tabs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    document.querySelectorAll<HTMLElement>('.ac-card').forEach(c => { c.hidden = b.dataset.f !== 'all' && !c.dataset.for!.split(' ').includes(b.dataset.f!); });
+  }));
+  document.querySelectorAll<HTMLElement>('[data-open]').forEach(b => b.addEventListener('click', () => (document.getElementById(b.dataset.open!) as HTMLDialogElement).showModal()));
+  document.querySelectorAll<HTMLDialogElement>('.ac-dlg').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
+</script>

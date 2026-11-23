@@ -1,0 +1,33 @@
+---
+// Top bar: logo, pill navigation, call and quote buttons, language switch, theme toggle, menu button.
+import Icon from './Icon.astro';
+import type { SiteContent } from '../lib/types';
+import { tr, ui, href, switchLocale, type Locale } from '../lib/i18n';
+
+interface Props { content: SiteContent; locale: Locale; path: string }
+const { content, locale, path } = Astro.props;
+const site = content.settings.site;
+const t = ui(locale);
+const other: Locale = locale === 'en' ? 'kn' : 'en';
+---
+<header class="top" id="hdr">
+  <a href={href('/', locale)} class="brand" aria-label={t('home')}><svg aria-hidden="true"><use href="#logo" /></svg>{site.brandName}</a>
+  <nav class="pill-nav" aria-label={t('mainNav')}>
+    {site.nav.map(link => (
+      <a href={href(link.href, locale)} aria-current={link.href === path ? 'page' : undefined}>{tr(link.label, locale)}</a>
+    ))}
+  </nav>
+  <div class="top-r">
+    <div class="pill duo">
+      <a href={`tel:${site.phone}`}><Icon name="ph" />{t('callUs')}</a>
+      <a href={href(site.quoteCta.href, locale)} class="btn btn-or">{tr(site.quoteCta.label, locale)}</a>
+    </div>
+    {site.languages.kannadaEnabled && (
+      <a class="lang" href={switchLocale(path, other)} hreflang={other} lang={other} aria-label={t('languageLabel')}>{t('language')}</a>
+    )}
+    <button class="theme" type="button" aria-label={t('switchTheme')} data-label-light={t('toLight')} data-label-dark={t('toDark')}>
+      <Icon name="sun" class="i sun" /><Icon name="moon" class="i moon" />
+    </button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer">{t('menu')}</button>
+  </div>
+</header>

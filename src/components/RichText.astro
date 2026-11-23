@@ -1,0 +1,12 @@
+---
+// Renders editor text with its *accent* words in gold italics. Use as={'h2'} etc.
+// Headings below the fold rise in word by word; the page's h1 never does, so it paints at once.
+import { accent, tr, type Locale } from '../lib/i18n';
+import type { Text } from '../lib/types';
+
+interface Props { text: Text | string; locale: Locale; as?: string; words?: boolean; class?: string; id?: string }
+const { text, locale, as: Tag = 'span', words = false, class: cls, id } = Astro.props;
+const html = accent(tr(text, locale), { words });
+const classes = [cls, words && 'words'].filter(Boolean).join(' ') || undefined;
+---
+<Tag class={classes} id={id} set:html={html} />

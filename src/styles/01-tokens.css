@@ -1,0 +1,115 @@
+/* 1. TOKENS ============================================================== */
+
+:root{
+  /* colour: light (espresso and gold) */
+  --bg:#F7F1E6;
+  --bg-2:#EFE6D6;
+  --surface:#FFFDF8;
+  --surface-2:#F6EFE2;
+  --ink:#2B1F14;
+  --ink-2:#4A3B2C;
+  --muted:#6E5E4B;
+  --soft:#8E7E69;                 /* large text only (italic heading words) */
+  --line:rgba(43,31,20,.09);
+  --line-2:rgba(43,31,20,.16);
+
+  --accent:#8F520F;               /* bronze: white text on it, 6:1 */
+  --accent-2:#9E5C14;
+  --accent-3:#764209;
+  --accent-ink:#8F520F;           /* accent used as text on light surfaces */
+  --accent-soft:#F3E4CC;
+  --accent-glow:rgba(158,92,20,.22);
+  --on-accent:#FFF8F2;            /* text on accent fills */
+  --hl:#D9A04C;                   /* bright highlight on dark panels */
+  --sage:#B5502D;                 /* second colour: clay */
+  --sage-soft:#F2DDD3;
+
+  --hero-1:#FFFBF3; --hero-2:#F7F1E6; --hero-3:#EBE1CE;
+  --glass:rgba(255,253,248,.68);
+  --glass-line:rgba(255,255,255,.75);
+  --panel-dark:#2B1F14;
+  --dock-bg:#2B1F14;               /* bottom dock */
+  --on-panel:#F4EBDD;
+  --on-panel-m:#BBAA94;
+  --map-filter:grayscale(.35) sepia(.12) contrast(.95);
+
+  /* avatar tints */
+  --t1:#EBDCC0; --t2:#DFC9A5; --t3:#D2B88F; --t4:#E6D2B0;
+
+  /* type */
+  --f:"Instrument Sans Variable","Noto Sans Kannada Variable",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-display:"Fraunces Variable","Noto Serif Kannada Variable",Georgia,"Times New Roman",serif;  /* headings, big numbers, quotes */
+  --fs-xs:.78rem;
+  --fs-sm:.9rem;
+  --fs-md:1.0625rem;              /* 17px body */
+  --fs-lg:clamp(1.08rem,calc(1.3*var(--vw)),1.2rem);
+  --fs-h4:clamp(1.15rem,calc(1.5*var(--vw)),1.3rem);
+  --fs-h3:clamp(1.35rem,calc(2*var(--vw)),1.6rem);
+  --fs-h2:clamp(2.3rem,calc(4.6*var(--vw)),4rem);
+  --fs-h1:clamp(2.3rem,calc(6.2*var(--vw)),6.2rem);
+  --lh:1.65;
+  --measure:62ch;
+
+  /* space (4px base) */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
+  --gut:clamp(16px,calc(2.4*var(--vw)),24px);
+  --sec:clamp(80px,calc(10*var(--vw)),136px);
+
+  /* radius */
+  --r-sm:12px; --r:20px; --r-lg:30px; --r-pill:999px;
+
+  /* shadow: low-contrast, warm, layered */
+  --sh-1:0 1px 2px rgba(60,40,20,.05),0 6px 16px -10px rgba(60,40,20,.18);
+  --sh-2:0 2px 4px rgba(60,40,20,.04),0 18px 40px -24px rgba(60,40,20,.28);
+  --sh-3:0 4px 10px rgba(60,40,20,.04),0 34px 70px -36px rgba(60,40,20,.38);
+  --sh-accent:0 12px 26px -12px rgba(118,66,9,.55);
+
+  /* motion: slow and soft */
+  --ease:cubic-bezier(.22,.8,.24,1);
+  --ease-io:cubic-bezier(.65,0,.35,1);
+  --t-fast:.25s; --t:.45s; --t-slow:.9s;
+
+  color-scheme:light;
+}
+
+/* colour: dark (deep black and gold) */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B0B0A; --bg-2:#111110; --surface:#151413; --surface-2:#201E1C;
+    --ink:#F4EFE6; --ink-2:#D8D1C5; --muted:#A29B91; --soft:#8A8379;
+    --line:rgba(244,239,230,.08); --line-2:rgba(244,239,230,.14);
+    --accent:#EDB655; --accent-2:#F2C26E; --accent-3:#D99F3A;
+    --accent-ink:#EDB655; --accent-soft:#2A2113; --accent-glow:rgba(237,182,85,.18);
+    --on-accent:#0B0B0A; --hl:#EDB655;
+    --sage:#DD7A52; --sage-soft:#2E1A12;
+    --hero-1:#1A1917; --hero-2:#121110; --hero-3:#0B0B0A;
+    --glass:rgba(21,20,19,.66); --glass-line:rgba(255,255,255,.07);
+    --panel-dark:#151413; --on-panel:#F4EFE6; --on-panel-m:#A29B91; --dock-bg:#201E1C;
+    --map-filter:grayscale(.6) invert(.9) hue-rotate(180deg) sepia(.15) brightness(.9);
+    --t1:#4A3F2E; --t2:#3F3627; --t3:#524632; --t4:#473C2C;
+    --sh-1:0 1px 2px rgba(0,0,0,.2),0 6px 16px -10px rgba(0,0,0,.5);
+    --sh-2:0 2px 4px rgba(0,0,0,.18),0 18px 40px -24px rgba(0,0,0,.6);
+    --sh-3:0 4px 10px rgba(0,0,0,.18),0 34px 70px -36px rgba(0,0,0,.7);
+    --sh-accent:0 12px 26px -12px rgba(237,182,85,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B0B0A; --bg-2:#111110; --surface:#151413; --surface-2:#201E1C;
+  --ink:#F4EFE6; --ink-2:#D8D1C5; --muted:#A29B91; --soft:#8A8379;
+  --line:rgba(244,239,230,.08); --line-2:rgba(244,239,230,.14);
+  --accent:#EDB655; --accent-2:#F2C26E; --accent-3:#D99F3A;
+  --accent-ink:#EDB655; --accent-soft:#2A2113; --accent-glow:rgba(237,182,85,.18);
+  --on-accent:#0B0B0A; --hl:#EDB655;
+  --sage:#DD7A52; --sage-soft:#2E1A12;
+  --hero-1:#1A1917; --hero-2:#121110; --hero-3:#0B0B0A;
+  --glass:rgba(21,20,19,.66); --glass-line:rgba(255,255,255,.07);
+  --panel-dark:#151413; --on-panel:#F4EFE6; --on-panel-m:#A29B91; --dock-bg:#201E1C;
+  --map-filter:grayscale(.6) invert(.9) hue-rotate(180deg) sepia(.15) brightness(.9);
+  --t1:#4A3F2E; --t2:#3F3627; --t3:#524632; --t4:#473C2C;
+  --sh-1:0 1px 2px rgba(0,0,0,.2),0 6px 16px -10px rgba(0,0,0,.5);
+  --sh-2:0 2px 4px rgba(0,0,0,.18),0 18px 40px -24px rgba(0,0,0,.6);
+  --sh-3:0 4px 10px rgba(0,0,0,.18),0 34px 70px -36px rgba(0,0,0,.7);
+  --sh-accent:0 12px 26px -12px rgba(237,182,85,.35);
+  color-scheme:dark;
+}

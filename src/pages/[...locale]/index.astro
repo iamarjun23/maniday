@@ -1,0 +1,70 @@
+---
+// Home: 3D hero, why one team, the build story, services, featured projects, academy teaser and closing call to action.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomeHero from '../../components/home/HomeHero.astro';
+import PhonePair from '../../components/home/PhonePair.astro';
+import BuildStory from '../../components/home/BuildStory.astro';
+import ServicesBento from '../../components/home/ServicesBento.astro';
+import AcademyTeaser from '../../components/home/AcademyTeaser.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getContent, shown } from '../../lib/content';
+import { localePaths, type Locale } from '../../lib/i18n';
+
+export async function getStaticPaths() {
+  const c = await getContent();
+  return localePaths(c.settings.site.languages.kannadaEnabled);
+}
+const { locale } = Astro.props as { locale: Locale };
+const content = await getContent();
+const site = content.settings.site;
+const page = content.pages.home;
+const academy = content.pages.academy;
+const featured = shown(content.projects).filter(p => p.home.featured).sort((a, b) => a.home.order - b.home.order);
+---
+<BaseLayout content={content} locale={locale} seo={page.seo} path="/">
+  <HomeHero hero={page.hero} locale={locale} />
+  <PhonePair block={page.whyOneTeam} site={site} locale={locale} />
+  <BuildStory block={page.story} steps={shown(content.process)} locale={locale} />
+  <ServicesBento block={page.services} services={shown(content.services)} locale={locale} />
+
+  <section class="sec tight">
+    <div class="wrap">
+      <SectionHead locale={locale} eyebrow={page.projects.eyebrow} heading={page.projects.heading} intro={page.projects.intro} link={{ label: page.projects.linkLabel, href: '/projects' }} />
+      <div class="gallery" data-stagger="tile">
+        {featured.map(p => <ProjectCard project={p} tags={content.pages.projects.tags} locale={locale} layout={p.home.layout} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      {page.academy.visible !== false && <AcademyTeaser block={page.academy} flagship={academy.flagship} courseCount={shown(content.courses).length} locale={locale} />}
+      <CtaBand locale={locale} cta={page.cta} phone={site.phone} phoneDisplay={site.phoneDisplay} />
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initBuildStory } from '../../scripts/build-story.js';
+
+  const story = initBuildStory();
+
+  // The 3D scenes are the heaviest thing on the site (Three.js plus a 2.5 MB model), so they load only after the page
+  // is up, and not at all when the visitor asked for less data, less motion, or is on a low-memory device.
+  const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
+  const capable = !nav.connection?.saveData
+    && (nav.deviceMemory ?? 8) >= 4
+    && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (capable) {
+    const start = () => import('../../scripts/home-scenes.js').then(scenes => {
+      scenes.startHero();
+      const canvas = document.getElementById('build');
+      if (canvas) story.attachScene(scenes.makeStoryScene(canvas));
+    });
+    const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 600));
+    if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+  }
+</script>

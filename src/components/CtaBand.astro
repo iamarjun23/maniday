@@ -1,0 +1,28 @@
+---
+// Closing call-to-action band: heading, text, a primary button and either a second link or the phone number.
+import RichText from './RichText.astro';
+import Icon from './Icon.astro';
+import type { Text } from '../lib/types';
+import { tr, href, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+  cta: { heading: Text; text: Text; primaryLabel: Text; primaryHref: string; secondaryLabel?: Text; secondaryHref?: string };
+  phone: string;
+  phoneDisplay: string;
+}
+const { locale, cta, phone, phoneDisplay } = Astro.props;
+const second = cta.secondaryHref && tr(cta.secondaryLabel, locale);
+---
+<div class="cta-band" data-r>
+  <div>
+    <RichText as="h2" text={cta.heading} locale={locale} />
+    <p>{tr(cta.text, locale)}</p>
+  </div>
+  <div class="ctas">
+    <a class="btn btn-ghost" href={href(cta.primaryHref, locale)}>{tr(cta.primaryLabel, locale)}</a>
+    {second
+      ? <a class="btn btn-line" href={href(cta.secondaryHref!, locale)}>{second}</a>
+      : <a class="btn btn-line" href={`tel:${phone}`}><Icon name="ph" />{phoneDisplay}</a>}
+  </div>
+</div>

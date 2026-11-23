@@ -1,0 +1,80 @@
+---
+// Contact: details, a click-to-load map, and the call-back form (posted to the submitEnquiry Cloud Function).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import { getContent } from '../../lib/content';
+import { localePaths, tr, type Locale } from '../../lib/i18n';
+
+export async function getStaticPaths() {
+  const c = await getContent();
+  return localePaths(c.settings.site.languages.kannadaEnabled);
+}
+const { locale } = Astro.props as { locale: Locale };
+const content = await getContent();
+const site = content.settings.site;
+const page = content.pages.contact;
+const { details: d, map, form: f } = page;
+const head = site.offices[0];
+const mapsLink = (q: string) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+const appCheckKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY ?? '';
+---
+<BaseLayout content={content} locale={locale} seo={page.seo} path="/contact">
+  <PageHero locale={locale} heading={page.hero.heading} lead={page.hero.lead} word={page.hero.word} />
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="contact-panel">
+        <div data-r>
+          <h2 class="sr">{tr(d.heading, locale)}</h2>
+          <ul class="lines" data-stagger="left">
+            <li><span class="sq"><Icon name="ph" /></span><div><small>{tr(d.phoneLabel, locale)}</small><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></div></li>
+            {site.whatsapp && (
+              <li><span class="sq"><Icon name="wa" /></span><div><small>{tr(d.whatsappLabel, locale)}</small><a href={`https://wa.me/${site.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener">{site.whatsappDisplay || site.whatsapp}</a></div></li>
+            )}
+            <li><span class="sq"><Icon name="mail" /></span><div><small>{tr(d.emailLabel, locale)}</small><a href={`mailto:${site.email}`}>{site.email}</a></div></li>
+            {site.offices.map((o, i) => (
+              <li><span class:list={['sq', i > 0 && 'soft']}><Icon name="pin" /></span><div><small>{tr(o.label, locale)}</small>
+                {o.mapQuery ? <a href={mapsLink(o.mapQuery)} target="_blank" rel="noopener">{tr(o.address, locale)}</a> : <p>{tr(o.address, locale)}</p>}
+              </div></li>
+            ))}
+          </ul>
+          {map.visible !== false && head?.mapQuery && (
+            <div class="map" data-map-query={head.mapQuery} data-map-title={tr(map.title, locale)}>
+              <button type="button" class="map-load">
+                <span class="btn btn-line"><Icon name="pin" />{tr(map.loadLabel, locale)}</span>
+                <small>{tr(map.note, locale)}</small>
+              </button>
+            </div>
+          )}
+          {head?.mapQuery && <a class="link map-alt" href={mapsLink(head.mapQuery)} target="_blank" rel="noopener">{tr(map.openLabel, locale)} <Icon name="arr" /></a>}
+        </div>
+
+        <form class="form" id="form" data-r style="--d:.1s" method="post" action="/api/enquiry" data-app-check-key={appCheckKey} novalidate>
+          <h2>{tr(f.heading, locale)}</h2>
+          <div class="field"><label for="f-name">{tr(f.nameLabel, locale)}</label><input id="f-name" name="name" required maxlength="80" autocomplete="name"></div>
+          <div class="field"><label for="f-phone">{tr(f.phoneLabel, locale)}</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9+\s\-]{8,20}"></div>
+          <div class="field full"><label for="f-email">{tr(f.emailLabel, locale)} <span>{tr(f.optional, locale)}</span></label><input id="f-email" name="email" type="email" maxlength="120" autocomplete="email"></div>
+          <div class="field full"><label for="f-svc">{tr(f.serviceLabel, locale)}</label>
+            <select id="f-svc" name="service">
+              {f.serviceOptions.map((o: any) => <option value={o.value}>{tr(o.label, locale)}</option>)}
+            </select>
+          </div>
+          <div class="field full"><label for="f-msg">{tr(f.messageLabel, locale)} <span>{tr(f.optional, locale)}</span></label><textarea id="f-msg" name="message" maxlength="2000" placeholder={tr(f.messagePlaceholder, locale)}></textarea></div>
+          <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
+          <input type="hidden" name="locale" value={locale}>
+          <button class="btn btn-or" type="submit" data-sending={tr(f.sendingLabel, locale)}>{tr(f.submitLabel, locale)} <Icon name="arr" /></button>
+          {tr(f.privacyNote, locale) && <p class="note">{tr(f.privacyNote, locale)}</p>}
+          <p class="ok" id="ok" role="status" hidden><Icon name="ok" />{tr(f.thanks, locale)}</p>
+          <p class="err" id="err" role="alert" hidden>{tr(f.error, locale)} <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initContactForm, initMap } from '../../scripts/contact-form';
+  initContactForm();
+  initMap();
+</script>

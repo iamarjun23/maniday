@@ -1,0 +1,100 @@
+---
+// About: hero, how it began, the people (grouped), how we work, and the closing quote.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import RichText from '../../components/RichText.astro';
+import TeamCard from '../../components/TeamCard.astro';
+import Icon from '../../components/Icon.astro';
+import Photo from '../../components/Photo.astro';
+import { getContent, shown } from '../../lib/content';
+import { localePaths, tr, href, type Locale } from '../../lib/i18n';
+
+export async function getStaticPaths() {
+  const c = await getContent();
+  return localePaths(c.settings.site.languages.kannadaEnabled);
+}
+const { locale } = Astro.props as { locale: Locale };
+const content = await getContent();
+const site = content.settings.site;
+const page = content.pages.about;
+const team = shown(content.team);
+---
+<BaseLayout content={content} locale={locale} seo={page.seo} path="/about">
+  <PageHero locale={locale} heading={page.hero.heading} lead={page.hero.lead} word={page.hero.word} />
+
+  <section class="sec" id="began">
+    <div class="wrap began">
+      <div data-r>
+        <span class="chap"><b>01</b>{tr(page.began.chapter, locale)}</span>
+        <RichText as="h2" text={page.began.heading} locale={locale} words />
+        <div class="prose">
+          {page.began.paragraphs.map((p: any) => <p>{tr(p, locale)}</p>)}
+        </div>
+        {tr(page.began.pullQuote, locale) && <p class="pull">{tr(page.began.pullQuote, locale)}</p>}
+      </div>
+      <ol class="beats" data-stagger>
+        {page.began.beats.map((b: any, i: number) => (
+          <li class={i === page.began.beats.length - 1 ? 'now' : undefined}>
+            <span class="dot"><Icon name={b.icon} /></span>
+            <div class="txt"><span class="yr">{tr(b.year, locale)}</span><h3>{tr(b.title, locale)}</h3><p>{tr(b.text, locale)}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec alt" id="people">
+    <div class="wrap">
+      <div class="crew-intro" data-r>
+        <div>
+          <span class="chap"><b>02</b>{tr(page.people.chapter, locale)}</span>
+          <RichText as="h2" text={page.people.heading} locale={locale} words />
+          <div class="faces" aria-hidden="true">
+            {team.map(m => <Photo photo={m.photo} locale={locale} decorative class="av" sizes="48px" widths={[96]} />)}
+          </div>
+        </div>
+        <p>{tr(page.people.intro, locale)}</p>
+      </div>
+      <div class="crew-groups">
+        {page.people.groups.map((g: any, i: number) => {
+          const members = team.filter(m => m.group === g.id);
+          return members.length > 0 && (
+            <div class="crew-group">
+              <div class="crew-h" data-r><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{tr(g.title, locale)}</h3></div>
+              <div class="crew">{members.map(m => <TeamCard member={m} locale={locale} />)}</div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="work">
+    <div class="wrap">
+      <SectionHead locale={locale} chapter={{ n: '03', label: page.promises.chapter }} heading={page.promises.heading} intro={page.promises.intro} />
+      <div class="promises" data-stagger>
+        {page.promises.items.map((p: any, i: number) => (
+          <div class="promise"><span class="k">{String(i + 1).padStart(2, '0')}</span><h3>{tr(p.title, locale)}</h3><p>{tr(p.text, locale)}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <div class="dark">
+      <figure data-r>
+        <span class="chap"><b>04</b>{tr(page.closing.chapter, locale)}</span>
+        <blockquote>{tr(page.closing.quote, locale)}</blockquote>
+        <figcaption><b>{tr(page.closing.quoteAuthor, locale)}</b>, {tr(page.closing.quoteNote, locale)}</figcaption>
+      </figure>
+      <hr>
+      <RichText as="h2" text={page.closing.heading} locale={locale} />
+      <p class="next">{tr(page.closing.text, locale)}</p>
+      <div class="ctas">
+        <a class="btn btn-or" href={href(page.closing.primaryHref, locale)}>{tr(page.closing.primaryLabel, locale)}</a>
+        <a class="btn btn-line" href={`tel:${site.phone}`}>{tr(page.closing.callPrefix, locale)} {site.phoneDisplay}</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
