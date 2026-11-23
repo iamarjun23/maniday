@@ -58,86 +58,28 @@ N = 1024
 X = np.broadcast_to((np.arange(N) / N)[None, :], (N, N))
 Y = np.broadcast_to((np.arange(N) / N)[:, None], (N, N))
 
-def tex_plaster():
-    t = .55 * fbm(N, 6, 4) + .45 * vnoise(N, 256)
-    streak = vnoise(N, 96, 3)                       # faint vertical rain streaks
-    rgb = lerp((.76, .74, .7), (.87, .86, .83), t) * (1 - .06 * streak)[..., None]
-    return image('plaster', rgb)
-
-def tex_terrace():
-    tx = X * 8; ty = Y * 8
-    joint = ((tx % 1) < .03) | ((ty % 1) < .03)
-    tone = rng.uniform(.9, 1.07, (8, 8))[ty.astype(int) % 8, tx.astype(int) % 8]
-    t = fbm(N, 8, 5)
-    rgb = lerp((.5, .48, .45), (.66, .64, .6), t) * tone[..., None]
-    rgb[joint] = (.36, .35, .33)
-    return image('terrace', rgb), image('terrace_n', normal_from(.15 * t - joint, 2.0), True)
-
-def tex_concrete():
-    t = fbm(N, 6, 5)
-    pits = (vnoise(N, 256) > .9).astype(np.float32) * .08
-    return image('concrete', lerp((.55, .54, .51), (.7, .69, .66), t) - pits[..., None])
-
-def tex_wood(name, light, dark):
-    warp = fbm(N, 3, 3)
-    fib = vnoise(N, 256, 8)
-    ring = .5 + .5 * np.sin(2 * np.pi * (X * 26 + warp * 3))
-    t = .55 * ring + .45 * fib
-    board = np.minimum((X * 4).astype(int), 3)
-    seam = (np.arange(N)[None, :] % (N // 4) < 2) & np.ones((N, 1), bool)
-    rgb = lerp(dark, light, t) * (0.92 + rng.random(4)[board][..., None] * .14)
-    rgb[seam] *= .4
-    h = t * .25 - seam * 1.0
-    return image(name, rgb), image(name + '_n', normal_from(h, 2.0), True)
-
-def tex_stone():
-    n = 1024
-    rgb = np.zeros((n, n, 3), np.float32); h = np.zeros((n, n), np.float32)
-    pal = np.array([(.62, .6, .56), (.53, .5, .46), (.7, .66, .6), (.48, .45, .41), (.66, .6, .52), (.58, .55, .5)], np.float32)
-    noise = fbm(n, 16, 4); g = 5
-    y = 0
-    while y < n:
-        rh = int(rng.integers(90, 170)); rh = n - y if n - y < 150 else rh
-        off = int(rng.integers(0, n)); col = (np.arange(n) - off) % n
-        widths = []
-        while sum(widths) < n: widths.append(int(rng.integers(120, 340)))
-        edges = np.minimum(np.cumsum(widths), n); starts = np.concatenate([[0], edges[:-1]])
-        idx = np.searchsorted(edges, col, side='right'); idx = np.minimum(idx, len(widths) - 1)
-        local = col - starts[idx]
-        colors = pal[rng.integers(0, len(pal), len(widths))] * rng.uniform(.9, 1.1, (len(widths), 1))
-        band = slice(y, y + rh)
-        rgb[band] = colors[idx][None, :, :]
-        grout = (local < g)[None, :] | (np.arange(rh) < g)[:, None]
-        hh = np.where(grout, 0, 1.0)
-        rgb[band][grout] = (.36, .34, .31)
-        h[band] = hh
-        y += rh
-    rgb *= (.82 + .36 * noise)[..., None]
-    h = h + .35 * noise
-    return image('stone', rgb), image('stone_n', normal_from(h, 3.0), True)
-
-def tex_paving():
-    tx = X * 4; ty = Y * 4
-    jx = (tx % 1) < .014; jy = (ty % 1) < .014
-    joint = jx | jy
-    tone = rng.uniform(.9, 1.08, (4, 4))[ty.astype(int) % 4, tx.astype(int) % 4]
-    t = fbm(N, 8, 4)
-    rgb = lerp((.56, .54, .5), (.68, .66, .62), t) * tone[..., None]
-    rgb[joint] = (.3, .29, .27)
-    h = .2 * t - joint
-    return image('paving', rgb), image('paving_n', normal_from(h, 2.0), True)
-
-def tex_grass():
-    base = fbm(N, 6, 5); fine = vnoise(N, 256); blade = vnoise(N, 512, 96)
-    t = .4 * base + .35 * fine + .25 * blade
-    rgb = lerp((.09, .15, .05), (.22, .29, .11), t)
-    dry = np.clip((fbm(N, 3, 3) - .58) * 4, 0, 1) * .5
-    rgb = rgb * (1 - dry[..., None]) + np.array((.42, .42, .2), np.float32) * dry[..., None]
-    return image('grass', rgb), image('grass_n', normal_from(fine * .6 + blade * .4, 2.5), True)
-
-def tex_soil():
-    t = .5 + .5 * np.sin(2 * np.pi * (Y * 7 + fbm(N, 4, 3) * 1.6))
-    return image('soil', lerp((.3, .22, .15), (.45, .34, .24), .6 * t + .4 * vnoise(N, 128)))
+# Photo-scanned CC0 textures from Poly Haven (models/tex/<asset>_{diffuse,nor_gl,rough}.jpg, 1k).
+# sat pulls the colour towards grey, mul tints it, so the scans sit in the house's own palette.
+TEX = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'tex')
+# Normal maps go to 512 px (fine detail they add is lost at hero distance anyway); size= shrinks every map, for the
+# ground that the instanced lawn mostly covers. Keeps house.glb around 5 MB instead of 15.
+def scan(asset, sat=1., mul=(1, 1, 1), size=1024):
+    def load(kind, data, n):
+        img = bpy.data.images.load(os.path.join(TEX, f'{asset}_{kind}.jpg'))
+        if data: img.colorspace_settings.name = 'Non-Color'
+        if n < img.size[0]:
+            img.scale(n, n)
+            img.filepath_raw = os.path.join(TMP, f'{asset}_{kind}.png'); img.file_format = 'PNG'; img.save()
+        return img
+    d = load('diffuse', False, size)
+    if sat != 1 or mul != (1, 1, 1):
+        a = np.array(d.pixels[:], np.float32).reshape(-1, 4)
+        g = a[:, :3] @ np.array((.2126, .7152, .0722), np.float32)
+        a[:, :3] = np.clip((g[:, None] + (a[:, :3] - g[:, None]) * sat) * np.array(mul, np.float32), 0, 1)
+        img = bpy.data.images.new(asset, d.size[0], d.size[1]); img.pixels.foreach_set(a.ravel())
+        img.filepath_raw = os.path.join(TMP, asset + '.png'); img.file_format = 'PNG'; img.save()
+        d = img
+    return d, load('nor_gl', True, min(size, 512)), load('rough', True, min(size, 512))
 
 def tex_leaf():
     t = .5 * fbm(N, 8, 4) + .5 * vnoise(N, 160)
@@ -162,7 +104,7 @@ def inp(node, *names):
         if n in node.inputs: return node.inputs[n]
 
 MATS, UVS = {}, {}
-def mat(name, color=(1, 1, 1), rough=.8, metal=0., tex=None, nrm=None, nrm_k=1., alpha=1., emit=None, ds=False, uv=1.):
+def mat(name, color=(1, 1, 1), rough=.8, metal=0., tex=None, nrm=None, nrm_k=1., alpha=1., emit=None, ds=False, uv=1., rmap=None):
     m = bpy.data.materials.new(name); m.use_nodes = True
     nt = m.node_tree; p = nt.nodes.get('Principled BSDF')
     inp(p, 'Base Color').default_value = (*color, 1)
@@ -175,6 +117,9 @@ def mat(name, color=(1, 1, 1), rough=.8, metal=0., tex=None, nrm=None, nrm_k=1.,
         t2 = nt.nodes.new('ShaderNodeTexImage'); t2.image = nrm
         nm = nt.nodes.new('ShaderNodeNormalMap'); nm.inputs['Strength'].default_value = nrm_k
         nt.links.new(t2.outputs['Color'], nm.inputs['Color']); nt.links.new(nm.outputs['Normal'], inp(p, 'Normal'))
+    if rmap:
+        t3 = nt.nodes.new('ShaderNodeTexImage'); t3.image = rmap
+        nt.links.new(t3.outputs['Color'], inp(p, 'Roughness'))
     if alpha < 1:
         inp(p, 'Alpha').default_value = alpha
         for k, v in (('blend_method', 'BLEND'), ('surface_render_method', 'BLENDED')):
@@ -188,14 +133,16 @@ def mat(name, color=(1, 1, 1), rough=.8, metal=0., tex=None, nrm=None, nrm_k=1.,
     MATS[name] = m; UVS[name] = uv
     return m
 
-mat('plaster', tex=tex_plaster(), rough=.92, uv=3)
-mat('concrete', tex=tex_concrete(), rough=.88, uv=3)
-w, wn = tex_wood('wood', (.74, .52, .32), (.5, .32, .18)); mat('wood', tex=w, nrm=wn, rough=.55, uv=1.4)
-w, wn = tex_wood('wood_dark', (.42, .27, .16), (.24, .14, .08)); mat('wood_dark', tex=w, nrm=wn, rough=.5, uv=1.4)
-s, sn = tex_stone(); mat('stone', tex=s, nrm=sn, rough=.85, uv=2.4)
-s, sn = tex_paving(); mat('paving', tex=s, nrm=sn, rough=.8, uv=2.4)
-s, sn = tex_grass(); mat('grass', tex=s, nrm=sn, rough=.95, uv=4)
-mat('soil', tex=tex_soil(), rough=.95, uv=2)
+def real(name, asset, uv, nrm_k=1., **kw):
+    d, n, r = scan(asset, **kw); mat(name, tex=d, nrm=n, rmap=r, nrm_k=nrm_k, uv=uv)
+real('plaster', 'white_plaster_rough_01', 2, sat=.6, mul=(.9, .88, .84))
+real('concrete', 'concrete_wall_008', 3)
+real('wood', 'fine_grained_wood', 1.4)
+real('wood_dark', 'dark_wood', 1.4)
+real('stone', 'stacked_stone_wall', 2, sat=.35, mul=(1.15, 1.12, 1.08))
+real('paving', 'interlocking_concrete_pavers', 2.4, sat=.4, mul=(1.25, 1.22, 1.18))
+real('grass', 'leafy_grass', 3, size=512)
+real('soil', 'brown_mud_leaves_01', 2, size=512)
 mat('leaf', tex=tex_leaf(), rough=.8, uv=1.5)
 mat('solar', tex=tex_solar(), rough=.2, metal=.3, uv=1)
 mat('metal', (.08, .08, .09), rough=.35, metal=.7)
@@ -206,7 +153,7 @@ mat('rug', (.76, .7, .6), rough=1)
 mat('white', (.93, .92, .89), rough=.6)
 mat('dark', (.13, .12, .11), rough=.5)
 mat('lamp', (1, .92, .8), rough=.5, emit=(1, .78, .5))
-s_, sn_ = tex_terrace(); mat('terrace', tex=s_, nrm=sn_, rough=.85, uv=2.4)
+real('terrace', 'concrete_tiles', 3, sat=.4, mul=(1.3, 1.28, 1.24))
 mat('pvc', (.42, .42, .4), rough=.5)
 mat('ac', (.82, .82, .8), rough=.45)
 mat('curtain', (.9, .87, .82), rough=1)
@@ -735,6 +682,6 @@ for name, pos in LIGHTS:
 
 kw = dict(filepath=OUT, export_format='GLB', export_cameras=False, export_lights=False,
           export_draco_mesh_compression_enable=True, export_draco_mesh_compression_level=7)
-try: bpy.ops.export_scene.gltf(**kw, export_image_format='JPEG')
+try: bpy.ops.export_scene.gltf(**kw, export_image_format='JPEG', export_jpeg_quality=80)
 except TypeError: bpy.ops.export_scene.gltf(**kw)
 print('EXPORTED', OUT, os.path.getsize(OUT), 'bytes,', sum(len(f) for _, f, _ in ACC.values()), 'faces')

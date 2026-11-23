@@ -32,7 +32,7 @@
   const sprite = document.createElement('div');
   sprite.innerHTML = '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' +
     Object.entries(ic).map(([k, v]) => `<symbol id="i-${k}" viewBox="0 0 24 24">${v}</symbol>`).join('') +
-    '<symbol id="logo" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" style="fill:var(--ink)"/><path d="M8 26V15l9-7 9 7v11M12.5 26v-7.5L17 23l4.5-4.5V26" fill="none" style="stroke:var(--bg)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></symbol></svg>';
+    '<symbol id="logo" viewBox="0 0 34 34"></symbol></svg>';
   document.body.prepend(sprite.firstChild);
 
   const yr = $('#yr'); if (yr) yr.textContent = new Date().getFullYear();
@@ -125,14 +125,15 @@
 
   // ---- bottom dock: the header scrolls away with the hero, then this dock rises from the bottom.
   // Warm light sweeps across it as you read down the page (--p); the current page's tab is highlighted.
-  const navLinks = [...$$('.pill-nav a')].filter(a => a.getAttribute('href') !== 'index.html');
+  const up = (document.currentScript?.getAttribute('src') || '').replace(/js\/main\.js.*$/, ''); // '../' on pages in previews/
+  const navLinks = [...$$('.pill-nav a')].filter(a => !/^(\.\.?\/)*(index\.html)?$/.test(a.getAttribute('href')));
   const dock = document.createElement('nav');
   dock.className = 'dock'; dock.setAttribute('aria-label', 'Quick links'); dock.inert = true;
-  dock.innerHTML = '<a class="dock-logo" href="index.html" aria-label="Manidhay Business Services, home"><svg aria-hidden="true"><use href="#logo"/></svg></a>' +
+  dock.innerHTML = `<a class="dock-logo" href="${up || './'}" aria-label="Manidhay Business Services, home"><svg aria-hidden="true"><use href="#logo"/></svg></a>` +
     navLinks.map(a => `<a class="tab" href="${a.getAttribute('href')}"${a.hasAttribute('aria-current') ? ' aria-current="page"' : ''}>${a.textContent}</a>`).join('') +
     '<button class="dmenu" type="button" aria-controls="drawer" aria-expanded="false">Menu</button>' +
     '<a class="call" href="tel:+919986470846" aria-label="Call +91 99864 70846"><svg class="i" aria-hidden="true"><use href="#i-ph"/></svg></a>' +
-    '<a class="btn btn-or" href="contact.html">Quote</a>';
+    `<a class="btn btn-or" href="${up}contact.html">Quote</a>`;
   document.body.append(dock);
   const heroEl = $('.hero-panel, .page-hero .panel');
   let dockOn = false;
@@ -172,14 +173,14 @@
     let i = 0;
     tops.forEach((t, k) => { if (t <= y + 2) i = k; });
     if (y >= max - 2) i = snaps.length - 1;                     // the footer snaps to the bottom, so it may start below scrollY
-    const end = tops[i] + snaps[i].offsetHeight;
+    const end = tops[i] + snaps[i].getBoundingClientRect().height;
     if (dir > 0 ? y + vh < end - 2 : y > tops[i] + 2) return;   // still inside a tall section: native scroll
     e.preventDefault();
     if (now < wheelLock) { wheelLock = Math.max(wheelLock, now + 200); return; }   // ignore the rest of this gesture
     const j = Math.min(snaps.length - 1, Math.max(0, i + dir));
     if (j === i) return;
-    const tall = snaps[j].offsetHeight > vh + 2;
-    const top = dir < 0 && tall ? tops[j] + snaps[j].offsetHeight - vh : tops[j];
+    const tall = snaps[j].getBoundingClientRect().height > vh + 2;
+    const top = dir < 0 && tall ? tops[j] + snaps[j].getBoundingClientRect().height - vh : tops[j];
     wheelLock = now + 750;
     scrollTo({ top: Math.min(max, Math.max(0, top)), behavior: still ? 'auto' : 'smooth' });
   }, { passive: false });

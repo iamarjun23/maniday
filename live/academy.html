@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F1E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0B0B0A" media="(prefers-color-scheme: dark)">
+<title>Academy | Manidhay Business Services</title>
+<meta name="description" content="Practical civil engineering courses from the Manidhay Academy, taught by the engineers who run our sites.">
+<link rel="canonical" href="https://www.manidhay.com/academy.html">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%232A2622'/><path d='M8 24V14l8-6 8 6v10M12 24v-7l4 4 4-4v7' fill='none' stroke='%23F5F1EA' stroke-width='2.2' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,300;1,400&family=Yeseva+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<style>
+/* hero */
+.ac-hero{padding:var(--gut)}
+.ac-hp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,72px);align-items:center;border-radius:var(--r-lg);background:var(--bg-2);padding:clamp(120px,12vw,150px) clamp(24px,5vw,72px) clamp(40px,5vw,72px);min-height:calc(100svh - 2*var(--gut))}
+.ac-hp h1{font-size:clamp(2.4rem,5.2vw,4.8rem);margin-top:var(--s4)}
+.ac-hp .lead{margin-top:var(--s5)}
+.ac-hp .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:var(--s6)}
+.ac-facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid var(--line-2)}
+.ac-facts div{display:grid;gap:2px}
+.ac-facts b{font-size:1.3rem;font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.ac-facts span{font-size:.85rem;color:var(--muted)}
+.ac-col{position:relative;aspect-ratio:4/4.4;max-height:72svh;justify-self:end;width:100%}
+.ac-col .main{position:absolute;inset:0 0 10% 12%;border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-3)}
+.ac-col .sub{position:absolute;left:0;bottom:0;width:44%;aspect-ratio:1;border-radius:var(--r-lg);overflow:hidden;border:6px solid var(--bg-2);box-shadow:var(--sh-2)}
+.ac-col img{width:100%;height:100%;object-fit:cover}
+.ac-col .batch{position:absolute;right:16px;top:16px;padding:14px 18px;display:grid;gap:2px;min-width:170px}
+.ac-col .batch small{font-size:var(--fs-xs);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ac-col .batch b{font-size:1.1rem;color:var(--ink)}
+.ac-col .batch span{font-size:.85rem;color:var(--accent-ink);font-weight:600}
+.ac-col .by{position:absolute;right:16px;bottom:calc(10% + 16px);display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px}
+.ac-col .by span{font-size:.85rem;font-weight:600;color:var(--ink)}
+.avs{display:flex}.avs img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--surface);margin-left:-10px}.avs img:first-child{margin-left:0}
+/* flagship */
+.ac-flag{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);border-radius:var(--r-lg);overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-2)}
+.ac-flag .pic{position:relative;min-height:420px}
+.ac-flag .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ac-flag .body{padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;gap:var(--s4)}
+.ac-flag h2{font-size:clamp(2rem,3.6vw,3.2rem)}
+.ac-flag .body>p{color:var(--muted)}
+.ac-steps{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid var(--line)}
+.ac-steps li{counter-increment:s;display:grid;grid-template-columns:34px 1fr auto;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+.ac-steps li::before{content:counter(s,decimal-leading-zero);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-size:.76rem;font-weight:700}
+.ac-steps b{font-weight:600}.ac-steps b span{font-weight:400;color:var(--muted);font-size:.92rem;margin-left:8px}
+.ac-steps small{font-size:.8rem;color:var(--muted);font-weight:600;white-space:nowrap}
+.ac-buy{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:auto;padding-top:var(--s3)}
+.ac-buy .price{font-size:clamp(2rem,3vw,2.6rem);font-weight:600;letter-spacing:-.04em;line-height:1}
+.ac-buy .price small{display:block;font-size:.82rem;font-weight:500;letter-spacing:0;color:var(--muted);margin-top:6px}
+.ac-buy .ctas{display:flex;gap:10px;flex-wrap:wrap}
+/* filter + course cards */
+.ac-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:var(--s5)}
+.ac-tabs button{font:inherit;font-weight:600;font-size:.92rem;min-height:44px;padding:8px 20px;border-radius:var(--r-pill);border:0;cursor:pointer;background:var(--surface);color:var(--ink);box-shadow:var(--sh-1);transition:background-color var(--t) var(--ease),color var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+.ac-tabs button:hover{box-shadow:var(--sh-2)}
+.ac-tabs button[aria-pressed="true"]{background:linear-gradient(135deg,var(--accent-2),var(--accent-3));color:var(--on-accent)}
+.ac-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.ac-card{position:relative;display:flex;flex-direction:column;border-radius:var(--r-lg);overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-1);transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease)}
+.ac-card:hover{transform:translateY(-4px);box-shadow:var(--sh-3)}
+.ac-card[hidden]{display:none}
+.ac-card .pic{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bg-2)}
+.ac-card .pic img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.ac-card:hover .pic img{transform:scale(1.05)}
+.ac-card .tagc{position:absolute;top:12px;left:12px;font-size:.74rem;font-weight:600;padding:6px 12px;border-radius:var(--r-pill)}
+.ac-card .wk{position:absolute;top:12px;right:12px;font-size:.74rem;font-weight:600;padding:6px 12px;border-radius:var(--r-pill)}
+.ac-card .body{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1}
+.ac-card h3{font-size:1.22rem}
+.ac-card p{color:var(--muted);font-size:.93rem;flex:1}
+.ac-card .who{display:flex;align-items:center;gap:10px;font-size:.85rem;color:var(--muted)}
+.ac-card .who img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.ac-card .who b{color:var(--ink);font-weight:600}
+.ac-card .ft{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;border-top:1px solid var(--line)}
+.ac-card .ft b{font-size:1.3rem;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ac-open{font:inherit;font-weight:600;font-size:.92rem;border:0;background:none;padding:0;cursor:pointer;color:var(--accent-ink);display:inline-flex;gap:6px;align-items:center}
+.ac-open::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.ac-open:focus-visible{outline:none}.ac-card:has(.ac-open:focus-visible){outline:3px solid var(--accent-2);outline-offset:3px}
+.ac-open .i{width:16px;height:16px;transition:transform var(--t) var(--ease)}
+.ac-card:hover .ac-open .i{transform:translateX(3px)}
+/* instructors */
+.ac-team{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s4)}
+.ac-team .mate .body p{display:none}
+/* how */
+.ac-how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4)}
+.ac-how figure{margin:0;border-radius:var(--r-lg);overflow:hidden;background:var(--surface);border:1px solid var(--line);box-shadow:var(--sh-1)}
+.ac-how .pic{aspect-ratio:16/10;overflow:hidden}.ac-how img{width:100%;height:100%;object-fit:cover}
+.ac-how figcaption{padding:20px 22px 24px;display:grid;gap:8px}
+.ac-how .k{font-size:var(--fs-xs);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink)}
+.ac-how h3{font-size:1.25rem}.ac-how p{color:var(--muted);font-size:.95rem}
+/* course dialog */
+.ac-dlg{width:min(880px,calc(100% - 2*var(--gut)));max-height:calc(100svh - 2*var(--gut));padding:0;border:0;border-radius:var(--r-lg);background:var(--surface);color:var(--ink);box-shadow:var(--sh-3);overflow:auto}
+.ac-dlg::backdrop{background:rgba(20,14,8,.55);backdrop-filter:blur(6px)}
+.ac-dlg[open]{animation:dlg .35s var(--ease)}
+@keyframes dlg{from{opacity:0;transform:translateY(16px) scale(.98)}}
+.ac-dlg .pic{position:relative;aspect-ratio:16/6.5;overflow:hidden}
+.ac-dlg .pic img{width:100%;height:100%;object-fit:cover}
+.ac-dlg .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(18,12,6,.75),transparent 60%)}
+.ac-dlg .pic h2{position:absolute;left:clamp(20px,3vw,36px);right:80px;bottom:20px;z-index:1;color:#FFF8F2;font-size:clamp(1.6rem,3.2vw,2.4rem)}
+.ac-dlg .x{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;font-size:1.4rem;line-height:1;display:grid;place-items:center;color:var(--ink)}
+.ac-dlg .dl-body{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(20px,3vw,40px);padding:clamp(20px,3vw,36px)}
+.ac-dlg h3{font-size:1.05rem;margin-bottom:10px}
+.ac-dlg .dl-body>div>p{color:var(--muted);margin-bottom:18px}
+.ac-dlg .ticks{grid-template-columns:1fr;margin-top:0}
+.ac-dlg aside{display:flex;flex-direction:column;gap:14px;padding:20px;border-radius:var(--r);background:var(--bg-2)}
+.ac-dlg dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:.92rem}
+.ac-dlg dt{color:var(--muted)}.ac-dlg dd{margin:0;font-weight:600}
+.ac-dlg .who{display:flex;gap:10px;align-items:center;font-size:.88rem}
+.ac-dlg .who img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.ac-dlg .who b{display:block}.ac-dlg .who span{color:var(--muted)}
+.ac-dlg .price{font-size:2rem;font-weight:600;letter-spacing:-.04em;line-height:1}
+.ac-dlg aside .btn{justify-content:center}
+@media (max-width:1000px){
+ .ac-hp,.ac-flag{grid-template-columns:1fr}
+ .ac-col{max-height:none;aspect-ratio:4/3.6}
+ .ac-flag .pic{min-height:0;aspect-ratio:16/9}
+ .ac-grid,.ac-how{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ac-team{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+ .ac-grid,.ac-how{grid-template-columns:1fr}
+ .ac-dlg .dl-body{grid-template-columns:1fr}
+ .ac-steps b span{display:none}
+ .ac-col .by{display:none}
+}
+</style>
+<script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" id="hdr">
+  <a href="./" class="brand" aria-label="Manidhay Business Services, home"><svg aria-hidden="true"><use href="#logo"/></svg>Manidhay</a>
+  <nav class="pill-nav" aria-label="Main">
+    <a href="./">Home</a>
+    <a href="services.html">Services</a>
+    <a href="projects.html">Projects</a>
+    <a href="academy.html" aria-current="page">Academy</a>
+    <a href="about.html">About</a>
+  </nav>
+  <div class="top-r">
+    <div class="pill duo">
+      <a href="tel:+919986470846"><svg class="i" aria-hidden="true"><use href="#i-ph"/></svg>Call us</a>
+      <a href="contact.html" class="btn btn-or">Get a quote</a>
+    </div>
+    <button class="theme" type="button" aria-label="Switch theme"><svg class="i sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer">Menu</button>
+  </div>
+</header>
+<nav class="drawer" id="drawer" aria-label="Mobile">
+  <button class="menu-btn close" id="menuClose" type="button" style="display:inline-flex">Close</button>
+  <a href="./">Home</a>
+  <a href="services.html">Services</a>
+  <a href="projects.html">Projects</a>
+  <a href="academy.html" aria-current="page">Academy</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="contact.html" class="btn btn-or">Get a quote</a>
+</nav>
+
+<main id="main">
+<!-- ponytail: photos are Manidhay project shots used as placeholders; instructor-to-course pairings, batch date, course names and fees are placeholders until the client confirms them (BRIEF.md 6) -->
+
+<section class="ac-hero">
+  <div class="ac-hp">
+    <div data-r>
+      <p class="eyebrow">Manidhay Academy</p>
+      <h1>Learn to build <em>from the people who build</em></h1>
+      <p class="lead">Practical civil engineering courses taught by our own engineers, with real drawings, real estimates and visits to live Manidhay sites.</p>
+      <div class="ctas"><a class="btn btn-or" href="#courses">Browse courses</a><a class="btn btn-line" href="#flagship">12-week programme</a></div>
+      <div class="ac-facts"><div><b>6</b><span>courses</span></div><div><b>2–12</b><span>weeks long</span></div><div><b>Weekends</b><span>live classes</span></div><div><b>Live sites</b><span>guided visits</span></div></div>
+    </div>
+    <div class="ac-col" data-r="scale">
+      <div class="main"><img src="https://www.manidhay.com/wp-content/uploads/2020/07/st-marys-school-project-chikmagalur-1.jpeg" alt="St. Mary's School, a Manidhay project in Chikmagalur" width="1280" height="960"></div>
+      <div class="sub"><img src="https://www.manidhay.com/wp-content/uploads/2020/07/commercial-building-at-t-c-palya-bangalore-12-1024x677.jpeg" alt="" width="1024" height="677"></div>
+      <div class="batch glass"><small>Next batch</small><b>January 2027</b><span>20 seats · weekends</span></div>
+      <div class="by glass"><div class="avs"><img src="img/team/sri-rama-rao.jpg" alt="" width="34" height="34"><img src="img/team/sridevi.jpg" alt="" width="34" height="34"><img src="img/team/raghavendra.jpg" alt="" width="34" height="34"><img src="img/team/madhan.jpg" alt="" width="34" height="34"></div><span>Taught by our engineers</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="flagship">
+  <div class="wrap">
+    <div class="ac-flag" data-r>
+      <div class="pic"><img src="https://www.manidhay.com/wp-content/uploads/2018/06/vistara-county-resort-chikmagalur-3.jpg" alt="Vistara County Resort, a Manidhay project in Chikmagalur" loading="lazy" width="1280" height="960"><span class="tagc glass" style="position:absolute;top:18px;left:18px;padding:8px 14px;font-size:.82rem;font-weight:600;border-radius:var(--r-pill)">Flagship · 12 weeks</span></div>
+      <div class="body">
+        <span class="chap"><b>01</b>Flagship programme</span>
+        <h2>The Site-Ready <em>Engineer</em></h2>
+        <p>Follow one building from plot to handover, the way we deliver it. You finish with a portfolio of real project work and a certificate.</p>
+        <ol class="ac-steps"><li><b>Plan<span>plot and bylaws</span></b><small>Wk 1–2</small></li><li><b>Structure<span>frame and footings</span></b><small>Wk 3–5</small></li><li><b>Estimate<span>BOQ and costing</span></b><small>Wk 6–8</small></li><li><b>Approve<span>sanction file</span></b><small>Wk 9–10</small></li><li><b>Build<span>site visits and handover</span></b><small>Wk 11–12</small></li></ol>
+        <div class="ac-buy"><p class="price">₹24,999<small>Full programme · EMI available</small></p><div class="ctas"><a class="btn btn-or" href="contact.html?service=academy">Reserve a seat</a><a class="btn btn-line" href="contact.html?service=academy">Get the syllabus</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="courses">
+  <div class="wrap">
+    <div class="head" data-r>
+      <div><span class="chap"><b>02</b>Short courses</span><h2>Pick a course, <em>start this month</em></h2></div>
+      <p>Tap any course to see what you will learn, who teaches it and what it costs.</p>
+    </div>
+    <div class="ac-tabs" role="group" aria-label="Show courses for">
+      <button type="button" aria-pressed="true" data-f="all">All courses</button><button type="button" aria-pressed="false" data-f="students">Students &amp; graduates</button><button type="button" aria-pressed="false" data-f="engineers">Practising engineers</button><button type="button" aria-pressed="false" data-f="homeowners">Homeowners</button>
+    </div>
+    <div class="ac-grid"><article class="ac-card" data-for="students" data-r style="--d:0.0s"><div class="pic"><img src="https://www.manidhay.com/wp-content/uploads/2018/06/aura-homestay-chikmagalur-2.jpg" alt="" loading="lazy" width="1024" height="640"><span class="tagc glass">Beginners</span><span class="wk glass">6 weeks</span></div><div class="body"><h3>Residential planning: plot to plan</h3><p>Setbacks, bylaws and a home plan that works on site</p><div class="who"><img src="img/team/sridevi.jpg" alt="" width="30" height="30" loading="lazy"><span>with <b>Sridevi S Bhat</b></span></div><div class="ft"><b>₹7,999</b><button type="button" class="ac-open" data-open="dlg-plan" aria-haspopup="dialog">View course<svg class="i" aria-hidden="true"><use href="#i-r"/></svg></button></div></div></article><article class="ac-card" data-for="engineers" data-r style="--d:0.08s"><div class="pic"><img src="https://www.manidhay.com/wp-content/uploads/2020/07/commercial-building-at-t-c-palya-bangalore-12-1024x677.jpeg" alt="" loading="lazy" width="1024" height="640"><span class="tagc glass">Engineers</span><span class="wk glass">8 weeks</span></div><div class="body"><h3>Structural design for practising engineers</h3><p>Beams, columns, slabs and footings, detailed and checked</p><div class="who"><img src="img/team/sri-rama-rao.jpg" alt="" width="30" height="30" loading="lazy"><span>with <b>Sri Rama Rao T A</b></span></div><div class="ft"><b>₹12,999</b><button type="button" class="ac-open" data-open="dlg-struct" aria-haspopup="dialog">View course<svg class="i" aria-hidden="true"><use href="#i-r"/></svg></button></div></div></article><article class="ac-card" data-for="students engineers homeowners" data-r style="--d:0.16s"><div class="pic"><img src="https://www.manidhay.com/wp-content/uploads/2020/07/mrf-showroom-i-g-road-chikmagalur-3-scaled-1024x573.jpg" alt="" loading="lazy" width="1024" height="640"><span class="tagc glass">All levels</span><span class="wk glass">4 weeks</span></div><div class="body"><h3>Estimation, costing &amp; BOQ</h3><p>Quantity take-offs, rate analysis and bank-standard valuation</p><div class="who"><img src="img/team/raghavendra.jpg" alt="" width="30" height="30" loading="lazy"><span>with <b>Raghavendra J</b></span></div><div class="ft"><b>₹5,999</b><button type="button" class="ac-open" data-open="dlg-est" aria-haspopup="dialog">View course<svg class="i" aria-hidden="true"><use href="#i-r"/></svg></button></div></div></article><article class="ac-card" data-for="students engineers" data-r style="--d:0.0s"><div class="pic"><img src="https://www.manidhay.com/wp-content/uploads/2018/06/vistara-county-resort-chikmagalur-3.jpg" alt="" loading="lazy" width="1024" height="640"><span class="tagc glass">Engineers</span><span class="wk glass">6 weeks</span></div><div class="body"><h3>Site execution &amp; quality control</h3><p>Sequencing, checklists, material tests and daily reports</p><div class="who"><img src="img/team/madhan.jpg" alt="" width="30" height="30" loading="lazy"><span>with <b>Madhan N R</b></span></div><div class="ft"><b>₹9,999</b><button type="button" class="ac-open" data-open="dlg-site" aria-haspopup="dialog">View course<svg class="i" aria-hidden="true"><use href="#i-r"/></svg></button></div></div></article><article class="ac-card" data-for="students engineers homeowners" data-r style="--d:0.08s"><div class="pic"><img src="https://www.manidhay.com/wp-content/uploads/2018/06/mahalakshmi-temple-chikmagalur-4.jpg" alt="" loading="lazy" width="1024" height="640"><span class="tagc glass">All levels</span><span class="wk glass">3 weeks</span></div><div class="body"><h3>Approvals &amp; building licensing</h3><p>Documents, drawings, fees and follow-ups at each step</p><div class="who"><img src="img/team/prajna.jpg" alt="" width="30" height="30" loading="lazy"><span>with <b>Prajna Ganapathy P</b></span></div><div class="ft"><b>₹4,999</b><button type="button" class="ac-open" data-open="dlg-appr" aria-haspopup="dialog">View course<svg class="i" aria-hidden="true"><use href="#i-r"/></svg></button></div></div></article><article class="ac-card" data-for="homeowners" data-r style="--d:0.16s"><div class="pic"><img src="https://www.manidhay.com/wp-content/uploads/2020/07/residence-at-mudigere-1-1024x720.jpeg" alt="" loading="lazy" width="1024" height="640"><span class="tagc glass">Homeowners</span><span class="wk glass">2 weeks</span></div><div class="body"><h3>Build your own home, wisely</h3><p>Budgets, loans, contracts and what to check before you pay</p><div class="who"><img src="img/team/sagar.jpg" alt="" width="30" height="30" loading="lazy"><span>with <b>Sagar Naik B S</b></span></div><div class="ft"><b>₹2,999</b><button type="button" class="ac-open" data-open="dlg-home" aria-haspopup="dialog">View course<svg class="i" aria-hidden="true"><use href="#i-r"/></svg></button></div></div></article></div>
+  </div>
+</section>
+
+<section class="sec" id="team">
+  <div class="wrap">
+    <div class="head" data-r>
+      <div><span class="chap"><b>03</b>Your instructors</span><h2>Taught by the people <em>who run our sites</em></h2></div>
+      <p>No full-time lecturers. Every class is led by an engineer who is designing, costing or building a real project that week.</p>
+    </div>
+    <div class="ac-team" data-stagger><article class="mate" data-r><div class="portrait" style="background:var(--t2)" aria-hidden="true"><img src="img/team/sri-rama-rao.jpg" alt="" loading="lazy" width="768" height="758"></div><div class="body"><span class="role">Technical head</span><h4>Sri Rama Rao T A</h4></div></article><article class="mate" data-r><div class="portrait" style="background:var(--t2)" aria-hidden="true"><img src="img/team/sridevi.jpg" alt="" loading="lazy" width="768" height="758"></div><div class="body"><span class="role">Architect</span><h4>Sridevi S Bhat</h4></div></article><article class="mate" data-r><div class="portrait" style="background:var(--t2)" aria-hidden="true"><img src="img/team/raghavendra.jpg" alt="" loading="lazy" width="768" height="758"></div><div class="body"><span class="role">Financial advisor</span><h4>Raghavendra J</h4></div></article><article class="mate" data-r><div class="portrait" style="background:var(--t2)" aria-hidden="true"><img src="img/team/madhan.jpg" alt="" loading="lazy" width="768" height="758"></div><div class="body"><span class="role">Site engineer</span><h4>Madhan N R</h4></div></article></div>
+  </div>
+</section>
+
+<section class="sec alt" id="how">
+  <div class="wrap">
+    <div class="head" data-r>
+      <div><span class="chap"><b>04</b>How you learn</span><h2>Class, site, <em>portfolio</em></h2></div>
+      <p>Every course follows the same rhythm, so you learn it, see it and then do it yourself.</p>
+    </div>
+    <div class="ac-how" data-stagger>
+      <figure><div class="pic"><img src="https://www.manidhay.com/wp-content/uploads/2020/07/residence-at-mudigere-1-1024x720.jpeg" alt="" loading="lazy" width="1024" height="720"></div><figcaption><span class="k">Step 1</span><h3>Learn from real drawings</h3><p>Live weekend classes using plans, structural drawings and BOQs from our projects.</p></figcaption></figure>
+      <figure><div class="pic"><img src="https://www.manidhay.com/wp-content/uploads/2018/06/mahalakshmi-temple-chikmagalur-4.jpg" alt="" loading="lazy" width="1280" height="960"></div><figcaption><span class="k">Step 2</span><h3>Walk a live site</h3><p>Visit an active Manidhay project and see the drawing become a building.</p></figcaption></figure>
+      <figure><div class="pic"><img src="https://www.manidhay.com/wp-content/uploads/2018/06/aura-homestay-chikmagalur-2.jpg" alt="" loading="lazy" width="1280" height="960"></div><figcaption><span class="k">Step 3</span><h3>Leave with a portfolio</h3><p>Finish with project work you can show a client or an employer.</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="dark">
+    <span class="chap"><b>05</b>Talk to us</span>
+    <h2 style="margin-top:22px">Not sure which <em>course?</em></h2>
+    <p class="next">Tell us where you are in your studies or career and we will suggest where to start.</p>
+    <div class="ctas"><a class="btn btn-or" href="contact.html?service=academy">Ask the Academy</a><a class="btn btn-line" href="tel:+919986470846">Call +91 99864 70846</a></div>
+  </div>
+</section>
+<dialog class="ac-dlg" id="dlg-plan" aria-labelledby="dlg-plan-t">
+  <div class="pic"><img src="https://www.manidhay.com/wp-content/uploads/2018/06/aura-homestay-chikmagalur-2.jpg" alt="" width="1024" height="420"><h2 id="dlg-plan-t">Residential planning: plot to plan</h2></div>
+  <form method="dialog"><button class="x glass" aria-label="Close">&times;</button></form>
+  <div class="dl-body">
+    <div><p>Go from an empty plot to a home plan you could submit. You learn the bylaws, setbacks and space planning our architect uses on every house.</p><h3>What you will learn</h3><ul class="ticks"><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Read a site survey and plot sketch</li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Apply setbacks and local bylaws</li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Plan rooms, light and ventilation</li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Draw a submission-ready plan</li></ul></div>
+    <aside>
+      <div class="who"><img src="img/team/sridevi.jpg" alt="" width="40" height="40"><div><b>Sridevi S Bhat</b><span>Architect, your instructor</span></div></div>
+      <dl><dt>For</dt><dd>Beginners</dd><dt>Duration</dt><dd>6 weeks</dd><dt>Format</dt><dd>Weekend classes</dd></dl>
+      <p class="price">₹7,999</p>
+      <a class="btn btn-or" href="contact.html?service=academy">Enrol now</a>
+      <a class="btn btn-line" href="tel:+919986470846">Call to ask</a>
+    </aside>
+  </div>
+</dialog><dialog class="ac-dlg" id="dlg-struct" aria-labelledby="dlg-struct-t">
+  <div class="pic"><img src="https://www.manidhay.com/wp-content/uploads/2020/07/commercial-building-at-t-c-palya-bangalore-12-1024x677.jpeg" alt="" width="1024" height="420"><h2 id="dlg-struct-t">Structural design for practising engineers</h2></div>
+  <form method="dialog"><button class="x glass" aria-label="Close">&times;</button></form>
+  <div class="dl-body">
+    <div><p>Design and detail the frame of a real building, then have it checked the way our technical head checks every structure before it is built.</p><h3>What you will learn</h3><ul class="ticks"><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Load calculations to code</li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Beam, column and slab design</li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Footing design from soil reports</li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Detailing and bar bending schedules</li></ul></div>
+    <aside>
+      <div class="who"><img src="img/team/sri-rama-rao.jpg" alt="" width="40" height="40"><div><b>Sri Rama Rao T A</b><span>Technical head, your instructor</span></div></div>
+      <dl><dt>For</dt><dd>Engineers</dd><dt>Duration</dt><dd>8 weeks</dd><dt>Format</dt><dd>Weekend classes</dd></dl>
+      <p class="price">₹12,999</p>
+      <a class="btn btn-or" href="contact.html?service=academy">Enrol now</a>
+      <a class="btn btn-line" href="tel:+919986470846">Call to ask</a>
+    </aside>
+  </div>
+</dialog><dialog class="ac-dlg" id="dlg-est" aria-labelledby="dlg-est-t">
+  <div class="pic"><img src="https://www.manidhay.com/wp-content/uploads/2020/07/mrf-showroom-i-g-road-chikmagalur-3-scaled-1024x573.jpg" alt="" width="1024" height="420"><h2 id="dlg-est-t">Estimation, costing &amp; BOQ</h2></div>
+  <form method="dialog"><button class="x glass" aria-label="Close">&times;</button></form>
+  <div class="dl-body">
+    <div><p>Price a building line by line. You prepare the same BOQs and valuation reports banks ask us for before releasing a loan.</p><h3>What you will learn</h3><ul class="ticks"><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Quantity take-off from drawings</li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Rate analysis with current prices</li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Prepare a full BOQ</li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Bank-standard valuation reports</li></ul></div>
+    <aside>
+      <div class="who"><img src="img/team/raghavendra.jpg" alt="" width="40" height="40"><div><b>Raghavendra J</b><span>Financial advisor, your instructor</span></div></div>
+      <dl><dt>For</dt><dd>All levels</dd><dt>Duration</dt><dd>4 weeks</dd><dt>Format</dt><dd>Weekend classes</dd></dl>
+      <p class="price">₹5,999</p>
+      <a class="btn btn-or" href="contact.html?service=academy">Enrol now</a>
+      <a class="btn btn-line" href="tel:+919986470846">Call to ask</a>
+    </aside>
+  </div>
+</dialog><dialog class="ac-dlg" id="dlg-site" aria-labelledby="dlg-site-t">
+  <div class="pic"><img src="https://www.manidhay.com/wp-content/uploads/2018/06/vistara-county-resort-chikmagalur-3.jpg" alt="" width="1024" height="420"><h2 id="dlg-site-t">Site execution &amp; quality control</h2></div>
+  <form method="dialog"><button class="x glass" aria-label="Close">&times;</button></form>
+  <div class="dl-body">
+    <div><p>Learn to run a site day to day: what to check, in what order, and how to record it. Includes visits to an active Manidhay site.</p><h3>What you will learn</h3><ul class="ticks"><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Plan the work sequence</li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Quality checklists for each stage</li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Material and soil tests</li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Daily reports and site records</li></ul></div>
+    <aside>
+      <div class="who"><img src="img/team/madhan.jpg" alt="" width="40" height="40"><div><b>Madhan N R</b><span>Site engineer, your instructor</span></div></div>
+      <dl><dt>For</dt><dd>Engineers</dd><dt>Duration</dt><dd>6 weeks</dd><dt>Format</dt><dd>Weekend classes</dd></dl>
+      <p class="price">₹9,999</p>
+      <a class="btn btn-or" href="contact.html?service=academy">Enrol now</a>
+      <a class="btn btn-line" href="tel:+919986470846">Call to ask</a>
+    </aside>
+  </div>
+</dialog><dialog class="ac-dlg" id="dlg-appr" aria-labelledby="dlg-appr-t">
+  <div class="pic"><img src="https://www.manidhay.com/wp-content/uploads/2018/06/mahalakshmi-temple-chikmagalur-4.jpg" alt="" width="1024" height="420"><h2 id="dlg-appr-t">Approvals &amp; building licensing</h2></div>
+  <form method="dialog"><button class="x glass" aria-label="Close">&times;</button></form>
+  <div class="dl-body">
+    <div><p>Get through the approval process without guesswork. We walk through the documents, fees and follow-ups for each office.</p><h3>What you will learn</h3><ul class="ticks"><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Blueprint online approval</li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Documents each office asks for</li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Fees and timelines</li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Following up until sanction</li></ul></div>
+    <aside>
+      <div class="who"><img src="img/team/prajna.jpg" alt="" width="40" height="40"><div><b>Prajna Ganapathy P</b><span>Administrator, your instructor</span></div></div>
+      <dl><dt>For</dt><dd>All levels</dd><dt>Duration</dt><dd>3 weeks</dd><dt>Format</dt><dd>Weekend classes</dd></dl>
+      <p class="price">₹4,999</p>
+      <a class="btn btn-or" href="contact.html?service=academy">Enrol now</a>
+      <a class="btn btn-line" href="tel:+919986470846">Call to ask</a>
+    </aside>
+  </div>
+</dialog><dialog class="ac-dlg" id="dlg-home" aria-labelledby="dlg-home-t">
+  <div class="pic"><img src="https://www.manidhay.com/wp-content/uploads/2020/07/residence-at-mudigere-1-1024x720.jpeg" alt="" width="1024" height="420"><h2 id="dlg-home-t">Build your own home, wisely</h2></div>
+  <form method="dialog"><button class="x glass" aria-label="Close">&times;</button></form>
+  <div class="dl-body">
+    <div><p>A short course for families building a home. Learn enough to read your drawings, plan your budget and ask your builder the right questions.</p><h3>What you will learn</h3><ul class="ticks"><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Set a realistic budget</li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Construction loans and EMIs</li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Contracts and payment stages</li><li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>What to check on site before you pay</li></ul></div>
+    <aside>
+      <div class="who"><img src="img/team/sagar.jpg" alt="" width="40" height="40"><div><b>Sagar Naik B S</b><span>Site engineer, your instructor</span></div></div>
+      <dl><dt>For</dt><dd>Homeowners</dd><dt>Duration</dt><dd>2 weeks</dd><dt>Format</dt><dd>Weekend classes</dd></dl>
+      <p class="price">₹2,999</p>
+      <a class="btn btn-or" href="contact.html?service=academy">Enrol now</a>
+      <a class="btn btn-line" href="tel:+919986470846">Call to ask</a>
+    </aside>
+  </div>
+</dialog>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="fg">
+      <div>
+        <a href="./" class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>Manidhay</a>
+        <p>Civil engineering services and training from one team in Karnataka. Head office: Basavanahalli, Chikmagalur 577101. Branch in Bangalore.</p>
+      </div>
+      <div><h4>Services</h4><ul>
+        <li><a href="services.html#design">Engineering design</a></li><li><a href="services.html#architecture">Architecture</a></li><li><a href="services.html#approvals">Approvals</a></li><li><a href="services.html#loans">Loans &amp; finance</a></li><li><a href="services.html#construction">Construction</a></li><li><a href="services.html#walls">Compound walls</a></li></ul></div>
+      <div><h4>Company</h4><ul>
+        <li><a href="about.html">About us</a></li><li><a href="projects.html">Projects</a></li><li><a href="academy.html">Academy</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="tel:+919986470846">+91 99864 70846</a></li>
+        <li><a href="mailto:info@manidhay.com">info@manidhay.com</a></li>
+        <li><a href="https://www.facebook.com/ManidhayBusinessServices" target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href="https://www.instagram.com/manidhay" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+    </div>
+    <div class="fb"><span>© <span id="yr">2026</span> Manidhay Business Services. All rights reserved. · <a href="admin/" rel="nofollow">Admin</a></span><a href="#main">Back to top</a></div>
+  </div>
+</footer>
+
+<script src="js/content.js"></script>
+<script src="js/cms.js"></script>
+<script src="js/main.js"></script>
+<script>
+document.querySelectorAll('.ac-tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.ac-tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ document.querySelectorAll('.ac-card').forEach(c=>c.hidden=b.dataset.f!=='all'&&!c.dataset.for.split(' ').includes(b.dataset.f));
+});
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.open).showModal());
+document.querySelectorAll('.ac-dlg').forEach(d=>d.onclick=e=>{if(e.target===d)d.close()});
+</script>
+</body>
+</html>

@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%232A2622'/><path d='M8 24V14l8-6 8 6v10M12 24v-7l4 4 4-4v7' fill='none' stroke='%23F5F1EA' stroke-width='2.2' stroke-linejoin='round'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 <script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <script type="importmap">
@@ -28,9 +28,9 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top" id="hdr">
-  <a href="index.html" class="brand" aria-label="Manidhay Business Services, home"><svg aria-hidden="true"><use href="#logo"/></svg>Manidhay</a>
+  <a href="./" class="brand" aria-label="Manidhay Business Services, home"><svg aria-hidden="true"><use href="#logo"/></svg>Manidhay</a>
   <nav class="pill-nav" aria-label="Main">
-    <a href="index.html" aria-current="page">Home</a>
+    <a href="./" aria-current="page">Home</a>
     <a href="services.html">Services</a>
     <a href="projects.html">Projects</a>
     <a href="academy.html">Academy</a>
@@ -47,7 +47,7 @@
 </header>
 <nav class="drawer" id="drawer" aria-label="Mobile">
   <button class="menu-btn close" id="menuClose" type="button" style="display:inline-flex">Close</button>
-  <a href="index.html" aria-current="page">Home</a>
+  <a href="./" aria-current="page">Home</a>
   <a href="services.html">Services</a>
   <a href="projects.html">Projects</a>
   <a href="academy.html">Academy</a>
@@ -58,51 +58,34 @@
 
 <main id="main">
 
-<!-- ===== 1. HERO: the finished home assembles itself on load ===== -->
+<!-- ===== 1. HERO: a home is built on its plot while the family's car drives in; the door opens, the rooms light up ===== -->
 <section class="hero">
   <div class="hero-panel">
-    <canvas id="house" role="img" aria-label="3D model of a modern home, cut open to show a kitchen, a study and a bedroom inside"></canvas>
+    <canvas id="house" role="img" aria-label="3D model of a modern home being built on its plot. A car drives in and parks, the front door opens and the rooms light up."></canvas>
 
-    <div class="headline">
-      <p class="eyebrow">Civil engineering · Karnataka</p>
-      <h1>Build <em>Your</em><br>Perfect <em>Home</em></h1>
-    </div>
-
-    <div class="intro">
-      <p>From plot to keys: design, approvals, loans, construction and compound walls, handled by one team you can trust.</p>
-      <div class="row">
-        <a class="btn btn-or" href="#story">See how we build</a>
-        <a class="circ" href="tel:+919986470846" aria-label="Call +91 99864 70846"><svg class="i" aria-hidden="true"><use href="#i-ph"/></svg></a>
+    <div class="hero-head">
+      <div class="blk">
+        <p class="kick" data-at="built">Civil engineering · Karnataka</p>
+        <h1 class="m"><span class="big">Your <em>plot.</em></span><span class="sr"> Your keys. Everything in between, handled by one team.</span></h1>
+        <p class="dim" data-at="built">Where we start</p>
+      </div>
+      <div class="journey" data-at="open" aria-hidden="true"><p>Everything in between, <em>one team.</em></p><i></i></div>
+      <div class="blk right" aria-hidden="true">
+        <span class="kick"></span>
+        <div class="m" style="--i:2"><span class="big">Your <em>keys.</em></span></div>
+        <p class="dim" data-at="built">Where we finish</p>
       </div>
     </div>
 
-    <div class="stats">
-      <div class="stat s1 glass"><span>Family in building <svg class="i" aria-hidden="true"><use href="#i-tg"/></svg></span><b data-count="30">30+<small>years</small></b></div>
-      <div class="stat s2 glass"><span>Services, one team <svg class="i" aria-hidden="true"><use href="#i-tg"/></svg></span><b data-count="7" data-pad="2">07</b></div>
+    <div class="pins" data-at="open" aria-hidden="true">
+      <svg class="leaders"></svg>
+      <div class="pin" data-p="-1.5,7.9,-1" data-o="-80,-64">Design</div>
+      <div class="pin" data-p="2.6,2.4,3.6" data-o="-150,96">Construction</div>
+      <div class="pin" data-p="-10,.6,9.6" data-o="-40,-56">Compound walls</div>
     </div>
 
-    <div class="trust glass">
-      <div class="avs" aria-hidden="true">
-        <span style="background:var(--t1)">SR</span><span style="background:var(--t2)">PG</span><span style="background:var(--t3)">RJ</span><span style="background:var(--t4)">SB</span><span class="me"><svg class="i"><use href="#i-user"/></svg></span>
-      </div>
-      <p>Engineers, an architect and site teams. <b>One phone number</b> for your whole build.</p>
-    </div>
-
-    <div class="slider" role="region" aria-label="Services">
-      <div class="arrows">
-        <button type="button" id="prev" aria-label="Previous service"><svg class="i" aria-hidden="true"><use href="#i-l"/></svg></button>
-        <button type="button" id="next" aria-label="Next service"><svg class="i" aria-hidden="true"><use href="#i-r"/></svg></button>
-      </div>
-      <div class="track" id="track">
-        <a class="svc glass" href="services.html#design"><div class="hd"><h3>Engineering design</h3><span class="sq"><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></span></div><p>RCC and steel structures, MEP, fire and HVAC layouts, done to code.</p></a>
-        <a class="svc glass" href="services.html#architecture"><div class="hd"><h3>Architecture</h3><span class="sq"><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></span></div><p>Plans, elevations, 3D views and interiors around how your family lives.</p></a>
-        <a class="svc glass" href="services.html#approvals"><div class="hd"><h3>Government approvals</h3><span class="sq"><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></span></div><p>Plan sanction and licences, filed and followed up for you.</p></a>
-        <a class="svc glass" href="services.html#loans"><div class="hd"><h3>Loans &amp; finance</h3><span class="sq"><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></span></div><p>Bank loans for construction, valuation and estimation reports.</p></a>
-        <a class="svc glass" href="services.html#construction"><div class="hd"><h3>Construction</h3><span class="sq"><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></span></div><p>Supervised building with quality checks, foundation to handover.</p></a>
-        <a class="svc glass" href="services.html#walls"><div class="hd"><h3>Compound walls</h3><span class="sq"><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></span></div><p>Readymade concrete walls, installed in days.</p></a>
-        <a class="svc glass" href="academy.html"><div class="hd"><h3>Academy</h3><span class="sq"><svg class="i" aria-hidden="true"><use href="#i-arr"/></svg></span></div><p>Practical courses for students, engineers and homeowners.</p></a>
-      </div>
-    </div>
+    <a class="scroll" href="#story" data-at="open"><i aria-hidden="true"></i>Scroll to see how we build</a>
+    <a class="go" href="contact.html" data-at="open"><span><small>Start here</small>Book a site visit</span><b aria-hidden="true">→</b></a>
   </div>
 </section>
 
@@ -153,7 +136,7 @@
 
 <!-- ===== 4. SCROLL STORY: the home is built as you scroll ===== -->
 <section class="story" id="story" aria-labelledby="story-h">
-  <div class="story-intro sec" style="padding-bottom:clamp(24px,4vw,48px)">
+  <div class="story-intro sec" style="padding-bottom:clamp(24px,calc(4*var(--vw)),48px)">
     <p class="eyebrow">How we work</p>
     <h2 id="story-h">Bhoomi puja <em>to</em> griha pravesha</h2>
     <p>Every home begins with a bhoomi puja and ends with a housewarming. Scroll to watch one come together, step by step, the way we deliver it.</p>
@@ -164,16 +147,14 @@
     <div class="story-stage">
       <div class="story-frame">
         <canvas id="build" role="img" aria-label="3D model of a home that is built step by step as you scroll"></canvas>
-        <span class="story-num" id="storyNum" aria-hidden="true">01</span>
-        <span class="story-label glass" id="storyLabel" aria-hidden="true"><i></i><span>Site selection</span></span>
+        <p class="story-now" aria-hidden="true"><span class="story-num" id="storyNum">01</span><span><small>Step of 06</small><b id="storyLabel">Site selection</b></span></p>
         <ol class="story-rail glass" aria-hidden="true"><li>Site</li><li>Design</li><li>Approvals</li><li>Finance</li><li>Build</li><li>Handover</li></ol>
       </div>
     </div>
     <ol class="story-steps">
       <li class="story-step">
         <article class="story-card">
-          <div class="top-line"><span class="n">01</span><span class="sq soft sq-lg"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span></div>
-          <span class="tag">Bhoomi</span>
+          <div class="top-line"><span class="sq soft"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg></span><span class="tag">Bhoomi</span><span class="n">01<small>/06</small></span></div>
           <h3>Site selection</h3>
           <p>Before you buy or build, we check that the plot can carry the home you have in mind.</p>
           <ul>
@@ -181,12 +162,12 @@
             <li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Soil testing and geotechnical investigation</li>
             <li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Setbacks and layout planning for your plot</li>
           </ul>
+          <p class="next">Next<b>Design</b></p>
         </article>
       </li>
       <li class="story-step">
         <article class="story-card">
-          <div class="top-line"><span class="n">02</span><span class="sq soft sq-lg"><svg class="i" aria-hidden="true"><use href="#i-arch"/></svg></span></div>
-          <span class="tag">Nakshe</span>
+          <div class="top-line"><span class="sq soft"><svg class="i" aria-hidden="true"><use href="#i-arch"/></svg></span><span class="tag">Nakshe</span><span class="n">02<small>/06</small></span></div>
           <h3>Design</h3>
           <p>Architecture and structure are drawn together, so the plan you love is one that can be built, and is costed early.</p>
           <ul>
@@ -195,12 +176,12 @@
             <li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>MEP, fire fighting and HVAC layouts</li>
             <li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Estimation and BOQ</li>
           </ul>
+          <p class="next">Next<b>Approvals</b></p>
         </article>
       </li>
       <li class="story-step">
         <article class="story-card">
-          <div class="top-line"><span class="n">03</span><span class="sq soft sq-lg"><svg class="i" aria-hidden="true"><use href="#i-stamp"/></svg></span></div>
-          <span class="tag">Anumati</span>
+          <div class="top-line"><span class="sq soft"><svg class="i" aria-hidden="true"><use href="#i-stamp"/></svg></span><span class="tag">Anumati</span><span class="n">03<small>/06</small></span></div>
           <h3>Approvals</h3>
           <p>We prepare the drawings and documents, file them, and follow up until the approval is in your hands.</p>
           <ul>
@@ -209,12 +190,12 @@
             <li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>PWD SR estimation</li>
           </ul>
           <span class="stamp"><svg class="i" aria-hidden="true"><use href="#i-seal"/></svg>Approved</span>
+          <p class="next">Next<b>Finance</b></p>
         </article>
       </li>
       <li class="story-step">
         <article class="story-card">
-          <div class="top-line"><span class="n">04</span><span class="sq soft sq-lg"><svg class="i" aria-hidden="true"><use href="#i-rupee"/></svg></span></div>
-          <span class="tag">Saala</span>
+          <div class="top-line"><span class="sq soft"><svg class="i" aria-hidden="true"><use href="#i-rupee"/></svg></span><span class="tag">Saala</span><span class="n">04<small>/06</small></span></div>
           <h3>Finance</h3>
           <p>Construction and mortgage loans arranged, with the estimates and valuation reports banks ask for, so money is released in step with the work.</p>
           <ul>
@@ -223,12 +204,12 @@
           </ul>
           <div class="tranche" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <small aria-hidden="true"><span>Released in step with the work</span></small>
+          <p class="next">Next<b>Construction</b></p>
         </article>
       </li>
       <li class="story-step">
         <article class="story-card">
-          <div class="top-line"><span class="n">05</span><span class="sq soft sq-lg"><svg class="i" aria-hidden="true"><use href="#i-crane"/></svg></span></div>
-          <span class="tag">Nirmana</span>
+          <div class="top-line"><span class="sq soft"><svg class="i" aria-hidden="true"><use href="#i-crane"/></svg></span><span class="tag">Nirmana</span><span class="n">05<small>/06</small></span></div>
           <h3>Construction</h3>
           <p>Our engineers supervise the build with quality checks at every stage, and keep you updated in online meetings.</p>
           <ul>
@@ -237,16 +218,16 @@
             <li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Project management consultancy</li>
             <li><svg class="i" aria-hidden="true"><use href="#i-ok"/></svg>Progress updates without travelling to site</li>
           </ul>
+          <p class="next">Next<b>Handover</b></p>
         </article>
       </li>
       <li class="story-step">
         <article class="story-card">
-          <div class="top-line"><span class="n">06</span><span class="sq soft sq-lg"><svg class="i" aria-hidden="true"><use href="#i-arch"/></svg></span></div>
-          <span class="tag">Griha pravesha</span>
+          <div class="top-line"><span class="sq soft"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg></span><span class="tag">Griha pravesha</span><span class="n">06<small>/06</small></span></div>
           <h3>Handover</h3>
           <p>Completion documents in order and the keys in your hand. The lights are on, and it is time for the housewarming.</p>
           <span class="keys" aria-hidden="true"><svg class="i"><use href="#i-key"/></svg></span>
-          <div class="ctas" style="margin-top:24px"><a class="btn btn-or" href="contact.html?service=complete">Start your home</a></div>
+          <div class="ctas"><a class="btn btn-or" href="contact.html?service=complete">Start your home</a></div>
         </article>
       </li>
     </ol>
@@ -272,8 +253,8 @@
           <ul><li>Residential and commercial buildings</li><li>Layout development</li><li>Renovation and retrofitting</li><li>Estimation and BOQ</li><li>Project management</li></ul></div>
         <span class="bt-go" aria-hidden="true"><svg class="i"><use href="#i-arr"/></svg></span>
       </a>
-      <a class="bt" href="services.html#design">
-        <span class="sq soft"><svg class="i" aria-hidden="true"><use href="#i-design"/></svg></span>
+      <a class="bt bt-photo" href="services.html#design">
+        <img src="https://www.manidhay.com/wp-content/uploads/2020/07/commercial-building-at-t-c-palya-bangalore-12-1024x677.jpeg" alt="" width="1024" height="677" loading="lazy" decoding="async">
         <div class="bt-txt"><span class="bt-n">01</span><h3>Engineering design</h3>
           <ul><li>RCC and steel design</li><li>Detailing</li><li>MEP, fire, HVAC</li><li>Soil testing</li></ul></div>
         <span class="bt-go" aria-hidden="true"><svg class="i"><use href="#i-arr"/></svg></span>
@@ -290,18 +271,18 @@
           <ul><li>Readymade concrete walls</li><li>Design and installation</li></ul></div>
         <span class="bt-go" aria-hidden="true"><svg class="i"><use href="#i-arr"/></svg></span>
       </a>
-      <a class="bt" href="services.html#approvals">
-        <span class="sq soft"><svg class="i" aria-hidden="true"><use href="#i-stamp"/></svg></span>
+      <a class="bt bt-photo" href="services.html#approvals">
+        <img src="https://www.manidhay.com/wp-content/uploads/2018/06/aura-homestay-chikmagalur-2.jpg" alt="" width="1024" height="682" loading="lazy" decoding="async">
         <div class="bt-txt"><span class="bt-n">03</span><h3>Government approvals</h3>
           <ul><li>Blueprint online approval</li><li>PWD SR estimation</li><li>Local body approvals</li></ul></div>
         <span class="bt-go" aria-hidden="true"><svg class="i"><use href="#i-arr"/></svg></span>
       </a>
-      <a class="bt bt-sm" href="services.html#loans">
-        <span class="sq soft"><svg class="i" aria-hidden="true"><use href="#i-rupee"/></svg></span>
+      <a class="bt bt-photo bt-sm" href="services.html#loans">
+        <img src="https://www.manidhay.com/wp-content/uploads/2020/07/mrf-showroom-i-g-road-chikmagalur-3-scaled-1024x573.jpg" alt="" width="1024" height="573" loading="lazy" decoding="async">
         <div class="bt-txt"><span class="bt-n">04</span><h3>Loans &amp; finance</h3><p>Construction and mortgage loans, valuation reports.</p></div>
       </a>
-      <a class="bt bt-sm" href="academy.html">
-        <span class="sq soft"><svg class="i" aria-hidden="true"><use href="#i-cap"/></svg></span>
+      <a class="bt bt-photo bt-sm" href="academy.html">
+        <img src="https://www.manidhay.com/wp-content/uploads/2020/07/st-marys-school-project-chikmagalur-1.jpeg" alt="" width="1024" height="768" loading="lazy" decoding="async">
         <div class="bt-txt"><span class="bt-n">07</span><h3>Education &amp; training</h3><p>Practical courses taught by our own engineers.</p></div>
       </a>
       <a class="bt bt-all" href="contact.html?service=complete">
@@ -356,12 +337,7 @@
         <div class="ctas"><a class="btn btn-or" href="academy.html">Explore the Academy</a></div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ===== 8. CTA ===== -->
-<section class="sec tight">
-  <div class="wrap">
+    <!-- ===== 8. CTA (shares the academy screen so it sits right above the footer) ===== -->
     <div class="cta-band">
       <div>
         <h2>Let's build it <em>together</em></h2>
@@ -380,7 +356,7 @@
   <div class="wrap">
     <div class="fg">
       <div>
-        <a href="index.html" class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>Manidhay</a>
+        <a href="./" class="brand"><svg aria-hidden="true"><use href="#logo"/></svg>Manidhay</a>
         <p>Civil engineering services and training from one team in Karnataka. Head office: Basavanahalli, Chikmagalur 577101. Branch in Bangalore.</p>
       </div>
       <div><h4>Services</h4><ul>
@@ -411,6 +387,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { Sky } from 'three/addons/objects/Sky.js';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -439,9 +416,38 @@ function makeHouse(canvas, frame) {
   const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 300);
 
   const M = (color, roughness = .88, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness: 0, envMapIntensity: .35, ...extra });
-  const plaster = M(0xF3EEE8), inner = M(0xE9CBA4, .95), wood = M(0xC98A4E, .55), woodD = M(0xA06C3A, .6),
+  // photo-scanned CC0 maps from Poly Haven (models/tex); tile = metres per texture repeat, see b().
+  // The scans are darker and muddier than this house's palette, so each diffuse is recoloured to the old flat colour:
+  // greyed by sat, then scaled so its average lands on that colour. Grain stays, palette stays.
+  const tl = new THREE.TextureLoader(), aniso = renderer.capabilities.getMaxAnisotropy();
+  const wrap = t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = aniso; return t; };
+  const S_ = (hex, sat, roughness, name, tile) => {
+    const c = document.createElement('canvas'), img = new Image();
+    img.onload = () => {
+      c.width = img.width; c.height = img.height;
+      const g = c.getContext('2d'); g.drawImage(img, 0, 0);
+      const id = g.getImageData(0, 0, c.width, c.height), d = id.data, tgt = [hex >> 16, hex >> 8 & 255, hex & 255];   // sRGB, like the canvas
+      let mean = 0;
+      for (let i = 0; i < d.length; i += 4) mean += .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2];
+      mean /= d.length / 4;
+      for (let i = 0; i < d.length; i += 4) {
+        const l = .2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2];
+        for (let k = 0; k < 3; k++) d[i + k] = (l + (d[i + k] - l) * sat) / mean * tgt[k];
+      }
+      g.putImageData(id, 0, 0);
+      // map attached only now: three allocates the texture at its first size and won't grow it
+      m.map = wrap(new THREE.CanvasTexture(c)); m.map.colorSpace = THREE.SRGBColorSpace;
+      m.color.set(0xFFFFFF); m.needsUpdate = true; render();
+    };
+    img.src = `models/tex/${name}_diffuse.jpg`;
+    const ld = k => wrap(tl.load(`models/tex/${name}_${k}.jpg`, () => render()));
+    const m = M(hex, roughness, { normalMap: ld('nor_gl'), roughnessMap: ld('rough') });   // flat old colour until the scan is in
+    m.userData.tile = tile; return m;
+  };
+  const plaster = S_(0xF3EEE8, .25, 1, 'white_plaster_rough_01', 2.5), inner = M(0xE9CBA4, .95),
+        wood = S_(0xC98A4E, .8, .9, 'fine_grained_wood', 1.4), woodD = S_(0xA06C3A, .8, .9, 'dark_wood', 1.4),
         fabric = M(0xF1EAE0, 1), cushion = M(0xE0CDB6, 1), dark = M(0x3A3430, .45), leaf = M(0x5A6A48, .9, { flatShading: true }),
-        trunk = M(0x6B4F38), stone = M(0xEAE4DC, .92), art = M(0xF7F0E4, .9),
+        trunk = M(0x6B4F38), stone = S_(0xEAE4DC, .3, .95, 'stacked_stone_wall', 2), art = M(0xF7F0E4, .9),
         glow = M(0xFFF3E0, 1, { emissive: 0xFFC27A, emissiveIntensity: 2.4 });
 
   const root = new THREE.Group(); scene.add(root);
@@ -449,8 +455,15 @@ function makeHouse(canvas, frame) {
   const grp = name => { const g = new THREE.Group(); root.add(g); G[name] = g; return g; };
   const shells = [], lights = [];
   // box from corner (x0,y0,z0) to (x1,y1,z1); wire=true also draws it in the blueprint
+  // textured boxes get their own copy of the unit box with UVs in metres, so the scans tile instead of stretching
+  // (BoxGeometry faces, 4 verts each: +x -x +y -y +z -z)
+  const uvBox = (sx, sy, sz, k) => {
+    const g = unit.clone(), uv = g.attributes.uv, d = [[sz, sy], [sz, sy], [sx, sz], [sx, sz], [sx, sy], [sx, sy]];
+    for (let i = 0; i < uv.count; i++) { const [u, v] = d[i >> 2]; uv.setXY(i, uv.getX(i) * u / k, uv.getY(i) * v / k); }
+    return g;
+  };
   const b = (g, mat, x0, y0, z0, x1, y1, z1, wire) => {
-    const m = new THREE.Mesh(unit, mat);
+    const m = new THREE.Mesh(mat.userData.tile ? uvBox(x1 - x0, y1 - y0, z1 - z0, mat.userData.tile) : unit, mat);
     m.scale.set(x1 - x0, y1 - y0, z1 - z0);
     m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
     m.castShadow = m.receiveShadow = true;
@@ -596,7 +609,9 @@ function makeHouse(canvas, frame) {
   function place() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
-    const aspect = w / h, k = frame === 'story' ? easeIO(S / 6) : 1;
+    // story on desktop: the card deck covers the right of the frame, so fit the home in what's left and slide it over
+    const zone = frame === 'story' && innerWidth > 900 ? Math.min(w * .42, 500) : 0;
+    const aspect = (w - zone) / h, k = frame === 'story' ? easeIO(S / 6) : 1;
     const th = 1.05 + (.4636 - 1.05) * k, el = .52 + (.322 - .52) * k;
     dir.set(Math.sin(th), el, Math.cos(th)).normalize();
     const dist = frame === 'hero'
@@ -604,7 +619,9 @@ function makeHouse(canvas, frame) {
       : Math.max(36, 12.6 / (TAN13 * aspect)) * (1.1 - .1 * k);
     camera.position.copy(target).addScaledVector(dir, dist);
     camera.lookAt(target);
-    if (frame === 'hero' && w > 1080) camera.setViewOffset(w, h, w * .015, -h * .085, w, h); else camera.clearViewOffset();
+    if (frame === 'hero' && w > 1080) camera.setViewOffset(w, h, w * .015, -h * .085, w, h);
+    else if (zone) camera.setViewOffset(w, h, zone / 2, 0, w, h);
+    else camera.clearViewOffset();
     camera.updateProjectionMatrix();
   }
   function fit() {
@@ -632,37 +649,44 @@ function makeHouse(canvas, frame) {
   return { root, setBuild, place, fit, render, canvas };
 }
 
-// ---------- hero: the Blender model (models/house.py -> models/house.glb) assembles itself, then sways with the pointer
+// ---------- hero: the Blender model (models/house.py -> models/house.glb) is built while a car drives home, the camera
+// closes in on the front door as it opens, the rooms light up, then it pulls back to the street scene and the headline
 const easeBack = t => { t = clamp01(t); const c = 1.4; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+// Cut the triangles that sit inside an axis-aligned box out of a mesh (the front door is baked into the ground-floor mesh).
+function cut(mesh, [x0, y0, z0, x1, y1, z1]) {
+  const g = mesh.geometry, p = g.attributes.position, idx = g.index.array, keep = [];
+  const inside = i => { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); return x > x0 && x < x1 && y > y0 && y < y1 && z > z0 && z < z1; };
+  for (let i = 0; i < idx.length; i += 3) if (!(inside(idx[i]) && inside(idx[i + 1]) && inside(idx[i + 2]))) keep.push(idx[i], idx[i + 1], idx[i + 2]);
+  g.setIndex(keep);
+}
 
-function modelHero(canvas, gltf) {
+function modelHero(canvas, gltf, carGltf, panel) {
+  const hash = (a, b, c) => { const s = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return s - Math.floor(s); };
   const big = innerWidth > 900;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
   const pr = Math.min(Math.max(devicePixelRatio, big ? 1.5 : 1), 2);
   renderer.setPixelRatio(pr);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = .6;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.VSMShadowMap;          // soft, blurred penumbras like real daylight
+  renderer.shadowMap.type = THREE.VSMShadowMap;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(26, 1, .5, 400);
   const aniso = renderer.capabilities.getMaxAnisotropy();
   const uTime = { value: 0 };
 
-  // ambient occlusion: soft contact shadows in corners, under furniture and where walls meet the ground (desktop only)
   let composer = null;
   if (big) {
     composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
     composer.addPass(new RenderPass(scene, camera));
     const ao = new GTAOPass(scene, camera, 1, 1);
     ao.updateGtaoMaterial({ radius: .7, distanceExponent: 1.5, thickness: 2, scale: 1.25, samples: 16 });
-    ao.blendIntensity = 1;
     composer.addPass(ao);
+    composer.addPass(new UnrealBloomPass(new THREE.Vector2(256, 256), .35, .55, 1));   // only HDR highlights (lamps, lit windows) glow
     composer.addPass(new OutputPass());
   }
 
-  // ---- materials: glass, alpha-cut leaves, and a little wind in the palms and bushes
-  // Leaves keep the rounded canopy normals baked in Blender on both sides, and each leaf cluster gets its own tint.
   const sway = (m, body, canopy) => {
     m.onBeforeCompile = s => {
       s.uniforms.uTime = uTime;
@@ -670,7 +694,6 @@ function modelHero(canvas, gltf) {
       if (canopy) s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize(vNormal);');
     };
   };
-  const hash = (a, b, c) => { const s = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return s - Math.floor(s); };
   function tint(geo, spread, cell) {
     const p = geo.attributes.position, col = new Float32Array(p.count * 3);
     for (let i = 0; i < p.count; i++) {
@@ -687,12 +710,8 @@ function modelHero(canvas, gltf) {
       const a = Math.random() * 6.28, d = Math.sqrt(Math.random()) * 205, r = 10 + Math.random() * 16;
       const hue = 78 + Math.random() * 28, sat = 22 + Math.random() * 22, lit = 13 + Math.random() * 22;
       g.save(); g.translate(256 + Math.cos(a) * d, 256 + Math.sin(a) * d); g.rotate(Math.random() * 6.28);
-      g.fillStyle = `hsl(${hue} ${sat}% ${lit}%)`;
-      g.beginPath(); g.ellipse(0, 0, r, r * .45, 0, 0, 6.28); g.fill();
-      g.fillStyle = `hsl(${hue} ${sat + 8}% ${lit + 9}% / .55)`;          // sunlit half of the leaf
-      g.beginPath(); g.ellipse(0, -r * .12, r * .9, r * .26, 0, Math.PI, 6.28); g.fill();
-      g.strokeStyle = `hsl(${hue} 30% ${lit + 18}% / .35)`; g.lineWidth = 1.2;
-      g.beginPath(); g.moveTo(-r * .9, 0); g.lineTo(r * .9, 0); g.stroke();
+      g.fillStyle = `hsl(${hue} ${sat}% ${lit}%)`; g.beginPath(); g.ellipse(0, 0, r, r * .45, 0, 0, 6.28); g.fill();
+      g.fillStyle = `hsl(${hue} ${sat + 8}% ${lit + 9}% / .55)`; g.beginPath(); g.ellipse(0, -r * .12, r * .9, r * .26, 0, Math.PI, 6.28); g.fill();
       g.restore();
     }
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso;
@@ -703,7 +722,7 @@ function modelHero(canvas, gltf) {
   sway(foliage, 'transformed += vec3(sin(uTime * 2.1 + position.x * 2.3 + position.z * 1.7), 0., cos(uTime * 1.7 + position.y * 2.)) * .025;', true);
 
   const root = gltf.scene; scene.add(root);
-  let lamp, carPaint;
+  let lamp, carPaint, doorMat, metalMat;
   const mats = new Set();
   root.traverse(o => {
     if (!o.isMesh) return;
@@ -725,13 +744,26 @@ function modelHero(canvas, gltf) {
     }
     if (name === 'carglass') o.material.userData.envBoost = 3;
     if (name === 'alloy') o.material.userData.envBoost = 2;
-    if (o.material.map) o.material.map.anisotropy = aniso;
+    // front door leaf and its pull handle are baked into the ground floor; cut them out (three.js coords, see models/house.py)
+    const inGround = o.parent?.name === 'ground';      // GLTFLoader strips the dots, so match parent + material
+    if (inGround && name === 'wood_dark') { doorMat = o.material; cut(o, [2.06, .44, 3.43, 3.14, 2.89, 3.53]); }
+    if (inGround && name === 'metal') { metalMat = o.material; cut(o, [2.9, 1.18, 3.5, 2.98, 2.12, 3.62]); }
+    for (const k of ['map', 'normalMap', 'roughnessMap']) if (o.material[k]) o.material[k].anisotropy = aniso;
     mats.add(o.material);
   });
   mats.add(foliage);
 
-  // ---- lawn: dense, thin, slightly bent blades in natural greens, with clumps, dry patches and faint mowing stripes.
-  // They move in the wind and ride along with the site as it rises.
+  // ---- the new hinged door: pivot on the left jamb, swings into the house
+  const door = new THREE.Group(); door.position.set(2.07, 0, 3.48);
+  (root.getObjectByName('ground') || root).add(door);
+  const leaf = new THREE.Mesh(new THREE.BoxGeometry(1.06, 2.43, .08), doorMat); leaf.position.set(.53, .45 + 1.215, 0);
+  const handle = new THREE.Mesh(new THREE.BoxGeometry(.04, .9, .08), metalMat); handle.position.set(.87, .45 + 1.2, .08);
+  leaf.castShadow = handle.castShadow = true;
+  door.add(leaf, handle);
+  const spill = new THREE.PointLight(0xFFB068, 0, 9, 2); spill.position.set(2.6, 1.7, 2.6); scene.add(spill);
+  const porch = new THREE.PointLight(0xFFC488, 0, 6, 2); porch.position.set(2.6, 1.4, 4.6); scene.add(porch);
+
+  // ---- lawn
   {
     const g = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute([-.5, 0, 0, .5, 0, 0, -.3, .5, .1, .3, .5, .1, 0, 1, .32], 3));
@@ -746,13 +778,13 @@ function modelHero(canvas, gltf) {
         transformed.x += sin(uTime * 2.2 + ip.x * .5 + ip.z * .3) * (.6 + gust) * h * h;
         transformed.z += cos(uTime * 1.6 + ip.z * .4) * .4 * h * h;`);
       s.fragmentShader = 'varying float vH;\n' + s.fragmentShader.replace('#include <color_fragment>',
-        '#include <color_fragment>\ndiffuseColor.rgb *= mix(.32, 1.05, vH);\ndiffuseColor.rgb += vec3(.05, .045, 0.) * smoothstep(.6, 1., vH);');
+        '#include <color_fragment>\ndiffuseColor.rgb *= mix(.4, 1., smoothstep(0., .9, vH));\ndiffuseColor.rgb += vec3(.018, .02, .004) * smoothstep(.7, 1., vH);');
     };
     const vn = (x, z) => { const xi = Math.floor(x), zi = Math.floor(z), u = x - xi, v = z - zi, su = u * u * (3 - 2 * u), sv = v * v * (3 - 2 * v);
       return (hash(xi, zi, 0) * (1 - su) + hash(xi + 1, zi, 0) * su) * (1 - sv) + (hash(xi, zi + 1, 0) * (1 - su) + hash(xi + 1, zi + 1, 0) * su) * sv; };
-    const out = [[-6.75, 6.75, -5.25, 6.35], [.15, 7.75, 6.1, 9.9], [4.25, 7.75, 5.2, 6.4]];       // plinth + steps, driveway (three.js x / z)
+    const out = [[-6.75, 6.75, -5.25, 6.35], [.15, 7.75, 6.1, 9.9], [4.25, 7.75, 5.2, 6.4]];
     for (let k = 0; k < 5; k++) out.push([-1.05 - k * 1.1, -.35 - k * 1.1, 6.35 - k * .35, 7.05 - k * .35]);
-    const count = big ? 150000 : 40000, grass = new THREE.InstancedMesh(g, m, count);
+    const count = big ? 280000 : 60000, wid = big ? .011 : .018, grass = new THREE.InstancedMesh(g, m, count);
     const M = new THREE.Matrix4(), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), c = new THREE.Color();
     const up = new THREE.Vector3(0, 1, 0), ax = new THREE.Vector3(1, 0, 0);
     let n = 0;
@@ -760,12 +792,13 @@ function modelHero(canvas, gltf) {
       const x = (Math.random() - .5) * 25.3, z = (Math.random() - .5) * 19.3;
       if (out.some(([a, b, cc, d]) => x > a && x < b && z > cc && z < d)) continue;
       const clump = vn(x * .9, z * .9), patch = vn(x * .25 + 40, z * .25), dry = Math.max(0, vn(x * .4 + 9, z * .4 + 3) - .62) * 2.6;
-      const stripe = (Math.floor((x + z) / 1.6) & 1) ? .045 : -.045;
-      const hgt = (.06 + Math.random() * .1) * (.6 + clump * .9);
-      q.setFromAxisAngle(up, Math.random() * 6.28).multiply(q2.setFromAxisAngle(ax, (Math.random() - .5) * .5));
-      M.compose(p.set(x, 0, z), q, s.set(.022 + Math.random() * .022, hgt, hgt));
+      // real lawns read as soft patches, not per-blade noise: little per-blade jitter, a few dead blades, no mowing stripes
+      const hgt = (.05 + Math.random() * .08) * (.65 + clump * .8) * (1 - dry * .3);
+      q.setFromAxisAngle(up, Math.random() * 6.28).multiply(q2.setFromAxisAngle(ax, (Math.random() - .5) * .9));
+      M.compose(p.set(x, 0, z), q, s.set(wid * (.7 + Math.random() * .6), hgt, hgt));
       grass.setMatrixAt(n, M);
-      c.setHSL(.24 - dry * .07 + Math.random() * .03, .34 + patch * .14 - dry * .08, .13 + patch * .07 + dry * .1 + stripe + Math.random() * .05);
+      if (Math.random() < .05 + dry * .2) c.setHSL(.1 + Math.random() * .04, .22 + Math.random() * .1, .2 + Math.random() * .08);
+      else c.setHSL(.215 + patch * .04 - dry * .05 + Math.random() * .015, .3 + patch * .1 - dry * .06, .11 + patch * .05 + dry * .06 + Math.random() * .02);
       grass.setColorAt(n, c);
       n++;
     }
@@ -773,7 +806,7 @@ function modelHero(canvas, gltf) {
     (root.getObjectByName('site') || root).add(grass);
   }
 
-  // ---- warm room lights at the markers exported from Blender (one per ~1.5 m so the shader stays cheap)
+  // ---- warm room lights at the markers exported from Blender
   const lights = [], seen = [];
   root.updateMatrixWorld(true);
   root.traverse(o => {
@@ -784,105 +817,259 @@ function modelHero(canvas, gltf) {
     const L = new THREE.PointLight(0xFFB068, 16, 7, 2); L.position.copy(p); L.userData.base = 16;
     scene.add(L); lights.push(L);
   });
+  // rooms switch on one after another, starting at the entrance (as if someone just walked in)
+  const entry = new THREE.Vector3(2.6, 1.8, 3.5);
+  lights.forEach(l => { l.userData.delay = l.position.distanceTo(entry) * .13; });
 
-  // ---- daylight: a physical sky lights the scene (blue fill from above, warm sun); at dusk in the dark theme
-  const sun = new THREE.DirectionalLight(0xFFE9CC, 3.6);
+  // ---- dusk
+  const sun = new THREE.DirectionalLight(0xFF9A5C, 1.4);
   sun.castShadow = true;
   sun.shadow.mapSize.set(big ? 4096 : 2048, big ? 4096 : 2048);
   Object.assign(sun.shadow.camera, { left: -19, right: 19, top: 19, bottom: -19, near: 1, far: 120 });
-  sun.shadow.radius = 5; sun.shadow.blurSamples = 16;
-  sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
+  sun.shadow.radius = 5; sun.shadow.blurSamples = 16; sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
   scene.add(sun);
-  const hemi = new THREE.HemisphereLight(0xDDE8FF, 0xB8A584, .25); scene.add(hemi);
-  const catcher = new THREE.Mesh(new THREE.PlaneGeometry(160, 160), new THREE.ShadowMaterial({ opacity: .16 }));
-  catcher.rotation.x = -Math.PI / 2; catcher.position.y = -1.0; catcher.receiveShadow = true; scene.add(catcher);
+  scene.add(new THREE.HemisphereLight(0xDDE8FF, 0xB8A584, .12));
+  // ---- the street around the plot: ground that fades into the night, a road with pavements, lamps, palms and passing cars.
+  // Background and fog share one colour so the ground melts into it.
+  // ponytail: on phones (no composer) fog is mixed after tone mapping, so the far edge can show a faint seam; tune there if it shows.
+  scene.background = new THREE.Color('#2B231C');
+  scene.fog = new THREE.Fog(scene.background, 75, 230);
+  const env = new THREE.Group(); env.name = 'env'; root.add(env);
+  const canvasTex = (w, h, draw, rx, ry) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = aniso;
+    return t;
+  };
+  const speckle = (g, w, h, base, n, cols) => {
+    g.fillStyle = base; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < n; i++) { g.fillStyle = cols[i % cols.length]; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 2); }
+  };
+  const flat = (w, d, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; env.add(m); return m; };
+  // photo-scanned CC0 maps from Poly Haven (models/tex); repeat = tiles across the plane
+  const scanTex = (name, rx, ry, color) => {
+    const t = new THREE.TextureLoader().load(`models/tex/${name}.jpg`);
+    if (color) t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = aniso;
+    return t;
+  };
+  // dry grass and earth: aerial scan, one tile 20 m, darkened to sit in the dusk
+  flat(600, 600, new THREE.MeshStandardMaterial({ color: '#6E6E60', normalScale: new THREE.Vector2(.6, .6), map: scanTex('aerial_grass_rock_diffuse', 30, 30, true),
+    normalMap: scanTex('aerial_grass_rock_nor_gl', 30, 30), roughnessMap: scanTex('aerial_grass_rock_rough', 30, 30) }), 0, -.03, 0);
+  // road along the front of the plot; the texture is 20 m of road: pavements, kerbs, edge lines and a dashed centre line,
+  // painted over a scanned asphalt (6 x 3 tiles of ~3.3 m) once it loads; speckle until then
+  const asphalt = new Image();
+  const roadDraw = (g, w, h) => {
+    const u = h / 10, k = h / 256;   // k: line widths were drawn for a 256 px tall canvas
+    if (asphalt.complete && asphalt.naturalWidth) for (let x = 0; x < w; x += w / 6) for (let y = 0; y < h; y += h / 3) g.drawImage(asphalt, x, y, w / 6, h / 3);
+    else speckle(g, w, h, '#2A2927', 5000, ['#323130', '#232221', '#3A3836']);
+    g.fillStyle = '#6E6961'; g.fillRect(0, 0, w, 1.3 * u); g.fillRect(0, 8.7 * u, w, 1.3 * u);
+    g.fillStyle = '#8C867C'; g.fillRect(0, 1.3 * u - 3 * k, w, 3 * k); g.fillRect(0, 8.7 * u, w, 3 * k);
+    g.fillStyle = 'rgba(230,224,212,.75)'; g.fillRect(0, 1.75 * u, w, 2 * k); g.fillRect(0, 8.25 * u - 2 * k, w, 2 * k);
+    g.fillStyle = 'rgba(240,236,226,.85)'; for (let x = 0; x < w; x += w / 4) g.fillRect(x, 5 * u - 2 * k, w / 4 * .6, 4 * k);
+  };
+  const roadTex = canvasTex(2048, 1024, roadDraw, 30, 1);
+  asphalt.onload = () => { roadDraw(roadTex.image.getContext('2d'), 2048, 1024); roadTex.needsUpdate = true; };
+  asphalt.src = 'models/tex/clean_asphalt_diffuse.jpg';
+  flat(600, 10, new THREE.MeshStandardMaterial({ map: roadTex,
+    normalMap: scanTex('clean_asphalt_nor_gl', 180, 3), roughnessMap: scanTex('clean_asphalt_rough', 180, 3) }), 0, .01, 15.6);
+  flat(7.6, 1.1, new THREE.MeshStandardMaterial({ color: '#77716A', roughness: .95 }), 3.95, .015, 10.1);   // driveway apron to the gate
+  // street lamps on the plot-side pavement, kept clear of the house
+  const poleM = new THREE.MeshStandardMaterial({ color: '#2F2D2A', roughness: .6, metalness: .4 });
+  const headM = new THREE.MeshStandardMaterial({ color: '#FFE3B0', emissive: '#FFC27A', emissiveIntensity: 4 });
+  for (const x of [-38, -19, 19, 38]) {
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(.07, .1, 5.2, 10), poleM); pole.position.set(x, 2.6, 11); pole.castShadow = true;
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(.08, .08, 1.6), poleM); arm.position.set(x, 5.15, 11.75);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(.3, .1, .55), headM); head.position.set(x, 5.08, 12.45);
+    const L = new THREE.PointLight(0xFFC27A, 60, 16, 2); L.position.set(x, 4.8, 12.5);
+    env.add(pole, arm, head, L);
+  }
+  // palms copied from the model, planted around the neighbourhood (outside the plot and off the road)
+  const palms = root.children.filter(o => /^palm_/.test(o.name));
+  [[-20, -4, 1.1], [-25, 7, .9], [21, -6, 1], [27, 5, 1.15], [-14, -15, .95], [10, -17, 1.05], [31, -15, .9], [-33, -12, 1], [-28, 23, 1], [24, 24, .95]]
+    .forEach(([x, z, s], i) => { if (!palms.length) return; const p = palms[i % palms.length].clone(); p.name = 'env_palm'; p.position.set(x, 0, z); p.scale.setScalar(s); p.rotation.y = i * 1.7; env.add(p); });
+  // ---- cars: the detailed model (front faces -z, like the house's own car) with its own paint per car
+  const carSrc = root.getObjectByName('car');
+  const carGlass = new THREE.MeshPhysicalMaterial({ color: 0x0E1114, metalness: .3, roughness: .04, transparent: true, opacity: .62 });
+  carGlass.userData.envBoost = 3; mats.add(carGlass);
+  const makeCar = color => {
+    const c = carGltf.scene.clone(true);
+    const paint = new THREE.MeshPhysicalMaterial({ color, metalness: .55, roughness: .32, clearcoat: 1, clearcoatRoughness: .04 });
+    paint.userData.envBoost = 2.2; mats.add(paint);
+    c.traverse(o => {
+      if (!o.isMesh) return;
+      o.castShadow = o.receiveShadow = true;
+      if (o.name === 'body' || o.material.name === 'Body_Color') o.material = paint;
+      else if (o.name === 'glass') o.material = carGlass;
+      else mats.add(o.material);
+    });
+    return c;
+  };
+  // the parked car: only its body is swapped; drive() below brings it home
+  if (carGltf && carSrc) { carSrc.children.forEach(ch => { ch.visible = false; }); carSrc.add(makeCar(0x5A0407)); }
 
-  const pmrem = new THREE.PMREMGenerator(renderer), sky = new Sky(), skyScene = new THREE.Scene();
-  sky.scale.setScalar(300); skyScene.add(sky);
-  let envRT = null;
-  function setSky(elev, az, turbidity, rayleigh, envK) {
-    const dirSun = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - elev), THREE.MathUtils.degToRad(az));
+  // ---- the red car drives home during the build: along the near lane, a left turn in through the gate, then nose-in
+  // on the driveway, stopping just before the front door opens. Path: straight -> quarter circle -> straight (three.js x/z).
+  const D = { t0: .3, t1: 4.4, x0: -30, lane: 13.4, r: 3.5, cx: 2.5, cz: 9.9, park: 7.55 };   // cx + r = 6 = the parking spot's x
+  const LA = D.cx - D.x0, LB = Math.PI / 2 * D.r, LT = LA + LB + (D.cz - D.park);
+  const own = { wheels: [], steer: [], beam: new THREE.PointLight(0xFFF1D6, 0, 10, 2) };
+  if (carSrc) {
+    own.beam.position.set(0, .7, -3.2); carSrc.add(own.beam);
+    own.wheels = ['wheel_fl', 'wheel_fr', 'wheel_rl', 'wheel_rr'].map(n => carSrc.getObjectByName(n)).filter(Boolean);
+    // front wheels sit in a pivot so they can steer about the vertical axis while spinning about their own
+    own.steer = own.wheels.slice(0, 2).map(w => { const g = new THREE.Group(); g.position.copy(w.position); w.parent.add(g); g.add(w); w.position.set(0, 0, 0); return g; });
+  }
+  function drive(t) {
+    if (!carSrc) return;
+    const k = clamp01((t - D.t0) / (D.t1 - D.t0)), s = LT * (1 - (1 - k) * (1 - k));   // eases out: ~20 m/s on the road, stops gently
+    let x, z, ry, steer = 0;
+    if (s < LA) { x = D.x0 + s; z = D.lane; ry = -Math.PI / 2; }                                        // heading +x
+    else if (s < LA + LB) { const f = (s - LA) / D.r; x = D.cx + D.r * Math.sin(f); z = D.cz + D.r * Math.cos(f); ry = -Math.PI / 2 + f; steer = .55 * Math.sin(f * 2); }
+    else { x = D.cx + D.r; z = D.cz - (s - LA - LB); ry = 0; }                                         // heading -z, into the drive
+    carSrc.position.set(x, 0, z); carSrc.rotation.y = ry;
+    for (const w of own.wheels) w.rotation.x = -Math.PI / 2 - s / .358;
+    for (const g of own.steer) g.rotation.y = steer;
+    own.beam.intensity = 10 * (1 - ease((t - D.t1) / 1.2));                                            // headlights fade once parked
+  }
+  // two cars passing on the road, keeping left as in India; real wheel nodes spin as they roll
+  const traffic = [];
+  if (carSrc) [[13.4, 1, 0, 0xD9D4CA], [17.8, -1, 230, 0x1C2836]].forEach(([z, dir, off, col]) => {
+    const c = carGltf ? makeCar(col) : carSrc.clone();
+    c.name = 'env_car'; c.position.set(0, 0, z); c.rotation.y = -dir * Math.PI / 2;
+    const beam = new THREE.PointLight(0xFFF1D6, 10, 10, 2); beam.position.set(0, .7, -3.2); c.add(beam);   // headlight pool ahead
+    const wheels = ['wheel_fl', 'wheel_fr', 'wheel_rl', 'wheel_rr'].map(n => c.getObjectByName(n)).filter(Boolean);
+    env.add(c); traffic.push({ c, dir, off, wheels });
+  });
+  {
+    const pmrem = new THREE.PMREMGenerator(renderer), sky = new Sky(), skyScene = new THREE.Scene();
+    sky.scale.setScalar(300); skyScene.add(sky);
+    const dirSun = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - 14), THREE.MathUtils.degToRad(-55));
     const u = sky.material.uniforms;
-    u.turbidity.value = turbidity; u.rayleigh.value = rayleigh; u.mieCoefficient.value = .005; u.mieDirectionalG.value = .8;
-    u.sunPosition.value.copy(dirSun);
-    envRT?.dispose(); envRT = pmrem.fromScene(skyScene); scene.environment = envRT.texture;
+    u.turbidity.value = 9; u.rayleigh.value = 2.6; u.mieCoefficient.value = .005; u.mieDirectionalG.value = .8; u.sunPosition.value.copy(dirSun);
+    scene.environment = pmrem.fromScene(skyScene).texture;
     sun.position.copy(dirSun).multiplyScalar(45);
-    mats.forEach(m => { m.envMapIntensity = envK * (m.userData.envBoost || 1); });
+    mats.forEach(m => { m.envMapIntensity = .5 * (m.userData.envBoost || 1); });
   }
 
-  // ---- build order: site rises, trees grow, floors drop in, rooms grow up from their floors, lights come on
+  // ---- build order, then the door opens and the camera eases in toward it
   const get = n => root.getObjectByName(n);
-  const parts = [['site', 0, 'rise'], ['ground', .75, 'drop'], ['upper', 1.15, 'drop'], ['roof', 1.5, 'drop'], ['int_ground', 1.95, 'grow'], ['int_upper', 2.15, 'grow'], ['car', 2.35, 'car']]
+  const parts = [['site', 0, 'rise'], ['ground', .75, 'drop'], ['upper', 1.15, 'drop'], ['roof', 1.5, 'drop'], ['int_ground', 1.95, 'grow'], ['int_upper', 2.15, 'grow']]
     .map(([n, at, how]) => ({ o: get(n), at, how })).filter(p => p.o);
   root.children.filter(o => /^(palm|tree)_/.test(o.name)).forEach((o, i) => parts.push({ o, at: .45 + i * .14, how: 'tree' }));
   parts.forEach(p => { p.y = p.o.position.y; });
   const lampBase = lamp ? lamp.emissiveIntensity : 1;
+  // timeline (seconds): build while the camera slowly closes in on the door -> door opens in close-up
+  // -> rooms light up from the entrance -> camera pulls back to the hero framing and the text comes in
+  const DOOR = 4.6, T1 = DOOR + 1.3, T2 = DOOR + 3.2, T3 = T2 + 2.6;
+  const W = { ang: 1.05, el: .66, d: 1.3, a: 0 }, C = { ang: .2, el: .17, d: .27, a: 1 }, F = { ang: .52, el: .38, d: 1, a: 0 };
+  const cs = { ...W };
+  const mix = (A, B, s) => { for (const k in A) cs[k] = A[k] + (B[k] - A[k]) * s; };
+  // a light that catches: two quick flickers, then settles to full
+  const flick = k => k <= 0 ? 0 : k < .28 ? (Math.sin(k * 70) > .2 ? .7 : .08) : ease((k - .28) / .35);
   function tick(t) {
     uTime.value = t;
+    drive(t);
+    for (const { c, dir, off, wheels } of traffic) {
+      c.position.x = dir * (((t * 11 + off) % 460 + 460) % 460 - 230);
+      for (const w of wheels) w.rotation.x = -Math.PI / 2 - t * 11 / .358;     // rolling at 11 m/s on .358 m wheels; forward is -z
+    }
     for (const p of parts) {
       const k = (t - p.at) / (p.how === 'tree' || p.how === 'grow' ? .8 : .85);
       if (p.how === 'rise') p.o.position.y = p.y - (1 - ease(k)) * 2;
       if (p.how === 'drop') p.o.position.y = p.y + (1 - ease(k)) * 5;
-      if (p.how === 'car') p.o.position.y = p.y + (1 - easeBack(k)) * 2.5;
       if (p.how === 'grow') p.o.scale.y = Math.max(1e-3, easeBack(k));
       if (p.how === 'tree') p.o.scale.setScalar(Math.max(1e-3, easeBack(k)));
       p.o.visible = k > 0;
     }
-    const L = ease((t - 2.5) / 1);
-    lights.forEach(l => { l.intensity = l.userData.base * L * (isDark() ? 1.8 : 1); });
-    if (lamp) lamp.emissiveIntensity = lampBase * (.08 + .92 * L) * (isDark() ? 1.4 : 1);
+    const d = easeIO((t - DOOR) / 1.8);
+    door.rotation.y = d * 1.4;
+    spill.intensity = 40 * d;
+    porch.intensity = 14 * flick(t - DOOR + .5);                 // porch light catches just before the door moves
+    const on = DOOR + .9;
+    lights.forEach(l => { l.intensity = l.userData.base * 1.8 * flick(t - on - l.userData.delay); });
+    if (lamp) lamp.emissiveIntensity = lampBase * (.08 + .92 * flick(t - on - .9)) * 1.4;
+    if (t < T1) mix(W, C, easeIO(t / T1)); else if (t < T2) mix(C, C, 0); else mix(C, F, easeIO((t - T2) / (T3 - T2)));
+    panel.classList.toggle('built', t > T2 + .6);
+    panel.classList.toggle('open', t > T3 - .6);
+    place();
   }
 
-  // ---- camera: close enough that the house fills the panel; on wide screens it sits left of the headline
-  const target = new THREE.Vector3(.4, 3.0, -.3), dir = new THREE.Vector3();
+  const target = new THREE.Vector3(.4, 2.4, 0), doorAt = new THREE.Vector3(2.6, 1.8, 3.5), aim = new THREE.Vector3(), dir = new THREE.Vector3();
+  // framing: k scales the distance, oy nudges the house down the screen so the headline line clears the roof
+  const f = { k: 1.12, oy: -.08 };
+  let dist = 30, w = 1, h = 1, oy = f.oy;
   function fit() {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
+    w = canvas.clientWidth; h = canvas.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     if (composer) { composer.setPixelRatio(pr); composer.setSize(w, h); }
-    const aspect = w / h, wide = w > 1080, tan = Math.tan(THREE.MathUtils.degToRad(13));
+    const aspect = w / h, tan = Math.tan(THREE.MathUtils.degToRad(13));
     camera.aspect = aspect;
-    dir.set(Math.sin(.52), .38, Math.cos(.52)).normalize();
-    camera.position.copy(target).addScaledVector(dir, Math.max(wide ? 46 : 29, 11 / (tan * aspect)));
-    camera.lookAt(target);
-    if (wide) camera.setViewOffset(w, h, w * .13, h * .02, w, h); else camera.clearViewOffset();
+    dist = Math.max(50, (aspect < 1 ? 12.5 : 19) / (tan * aspect)) * f.k;   // phones: the plot just fills the width
+    oy = aspect < 1 ? .04 : f.oy;
+    scene.fog.near = dist * 1.35; scene.fog.far = dist * 4.2;      // phones sit further back; keep the house out of the fog
+    place();
+  }
+  function place() {
+    aim.lerpVectors(target, doorAt, cs.a);
+    dir.set(Math.sin(cs.ang), cs.el, Math.cos(cs.ang)).normalize();
+    // the close-up uses its own distance so the door fills the same share of the screen at every size
+    const d = THREE.MathUtils.lerp(dist * cs.d, 50 * cs.d, cs.a);
+    camera.position.copy(aim).addScaledVector(dir, d);
+    camera.lookAt(aim);
+    camera.setViewOffset(w, h, 0, h * oy * (1 - cs.a), w, h);
     camera.updateProjectionMatrix();
   }
-  function applyTheme() {
-    const d = isDark();
-    if (d) setSky(14, -55, 9, 2.6, .5); else setSky(38, -42, 5, 1.2, .55);
-    renderer.toneMappingExposure = d ? .55 : .8;
-    sun.intensity = d ? 1.4 : 3.6;
-    sun.color.set(d ? 0xFF9A5C : 0xFFE9CC);
-    hemi.intensity = d ? .12 : .25;
-    catcher.material.opacity = d ? .16 : .16;
-  }
-  addEventListener('themechange', applyTheme);
-  darkMQ.addEventListener('change', applyTheme);
-  fit(); applyTheme();
-  return { root, canvas, fit, tick, render: () => composer ? composer.render() : renderer.render(scene, camera) };
+  fit();
+  return { root, canvas, camera, fit, tick, render: () => composer ? composer.render() : renderer.render(scene, camera) };
 }
 
+
 // the old procedural house, used when the model file can't load (for example the page opened straight from disk)
-function proceduralHero(canvas) {
+function proceduralHero(canvas, panel) {
   const h = makeHouse(canvas, 'hero');
   if (!h) return null;
   h.setBuild(.6);
-  return { ...h, tick: t => { if (t < 4.2) h.setBuild(.6 + 5.4 * easeIO((t - .2) / 3.6)); } };
+  return { ...h, tick: t => {
+    if (t < 4.2) h.setBuild(.6 + 5.4 * easeIO((t - .2) / 3.6));
+    panel.classList.toggle('built', t > 1); panel.classList.toggle('open', t > 2);
+  } };
 }
 
-function runHero(h) {
+function runHero(h, panel) {
   const t0 = performance.now();
-  let aim = 0, running = false;
-  addEventListener('pointermove', e => { aim = (e.clientX / innerWidth - .5) * .22; }, { passive: true });
+  let sw = 0, running = false;
+  addEventListener('pointermove', e => { sw = (e.clientX / innerWidth - .5) * .16; }, { passive: true });
+  // callouts pinned to points on the model (model space): a marker on the point, an elbow line out by data-o (px),
+  // then the label in clear space; re-projected every frame because the house sways
+  const NS = 'http://www.w3.org/2000/svg', svg = panel.querySelector('.leaders');
+  const mk = (tag, cls) => { const e = document.createElementNS(NS, tag); if (cls) e.setAttribute('class', cls); svg.appendChild(e); return e; };
+  const pins = h.camera ? [...panel.querySelectorAll('.pin')].map(pin => {
+    const [ox, oy] = pin.dataset.o.split(',').map(Number);
+    return { pin, ox, oy, p: new THREE.Vector3(...pin.dataset.p.split(',').map(Number)), line: mk('path'), ring: mk('rect', 'ring'), dot: mk('rect', 'dot') };
+  }) : [];
+  panel.classList.toggle('pinned', pins.length > 0);
+  const v = new THREE.Vector3();
+  function placePins() {
+    if (!pins.length) return;
+    h.root.updateMatrixWorld();
+    const w = h.canvas.clientWidth, hh = h.canvas.clientHeight;
+    for (const { pin, ox, oy, p, line, ring, dot } of pins) {
+      h.root.localToWorld(v.copy(p)).project(h.camera);
+      const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * hh, ex = x + ox, ey = y + oy, hx = ex + Math.sign(ox) * 22;
+      line.setAttribute('d', `M${x} ${y}L${ex} ${ey}L${hx} ${ey}`);
+      for (const [r, s] of [[ring, 10], [dot, 7]]) { r.setAttribute('x', x - s / 2); r.setAttribute('y', y - s / 2); r.setAttribute('width', s); r.setAttribute('height', s); }
+      pin.style.transform = ox < 0 ? `translate(calc(${hx}px - 100%), calc(${ey}px - 50%))` : `translate(${hx}px, calc(${ey}px - 50%))`;
+    }
+  }
   const loop = now => {
-    const t = (now - t0) / 1000;
-    h.tick(reduce ? 99 : t);
-    if (!reduce) h.root.rotation.y += ((aim + Math.sin(t * .2) * .05) - h.root.rotation.y) * .035;
+    const t = reduce ? 99 : (now - t0) / 1000;
+    h.tick(t);
+    if (!reduce) h.root.rotation.y += ((sw + Math.sin(t * .2) * .04) - h.root.rotation.y) * .035;
     h.render();
+    placePins();
     if (running && !reduce) requestAnimationFrame(loop);
   };
-  new ResizeObserver(() => { h.fit(); h.render(); }).observe(h.canvas);
+  new ResizeObserver(() => { h.fit(); h.render(); placePins(); }).observe(h.canvas);
   new IntersectionObserver(([e]) => {
     const was = running; running = e.isIntersecting;
     if (running && !was && !reduce) requestAnimationFrame(loop);
@@ -892,19 +1079,23 @@ function runHero(h) {
 }
 
 {
-  const canvas = document.getElementById('house');
+  const canvas = document.getElementById('house'), panel = canvas.closest('.hero-panel');
   const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
-  new GLTFLoader().setDRACOLoader(draco).loadAsync('models/house.glb')
-    .then(g => modelHero(canvas, g), err => { console.warn('hero model:', err); return proceduralHero(canvas); })
-    .then(h => h && runHero(h))
+  const loader = new GLTFLoader().setDRACOLoader(draco);
+  // Detailed car from the three.js examples (Ferrari 458: front faces -z, real wheel nodes). If it can't load, the house's own car is used.
+  // ponytail: loaded from the three.js repo; check its licence and self-host it in models/ (or swap in an everyday car) before launch.
+  const CAR_URL = 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/models/gltf/ferrari.glb';
+  Promise.all([loader.loadAsync('models/house.glb'), loader.loadAsync(CAR_URL).catch(err => { console.warn('car model:', err); return null; })])
+    .then(([g, car]) => modelHero(canvas, g, car, panel), err => { console.warn('hero model:', err); return proceduralHero(canvas, panel); })
+    .then(h => h && runHero(h, panel))
     .catch(err => console.error(err));
 }
 
 // ---------- scroll story
 const grid = document.getElementById('storyGrid');
-const story = makeHouse(document.getElementById('build'), 'story');
+let story = null;   // the procedural house (makeHouse), built by scroll
 const steps = [...grid.querySelectorAll('.story-step')], rail = [...grid.querySelectorAll('.story-rail li')];
-const num = document.getElementById('storyNum'), label = document.querySelector('#storyLabel span'), stage = grid.querySelector('.story-stage'), stepList = grid.querySelector('.story-steps');
+const num = document.getElementById('storyNum'), label = document.getElementById('storyLabel'), stage = grid.querySelector('.story-stage');
 const names = ['Site selection', 'Design', 'Approvals', 'Finance', 'Construction', 'Handover'];
 // share of the scroll each step gets (desktop); tune freely, they don't need to sum to anything
 const weights = [1, 1, .8, .6, 1.8, 1];
@@ -918,17 +1109,14 @@ function onStory(p) {
     let x = p * total;
     while (best < weights.length - 1 && x > weights[best]) x -= weights[best++];
     t = clamp01(x / weights[best]);
-    // desktop: the step's card holds while its part of the home is built, then slides one card-width left
+    // desktop: the step's card stays on top of the deck while its part of the home is built, then lifts off
     const pos = Math.min(best + easeIO((t - .8) / .2), steps.length - 1);
-    const w = steps[0].offsetWidth + parseFloat(getComputedStyle(stepList).columnGap);
-    stepList.style.transform = `translateX(${(-pos * w).toFixed(1)}px)`;
-    steps.forEach((st, i) => st.classList.toggle('past', i < pos - .35));
+    steps.forEach((st, i) => { st.style.setProperty('--k', (i - pos).toFixed(3)); st.style.zIndex = steps.length - i; });
   } else {
     // phones: the active step is the one crossing the reading line below the pinned stage
     const stageBottom = stage.getBoundingClientRect().bottom;
     const line = stageBottom + (innerHeight - stageBottom) * .35;
     steps.forEach((st, i) => {
-      st.classList.remove('past');
       const r = st.getBoundingClientRect();
       if (line < r.top) return;
       // the pin releases before the last step clears the line, so it finishes at the end of the scroll instead
@@ -947,8 +1135,12 @@ function onStory(p) {
     label.textContent = names[active];
   }
 }
-if (story) new ResizeObserver(() => { story.fit(); story.render(); }).observe(story.canvas);
 window.scrub(grid, onStory, 'pin');
+{
+  const canvas = document.getElementById('build');
+  story = makeHouse(canvas, 'story');
+  if (story) { new ResizeObserver(() => { story.fit(); story.render(); }).observe(canvas); onStory(lastP); }
+}
 </script>
 </body>
 </html>

@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Manidhay</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='9' fill='%232A2622'/><path d='M8 24V14l8-6 8 6v10M12 24v-7l4 4 4-4v7' fill='none' stroke='%23F5F1EA' stroke-width='2.2' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F1E6;--surface:#FFFDF9;--ink:#2B1F14;--ink-2:#4A3B2D;--muted:#7A6A58;--line:#E8DDCB;--accent:#8F520F;--accent-soft:#F3E4CC;--gold:#EDB655;--side:#17110C;--side-2:#241B13;--side-ink:#E9E0D3;
+  --ok:#2F7A4B;--ok-soft:#E2F1E6;--warn:#A86A0B;--warn-soft:#FBEBCB;--info:#2E5E8C;--info-soft:#E1ECF6;--bad:#A3321C;--bad-soft:#F7E1DB;
+  --r:14px;--sh:0 1px 2px rgba(43,31,20,.06),0 6px 20px rgba(43,31,20,.06)}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:14.5px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100%}
+
+/* sidebar */
+.side{background:var(--side);color:var(--side-ink);padding:22px 14px;display:flex;flex-direction:column;gap:4px;position:sticky;top:0;height:100vh}
+.logo{display:flex;align-items:center;gap:10px;padding:0 10px 22px;text-decoration:none}
+.logo i{width:52px;height:52px;flex:none;background:var(--gold);-webkit-mask:url(../img/logo.png) center/contain no-repeat;mask:url(../img/logo.png) center/contain no-repeat}
+[hidden]{display:none!important}
+.logo b{font:400 20px 'Yeseva One',serif;color:#fff;display:block;line-height:1}
+.logo small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.nav{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:0;border-radius:10px;background:none;color:var(--side-ink);text-align:left;font-weight:500;text-decoration:none}
+.nav:hover{background:var(--side-2)}
+.nav[aria-current="page"]{background:var(--gold);color:var(--side)}
+.nav .n{margin-left:auto;font-size:11.5px;font-weight:700;background:#C0392B;color:#fff;border-radius:99px;padding:1px 8px}
+.side .grow{flex:1}
+.side .site{border:1px solid #3A2E22}
+
+/* top bar */
+.mainc{min-width:0;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:14px;padding:16px 28px;background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.top h1{margin:0;font:400 24px 'Yeseva One',serif;letter-spacing:.01em}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:7px 14px;width:min(320px,40vw)}
+.search input{border:0;background:none;outline:0;width:100%}
+.me{display:flex;align-items:center;gap:10px;font-weight:600}
+.me span{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:13px}
+.me small{display:block;font-weight:500;color:var(--muted);font-size:12px;line-height:1.1}
+main{padding:26px 28px 60px;flex:1}
+
+/* common */
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:9px 16px;font-weight:600;text-decoration:none;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.pri:hover{background:#7A450C}
+.btn.sm{padding:6px 11px;font-size:13px;border-radius:8px}
+.btn.ghost{border-color:transparent;background:none}
+.btn.del:hover{color:var(--bad);border-color:var(--bad)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+.bar .sp{flex:1}
+.muted{color:var(--muted)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:6px 14px;font-weight:500;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tag{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.tag.ok{background:var(--ok-soft);color:var(--ok)}.tag.warn{background:var(--warn-soft);color:var(--warn)}.tag.info{background:var(--info-soft);color:var(--info)}.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.empty{padding:50px 20px;text-align:center;color:var(--muted)}
+
+/* dashboard */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-bottom:22px}
+.stat{padding:18px 20px;display:flex;gap:14px;align-items:center}
+.stat .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.stat b{display:block;font-size:26px;line-height:1.1}
+.stat small{color:var(--muted);font-weight:500}
+.dash{display:grid;grid-template-columns:1.5fr 1fr;gap:18px}
+.panel{padding:20px}
+.panel h2{margin:0 0 14px;font-size:16px;display:flex;align-items:center;justify-content:space-between}
+.panel h2 a{font-size:13px;color:var(--accent);font-weight:600;cursor:pointer;text-decoration:none}
+.mini{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.mini:first-of-type{border-top:0}
+.mini img{width:52px;height:40px;border-radius:8px;object-fit:cover;background:var(--accent-soft)}
+.mini div{min-width:0;flex:1}
+.mini b,.mini small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini small{color:var(--muted)}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quick .btn{justify-content:center;padding:14px}
+
+/* table */
+.tbl{width:100%;min-width:760px;border-collapse:collapse}
+.tbl th{text-align:left;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:12px 16px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl tr:hover td{background:#FBF6EE}
+.tbl td b{display:block}
+.tbl select{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--surface);font-size:13px;font-weight:600}
+.tbl .acts{text-align:right;white-space:nowrap}
+.wrapx{overflow-x:auto}
+
+/* cards grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.item{overflow:hidden;display:flex;flex-direction:column}
+.item .ph{position:relative;aspect-ratio:4/3;background:var(--accent-soft)}
+.item .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.item .ph .tag{position:absolute;top:10px;left:10px;background:rgba(255,253,249,.94)}
+.item .ph.face{aspect-ratio:1}
+.item .bd{padding:14px 16px;flex:1}
+.item h3{margin:0;font-size:16px}
+.item p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.item .ft{display:flex;gap:6px;padding:0 16px 14px;align-items:center}
+.item .ft .sp{flex:1}
+.price{font-weight:700;color:var(--accent)}
+
+/* services list */
+.svc{display:flex;gap:16px;padding:18px 20px;align-items:flex-start;margin-bottom:12px}
+.svc .num{font:400 28px 'Yeseva One',serif;color:var(--gold);width:44px;flex:none}
+.svc .bd{flex:1;min-width:0}
+.svc h3{margin:0;font-size:17px}
+.svc .aud{color:var(--muted);font-size:13px}
+.svc p{margin:6px 0 8px}
+.svc .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+
+/* settings */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.form-grid .full{grid-column:1/-1}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-weight:700;font-size:15px;margin-bottom:12px}
+
+/* dialog form */
+dialog{border:0;border-radius:18px;padding:0;width:min(620px,94vw);box-shadow:0 30px 80px rgba(0,0,0,.3);color:var(--ink);background:var(--surface)}
+dialog::backdrop{background:rgba(23,17,12,.55);backdrop-filter:blur(2px)}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
+.dh h2{margin:0;font:400 21px 'Yeseva One',serif}
+.db{padding:20px 22px;max-height:65vh;overflow:auto}
+.df{display:flex;justify-content:flex-end;gap:10px;padding:14px 22px;border-top:1px solid var(--line)}
+.fld label{display:block;font-weight:600;font-size:13px;margin-bottom:5px}
+.fld input,.fld select,.fld textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff}
+.fld input:focus,.fld select:focus,.fld textarea:focus{outline:2px solid var(--gold);outline-offset:0;border-color:var(--accent)}
+.fld textarea{min-height:90px;resize:vertical}
+.fld .hint{font-size:12px;color:var(--muted);margin-top:4px}
+.imgf{display:flex;gap:14px;align-items:center}
+.imgf img{width:120px;height:90px;object-fit:cover;border-radius:10px;background:var(--accent-soft);flex:none}
+.imgf div{flex:1;display:flex;flex-direction:column;gap:8px}
+.imgf .up{position:relative;overflow:hidden;align-self:flex-start}
+.imgf .up input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.confirm{width:min(400px,92vw)}
+
+#toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;background:var(--side);color:#fff;padding:12px 20px;border-radius:12px;font-weight:600;display:flex;gap:10px;align-items:center;transition:.25s;pointer-events:none;z-index:99}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast svg{color:var(--gold)}
+
+@media (max-width:980px){.dash{grid-template-columns:1fr}}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .side{position:sticky;top:0;z-index:10;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:10px;gap:4px}
+  .logo{padding:0 8px 0 4px}.logo div,.side .grow{display:none}
+  .nav{width:auto;white-space:nowrap;padding:8px 12px}
+  .top{position:static;padding:14px 16px;flex-wrap:wrap}
+  .search{order:3;width:100%;margin:0}
+  .me small,.me div{display:none}
+  main{padding:18px 16px 50px}
+  .form-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7M5 10v10h14V10"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13h5l1.5 3h5L16 13h5M5 5h14l2 8v6H3v-6z"/></symbol>
+  <symbol id="i-arch" viewBox="0 0 24 24"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><path d="M12 3v3M6 21l6-15 6 15M8.4 15h7.2"/><circle cx="12" cy="6" r="1.6"/></symbol>
+  <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9.5 12 5l10 4.5L12 14zM6 11.5v4.5c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+  <symbol id="i-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9 7 7M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-ph" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+  <symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-img" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="side">
+    <a class="logo" href="#dashboard" aria-label="Dashboard"><i aria-hidden="true"></i><div><b>Manidhay</b><small>Admin panel</small></div></a>
+    <button class="nav" data-view="dashboard"><svg class="i"><use href="#i-home"/></svg>Dashboard</button>
+    <button class="nav" data-view="enquiries"><svg class="i"><use href="#i-inbox"/></svg>Enquiries<span class="n" id="newCount" hidden></span></button>
+    <button class="nav" data-view="projects"><svg class="i"><use href="#i-arch"/></svg>Projects</button>
+    <button class="nav" data-view="services"><svg class="i"><use href="#i-tools"/></svg>Services</button>
+    <button class="nav" data-view="courses"><svg class="i"><use href="#i-cap"/></svg>Academy</button>
+    <button class="nav" data-view="team"><svg class="i"><use href="#i-users"/></svg>Team</button>
+    <button class="nav" data-view="settings"><svg class="i"><use href="#i-cog"/></svg>Site settings</button>
+    <span class="grow"></span>
+    <a class="nav site" href="../" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg>View website</a>
+  </aside>
+
+  <div class="mainc">
+    <header class="top">
+      <h1 id="title">Dashboard</h1>
+      <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Search…" aria-label="Search"></label>
+      <div class="me"><span>MB</span><div>Manidhay<small>Administrator</small></div></div>
+    </header>
+    <main id="view"></main>
+  </div>
+</div>
+
+<dialog id="dlg"><form id="frm" novalidate>
+  <div class="dh"><h2 id="dlgT"></h2><button type="button" class="btn ghost sm" data-close aria-label="Close"><svg class="i"><use href="#i-x"/></svg></button></div>
+  <div class="db form-grid" id="dlgB"></div>
+  <div class="df"><button type="button" class="btn" data-close>Cancel</button><button class="btn pri" id="dlgSave">Save</button></div>
+</form></dialog>
+
+<dialog id="ask" class="confirm"><form method="dialog">
+  <div class="db"><h2 id="askT" style="margin:0 0 8px;font:400 21px 'Yeseva One',serif"></h2><p class="muted" id="askMsg" style="margin:0"></p></div>
+  <div class="df"><button class="btn" value="no">Cancel</button><button class="btn pri" value="yes" id="askYes" style="background:var(--bad);border-color:var(--bad)">Delete</button></div>
+</form></dialog>
+
+<div id="toast" role="status"><svg class="i"><use href="#i-ok"/></svg><span></span></div>
+
+<script src="../js/content.js"></script>
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const ic = n => `<svg class="i"><use href="#i-${n}"/></svg>`;
+// ---------- content: shared with the website (../js/content.js), saved in this browser ----------
+const { SEED, uid, day } = SITE;
+let db = SITE.load();
+function persist() {
+  if (SITE.save(db)) return true;
+  toast('Browser storage is full — use smaller photos'); return false;
+}
+// a request sent from the website's contact form in another tab shows up here straight away
+addEventListener('storage', e => { if (e.key === SITE.KEY && !$('#dlg').open && view !== 'settings') { db = SITE.load(); render(); } });
+// site photo paths are relative to the site root; this page lives one folder down
+const rel = s => /^(data:|https?:|\/|\.\.\/)/.test(s) ? s : '../' + s;
+
+// ---------- what each section holds ----------
+const STATUS = { New: 'info', Called: 'warn', Quoted: '', Won: 'ok', Closed: 'bad', Completed: 'ok', 'Under construction': 'warn', Open: 'ok', Full: 'bad', 'Coming soon': 'info' };
+const SERVICES = ['Complete project', 'Engineering design', 'Architecture', 'Government approvals', 'Loans and finance', 'Construction', 'Readymade compound wall', 'Academy course'];
+const C = {
+  enquiries: { title: 'Enquiries', one: 'enquiry', fields: [
+    { k: 'name', label: 'Name', req: 1 }, { k: 'phone', label: 'Phone', req: 1, type: 'tel' },
+    { k: 'email', label: 'Email', type: 'email' }, { k: 'service', label: 'Needs help with', opts: SERVICES },
+    { k: 'date', label: 'Received on', type: 'date' }, { k: 'status', label: 'Status', opts: ['New', 'Called', 'Quoted', 'Won', 'Closed'] },
+    { k: 'message', label: 'Message', area: 1 }],
+    filter: { k: 'status', opts: ['New', 'Called', 'Quoted', 'Won', 'Closed'] } },
+  projects: { title: 'Projects', one: 'project', fields: [
+    { k: 'img', label: 'Photo', img: 1 }, { k: 'name', label: 'Project name', req: 1 }, { k: 'place', label: 'Location', req: 1 },
+    { k: 'year', label: 'Year', type: 'number' }, { k: 'type', label: 'Type', opts: ['Building', 'Compound wall'] },
+    { k: 'status', label: 'Status', opts: ['Under construction', 'Completed'] }, { k: 'note', label: 'Short description', area: 1 }],
+    filter: { k: 'type', opts: ['Building', 'Compound wall'] } },
+  services: { title: 'Services', one: 'service', order: 1, fields: [
+    { k: 'title', label: 'Service name', req: 1 }, { k: 'audience', label: 'Who it is for' },
+    { k: 'desc', label: 'Description', area: 1 }, { k: 'points', label: 'What is included', area: 1, hint: 'One item per line' }] },
+  courses: { title: 'Academy courses', one: 'course', fields: [
+    { k: 'img', label: 'Cover photo', img: 1 }, { k: 'title', label: 'Course title', req: 1 },
+    { k: 'level', label: 'Level', opts: ['Beginners', 'Engineers', 'Homeowners', 'All levels'] }, { k: 'weeks', label: 'Duration (weeks)', type: 'number' },
+    { k: 'price', label: 'Fee (₹)', type: 'number' }, { k: 'teacher', label: 'Instructor', opts: () => db.team.map(t => t.name) },
+    { k: 'status', label: 'Enrolment', opts: ['Open', 'Full', 'Coming soon'] }, { k: 'summary', label: 'One-line summary', area: 1 }],
+    filter: { k: 'level', opts: ['Beginners', 'Engineers', 'Homeowners', 'All levels'] } },
+  team: { title: 'Team', one: 'team member', order: 1, fields: [
+    { k: 'img', label: 'Portrait', img: 1 }, { k: 'name', label: 'Full name', req: 1 }, { k: 'role', label: 'Role', req: 1 }, { k: 'bio', label: 'Short bio', area: 1 }] }
+};
+
+// ---------- small UI helpers ----------
+let toastT;
+function toast(msg) { $('#toast span').textContent = msg; $('#toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => $('#toast').classList.remove('on'), 2400); }
+const tag = s => `<span class="tag ${STATUS[s] ?? ''}">${esc(s)}</span>`;
+const rupee = n => '₹' + Number(n || 0).toLocaleString('en-IN');
+const nice = d => d ? new Date(d + 'T00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '';
+function ask(msg, title = 'Delete this?', yes = 'Delete') {
+  $('#askT').textContent = title; $('#askYes').textContent = yes; $('#askMsg').textContent = msg; $('#ask').showModal();
+  return new Promise(r => $('#ask').addEventListener('close', () => r($('#ask').returnValue === 'yes'), { once: true }));
+}
+function badge() { const n = db.enquiries.filter(e => e.status === 'New').length; $('#newCount').hidden = !n; $('#newCount').textContent = n; }
+
+// ---------- views ----------
+let view = 'dashboard', filter = 'All';
+const matches = x => { const q = $('#q').value.trim().toLowerCase(); return !q || Object.values(x).some(v => typeof v !== 'object' && String(v).toLowerCase().includes(q)); };
+
+function go(v) {
+  view = C[v] || v === 'settings' ? v : 'dashboard'; filter = 'All';
+  if (location.hash.slice(1) !== view) history.replaceState(null, '', '#' + view);
+  $$('.nav[data-view]').forEach(b => b.dataset.view === view ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  $('#title').textContent = view === 'dashboard' ? 'Dashboard' : view === 'settings' ? 'Site settings' : C[view].title;
+  $('#q').value = ''; $('#q').closest('.search').hidden = view === 'settings' || view === 'dashboard';
+  render(); scrollTo(0, 0);
+}
+
+function render() {
+  badge();
+  const V = $('#view');
+  if (view === 'dashboard') return V.innerHTML = dashboard();
+  if (view === 'settings') return settings(V);
+  const c = C[view], rows = db[view].filter(x => (filter === 'All' || x[c.filter?.k] === filter) && matches(x));
+  V.innerHTML = `<div class="bar">
+      ${c.filter ? `<div class="chips">${['All', ...c.filter.opts].map(o => `<button class="chip" data-f="${esc(o)}" aria-pressed="${o === filter}">${esc(o)}</button>`).join('')}</div>` : `<span class="muted">${db[view].length} ${esc(c.title.toLowerCase())}</span>`}
+      <span class="sp"></span><button class="btn pri" data-add>${ic('plus')}Add ${esc(c.one)}</button></div>
+    ${rows.length ? LIST[view](rows) : `<div class="card empty">Nothing here yet. Click <b>Add ${esc(c.one)}</b> to create one.</div>`}`;
+}
+
+const acts = (x, order) => `${order ? `<button class="btn sm ghost" data-mv="-1" data-id="${x.id}" aria-label="Move up" title="Move up">${ic('up')}</button><button class="btn sm ghost" data-mv="1" data-id="${x.id}" aria-label="Move down" title="Move down">${ic('down')}</button>` : ''}
+  <button class="btn sm" data-edit="${x.id}">${ic('edit')}Edit</button><button class="btn sm del" data-del="${x.id}" aria-label="Delete">${ic('trash')}</button>`;
+const meta = (...xs) => xs.filter(x => x !== '' && x != null).map(esc).join(' · ');
+const pic = src => src ? `<img src="${esc(rel(src))}" alt="" loading="lazy">` : '';
+
+const LIST = {
+  enquiries: rows => `<div class="card wrapx"><table class="tbl"><thead><tr><th>Name</th><th>Needs help with</th><th>Received</th><th>Status</th><th></th></tr></thead><tbody>
+    ${rows.map(e => `<tr><td><b>${esc(e.name)}</b><a class="muted" href="tel:${esc(e.phone.replace(/\s/g, ''))}">${esc(e.phone)}</a></td>
+      <td>${esc(e.service)}<div class="muted" style="font-size:13px;max-width:340px">${esc(e.message)}</div></td><td class="muted">${nice(e.date)}</td>
+      <td><select data-status="${e.id}" aria-label="Status of ${esc(e.name)}">${C.enquiries.fields[5].opts.map(o => `<option${o === e.status ? ' selected' : ''}>${o}</option>`).join('')}</select></td>
+      <td class="acts">${acts(e)}</td></tr>`).join('')}</tbody></table></div>`,
+  projects: rows => `<div class="grid">${rows.map(p => `<article class="card item"><div class="ph">${pic(p.img)}${tag(p.status)}</div>
+      <div class="bd"><h3>${esc(p.name)}</h3><p>${meta(p.place, p.year, p.type)}</p><p>${esc(p.note)}</p></div><div class="ft"><span class="sp"></span>${acts(p)}</div></article>`).join('')}</div>`,
+  courses: rows => `<div class="grid">${rows.map(c => `<article class="card item"><div class="ph">${pic(c.img)}${tag(c.status)}</div>
+      <div class="bd"><h3>${esc(c.title)}</h3><p>${meta(c.level, c.weeks && c.weeks + ' weeks', c.teacher && 'with ' + c.teacher)}</p><p>${esc(c.summary)}</p></div>
+      <div class="ft"><span class="price">${rupee(c.price)}</span><span class="sp"></span>${acts(c)}</div></article>`).join('')}</div>`,
+  team: rows => `<div class="grid">${rows.map(t => `<article class="card item"><div class="ph face">${pic(t.img)}</div>
+      <div class="bd"><h3>${esc(t.name)}</h3><p><b style="color:var(--accent)">${esc(t.role)}</b></p><p>${esc(t.bio)}</p></div><div class="ft"><span class="sp"></span>${acts(t, 1)}</div></article>`).join('')}</div>`,
+  services: rows => rows.map(s => `<article class="card svc"><span class="num">${String(db.services.indexOf(s) + 1).padStart(2, '0')}</span>
+      <div class="bd"><h3>${esc(s.title)}</h3><div class="aud">${esc(s.audience)}</div><p>${esc(s.desc)}</p>
+      <div class="chips">${s.points.split('\n').filter(Boolean).map(p => `<span class="tag">${esc(p)}</span>`).join('')}</div></div>
+      <div class="acts">${acts(s, 1)}</div></article>`).join('')
+};
+
+function dashboard() {
+  const fresh = db.enquiries.filter(e => e.status === 'New').length, ongoing = db.projects.filter(p => p.status === 'Under construction').length;
+  const stat = (icon, n, label, v) => `<button class="card stat" data-go="${v}" style="text-align:left;border:1px solid var(--line)"><span class="ic">${ic(icon)}</span><span><b>${n}</b><small>${label}</small></span></button>`;
+  const recent = [...db.enquiries].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+  return `<div class="stats">
+      ${stat('inbox', fresh, 'New enquiries', 'enquiries')}${stat('arch', db.projects.length, `Projects · ${ongoing} on site`, 'projects')}
+      ${stat('cap', db.courses.length, 'Academy courses', 'courses')}${stat('users', db.team.length, 'Team members', 'team')}</div>
+    <div class="dash">
+      <section class="card panel"><h2>Latest enquiries <a data-go="enquiries">View all</a></h2>
+        ${recent.map(e => `<div class="mini"><div><b>${esc(e.name)}</b><small>${esc(e.service)} · ${nice(e.date)}</small></div>${tag(e.status)}</div>`).join('') || '<p class="muted">No enquiries yet.</p>'}</section>
+      <div style="display:grid;gap:18px;align-content:start">
+        <section class="card panel"><h2>Quick actions</h2><div class="quick">
+          <button class="btn" data-quick="projects">${ic('plus')}New project</button><button class="btn" data-quick="courses">${ic('plus')}New course</button>
+          <button class="btn" data-quick="team">${ic('plus')}Team member</button><button class="btn" data-go="settings">${ic('cog')}Contact details</button></div></section>
+        <section class="card panel"><h2>On site now <a data-go="projects">All projects</a></h2>
+          ${db.projects.filter(p => p.status === 'Under construction').slice(0, 4).map(p => `<div class="mini">${pic(p.img)}<div><b>${esc(p.name)}</b><small>${esc(p.place)}</small></div></div>`).join('') || '<p class="muted">Nothing under construction.</p>'}</section>
+      </div></div>`;
+}
+
+function settings(V) {
+  const s = db.settings, f = (k, label, full, area) => `<div class="fld${full ? ' full' : ''}"><label for="s-${k}">${label}</label>${area ? `<textarea id="s-${k}" name="${k}">${esc(s[k])}</textarea>` : `<input id="s-${k}" name="${k}" value="${esc(s[k])}">`}</div>`;
+  V.innerHTML = `<form class="card panel" id="sf" style="max-width:860px">
+    <fieldset><legend>Contact details</legend><div class="form-grid">${f('phone', 'Phone')}${f('whatsapp', 'WhatsApp')}${f('email', 'Email')}${f('branch', 'Branch office')}${f('office', 'Head office address', 1)}</div></fieldset>
+    <fieldset><legend>Social media</legend><div class="form-grid">${f('facebook', 'Facebook page')}${f('instagram', 'Instagram')}</div></fieldset>
+    <fieldset><legend>Home page</legend><div class="form-grid">${f('heroLeft', 'Hero, left words')}${f('heroRight', 'Hero, right words')}${f('tagline', 'Tagline', 1)}</div></fieldset>
+    <fieldset><legend>Google search listing</legend><div class="form-grid">${f('seoTitle', 'Page title', 1)}${f('seoDesc', 'Description', 1, 1)}</div></fieldset>
+    <div class="bar" style="margin:0"><button type="button" class="btn" id="reset">Restore original content</button><span class="sp"></span><button class="btn pri">${ic('ok')}Save changes</button></div></form>`;
+  $('#sf').onsubmit = e => { e.preventDefault(); Object.assign(db.settings, Object.fromEntries(new FormData(e.target))); if (persist()) toast('Site settings saved'); };
+  $('#reset').onclick = async () => {
+    if (await ask('Every change made in this admin panel will be undone and the original website content restored.', 'Restore original content?', 'Restore')) { db = SEED(); ['enquiries', 'projects', 'services', 'team', 'courses'].forEach(k => db[k].forEach(x => x.id = uid())); persist(); go('dashboard'); toast('Original content restored'); }
+  };
+}
+
+// ---------- add / edit form ----------
+let editing = null;
+function openForm(coll, id) {
+  const c = C[coll], x = id ? db[coll].find(r => r.id === id) : {};
+  editing = { coll, id };
+  $('#dlgT').textContent = (id ? 'Edit ' : 'Add ') + c.one;
+  $('#dlgB').innerHTML = c.fields.map(f => {
+    const v = x[f.k] ?? (f.k === 'date' ? day(0) : ''), opts = typeof f.opts === 'function' ? f.opts() : f.opts, idf = 'f-' + f.k;
+    const input = f.img ? `<div class="imgf"><img id="prev"${v ? ` src="${esc(rel(v))}"` : ''} alt=""><div>
+          <span class="btn sm up">${ic('img')}Upload photo<input type="file" accept="image/*" id="file" aria-label="Upload photo"></span>
+          <input id="${idf}" name="${f.k}" value="${esc(v.startsWith?.('data:') ? '' : v)}" placeholder="…or paste an image link"><input type="hidden" name="${f.k}__data" value=""></div></div>`
+      : opts ? `<select id="${idf}" name="${f.k}">${opts.map(o => `<option${o == v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+      : f.area ? `<textarea id="${idf}" name="${f.k}">${esc(v)}</textarea>`
+      : `<input id="${idf}" name="${f.k}" type="${f.type || 'text'}" value="${esc(v)}"${f.req ? ' required' : ''}>`;
+    return `<div class="fld${f.area || f.img ? ' full' : ''}"><label for="${idf}">${esc(f.label)}${f.req ? ' *' : ''}</label>${input}${f.hint ? `<div class="hint">${f.hint}</div>` : ''}</div>`;
+  }).join('');
+  const file = $('#file');
+  if (file) {
+    const keep = x.img?.startsWith('data:') ? x.img : '';
+    $('[name="img__data"]').value = keep;
+    $('#f-img').oninput = e => { $('[name="img__data"]').value = ''; e.target.value ? $('#prev').src = rel(e.target.value) : $('#prev').removeAttribute('src'); };
+    file.onchange = async () => { const d = await shrink(file.files[0]); if (d) { $('[name="img__data"]').value = d; $('#prev').src = d; $('#f-img').value = ''; } };
+  }
+  $('#dlg').showModal();
+  $('#dlgB').querySelector('input:not([type=file]):not([type=hidden]),textarea,select')?.focus();
+}
+
+// photos are shrunk before saving so the browser's storage does not fill up
+function shrink(f) {
+  return new Promise(res => {
+    if (!f?.type.startsWith('image/')) return res(null);
+    const img = new Image();
+    img.onload = () => {
+      const k = Math.min(1, 1200 / Math.max(img.width, img.height)), cv = document.createElement('canvas');
+      cv.width = img.width * k; cv.height = img.height * k; cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(img.src); res(cv.toDataURL('image/jpeg', .8));
+    };
+    img.onerror = () => { toast('That file is not an image we can read'); res(null); };
+    img.src = URL.createObjectURL(f);
+  });
+}
+
+$('#frm').onsubmit = e => {
+  e.preventDefault();
+  const form = e.target, bad = [...form.querySelectorAll('[required]')].find(i => !i.value.trim());
+  if (bad) { bad.focus(); bad.reportValidity(); return; }
+  const { coll, id } = editing, data = Object.fromEntries(new FormData(form));
+  if ('img__data' in data) { data.img = data.img__data || data.img; delete data.img__data; }
+  C[coll].fields.filter(f => f.type === 'number').forEach(f => data[f.k] = data[f.k] === '' ? '' : Number(data[f.k]));
+  const before = JSON.stringify(db[coll]);
+  if (id) Object.assign(db[coll].find(r => r.id === id), data); else db[coll].unshift({ id: uid(), ...data });
+  if (!persist()) { db[coll] = JSON.parse(before); return; }
+  $('#dlg').close(); render(); toast(`${C[coll].one[0].toUpperCase() + C[coll].one.slice(1)} ${id ? 'updated' : 'added'}`);
+};
+$$('[data-close]').forEach(b => b.onclick = () => $('#dlg').close());
+
+// ---------- clicks ----------
+document.addEventListener('click', async e => {
+  const t = e.target.closest('button,a'); if (!t) return;
+  if (t.dataset.view) return go(t.dataset.view);
+  if (t.dataset.go) { e.preventDefault(); return go(t.dataset.go); }
+  if (t.dataset.quick) { go(t.dataset.quick); return openForm(t.dataset.quick); }
+  if (t.dataset.f) { filter = t.dataset.f; return render(); }
+  if (t.hasAttribute('data-add')) return openForm(view);
+  if (t.dataset.edit) return openForm(view, t.dataset.edit);
+  if (t.dataset.del) {
+    const x = db[view].find(r => r.id === t.dataset.del);
+    if (await ask(`“${x.name || x.title}” will be removed.`)) { db[view] = db[view].filter(r => r !== x); persist(); render(); toast('Deleted'); }
+  }
+  if (t.dataset.mv) {
+    const a = db[view], i = a.findIndex(r => r.id === t.dataset.id), j = i + +t.dataset.mv;
+    if (j < 0 || j >= a.length) return;
+    [a[i], a[j]] = [a[j], a[i]]; persist(); render(); toast('Order updated');
+  }
+});
+document.addEventListener('change', e => {
+  const id = e.target.dataset.status; if (!id) return;
+  db.enquiries.find(r => r.id === id).status = e.target.value; persist(); badge(); toast('Status updated');
+});
+$('#q').addEventListener('input', render);
+addEventListener('hashchange', () => go(location.hash.slice(1)));
+
+go(location.hash.slice(1));
+</script>
+</body>
+</html>

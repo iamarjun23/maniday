@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<style>
+:root{--bg:#14110E;--ink:#F4EFE6;--ink-2:#D8D1C5;--muted:#A29B91;--line:rgba(244,239,230,.14);--gold:#EDB655;
+  --f:"Plus Jakarta Sans",system-ui,sans-serif;--serif:"Instrument Serif",Georgia,serif;--ease:cubic-bezier(.22,.8,.24,1)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--f);overflow:hidden}
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden;
+  background:radial-gradient(ellipse 70% 60% at 50% 58%,#2A2119 0%,#1A1612 55%,var(--bg) 100%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
+.v{position:absolute;inset:0;pointer-events:none;display:none;z-index:2}
+.v.back{z-index:0}
+body[data-v="a"] .va,body[data-v="b"] .vb,body[data-v="c"] .vc{display:block}
+.v a{pointer-events:auto}
+.tag{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.serif{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+.muted{color:var(--muted);font-size:.95rem;line-height:1.65}
+
+/* reveals: [data-at] waits for the pull-back ("built") or the end of the intro ("open") */
+[data-at]{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+body.built [data-at="built"],body.open [data-at]{opacity:1;transform:none}
+/* headline lines rise out of a mask, one after another */
+.m{display:block;overflow:hidden;padding-bottom:.08em}
+.m>span{display:block;transform:translateY(110%);transition:transform 1.3s var(--ease) calc(var(--i,0) * 160ms)}
+body.built .m>span{transform:none}
+
+/* square actions, no capsules */
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--gold);color:#14110E;font:600 .9rem var(--f);padding:16px 22px;text-decoration:none}
+.cta span{transition:transform .3s var(--ease)}.cta:hover span{transform:translateX(4px)}
+.link{display:inline-flex;align-items:center;gap:12px;color:var(--ink);font:500 .9rem var(--f);text-decoration:none}
+.link::after{content:"";width:40px;height:1px;background:var(--gold);transition:width .4s var(--ease)}
+.link:hover::after{width:64px}
+.row{display:flex;gap:28px;align-items:center}
+
+/* ---- A · bhoomi puja to griha pravesha */
+.va .tl{position:absolute;left:5vw;top:7vh}
+.va .l1{position:absolute;left:5vw;top:12vh;display:flex;gap:18px;align-items:flex-start}
+.va .l2{position:absolute;right:5vw;bottom:15vh;display:flex;gap:18px;align-items:flex-start;text-align:right}
+.va .num{font:500 .75rem var(--f);color:var(--gold);letter-spacing:.1em;padding-top:1.2em;border-top:1px solid var(--gold);width:34px}
+.va .l1 h1{font-weight:500;font-size:clamp(2.6rem,5.6vw,6rem);line-height:.95;letter-spacing:-.035em}
+.va .l2 .big{font-size:clamp(3.2rem,7.4vw,8rem);line-height:.9;color:var(--ink)}
+.va .bl{position:absolute;left:5vw;bottom:8vh;max-width:340px}
+.va .bl p{margin-bottom:24px}
+.va .tr{position:absolute;right:5vw;top:7vh;display:flex;gap:44px}
+.va .tr div{border-left:1px solid var(--line);padding-left:14px}
+.va .tr b{display:block;font:400 2.6rem/1 var(--serif)}
+.va .tr small{font-size:.72rem;color:var(--muted);letter-spacing:.06em}
+.va .foot{position:absolute;right:5vw;bottom:7vh;font-size:.72rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+
+/* ---- B · giant word behind the house */
+.vb .giant{position:absolute;left:0;right:0;top:2vh;text-align:center;font:400 clamp(10rem,31vw,34rem)/.8 var(--serif);font-style:italic;
+  letter-spacing:-.03em;color:rgba(237,182,85,.09);-webkit-text-stroke:1px rgba(237,182,85,.32)}
+.vb .tl{position:absolute;left:5vw;top:7vh}
+.vb .tr{position:absolute;right:5vw;top:7vh;text-align:right;font-size:.8rem;color:var(--muted);line-height:1.8}
+.vb .tr b{color:var(--ink);font-weight:500}
+.vb .bottom{position:absolute;left:5vw;right:5vw;bottom:7vh;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;
+  border-top:1px solid var(--line);padding-top:24px}
+.vb h1{font-weight:500;font-size:clamp(1.8rem,3vw,2.8rem);line-height:1.08;letter-spacing:-.025em;max-width:640px}
+
+/* ---- C · your plot -> your keys, joined by a journey line over the house */
+.vc .head{position:absolute;left:5vw;right:5vw;top:calc(76px + 6vh);display:flex;align-items:flex-start;gap:28px}
+.vc .blk{flex:none}
+.vc .blk.right{text-align:right}
+.vc .kick{display:block;min-height:1.1em;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.vc .big{display:block;font:500 clamp(3rem,6.2vw,6.6rem)/.95 var(--f);letter-spacing:-.045em;color:var(--ink)}
+.vc .big em{font-weight:300;color:var(--muted);letter-spacing:-.03em}
+/* drawing-style dimension line under each headline */
+.vc .dim{display:flex;align-items:center;gap:10px;height:12px;margin-top:16px;border-left:1px solid var(--gold);border-right:1px solid var(--gold);
+  font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.vc .dim::before,.vc .dim::after{content:"";flex:1;height:1px;background:rgba(237,182,85,.5)}
+/* dashed journey line between the two headlines, with a dot travelling along it */
+.vc .journey{flex:1;position:relative;height:1px;margin-top:calc(1.1em + 6px + clamp(1.43rem,2.95vw,3.13rem));
+  background:repeating-linear-gradient(90deg,rgba(237,182,85,.65) 0 6px,transparent 6px 12px)}
+.vc .journey::after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:1px solid var(--gold);border-right:1px solid var(--gold);transform:rotate(45deg)}
+.vc .journey p{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;font-size:.95rem;font-weight:500;color:var(--ink)}
+.vc .journey p em{color:var(--muted)}
+.vc .journey i{position:absolute;top:-3px;left:0;width:7px;height:7px;background:var(--gold);animation:travel 5.5s var(--ease) infinite}
+@keyframes travel{0%{left:0;opacity:0}12%,88%{opacity:1}100%{left:calc(100% - 7px);opacity:0}}
+/* bottom: scroll cue on the left, one square call to action on the right */
+.vc .scroll{position:absolute;left:5vw;bottom:5vh;display:flex;align-items:center;gap:14px;font-size:.78rem;letter-spacing:.06em;color:var(--ink-2)}
+.vc .scroll i{position:relative;width:1px;height:46px;overflow:hidden;background:var(--line)}
+.vc .scroll i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--gold);animation:drip 2.2s var(--ease) infinite}
+@keyframes drip{to{top:100%}}
+.vc .go{position:absolute;right:5vw;bottom:5vh;display:flex;text-decoration:none}
+.vc .go span{background:var(--gold);color:#14110E;padding:14px 24px;font:600 1rem/1.2 var(--f)}
+.vc .go small{display:block;font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;opacity:.65;margin-bottom:3px}
+.vc .go b{width:58px;display:grid;place-items:center;border:1px solid var(--gold);color:var(--gold);font-size:1.2rem;font-weight:400;transition:background .35s,color .35s}
+.vc .go:hover b{background:var(--gold);color:#14110E}
+#pins{position:absolute;inset:0}
+.leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.leaders path{fill:none;stroke:rgba(237,182,85,.9);stroke-width:1}
+.leaders .dot{fill:var(--gold)}
+.leaders .ring{fill:none;stroke:var(--gold);transform-box:fill-box;transform-origin:center;animation:ping 2.4s var(--ease) infinite}
+@keyframes ping{from{transform:scale(.7);opacity:1}to{transform:scale(2.6);opacity:0}}
+.pin{position:absolute;left:0;top:0;white-space:nowrap;font-size:.8rem;font-weight:500;color:var(--ink);background:rgba(16,13,10,.82);
+  border:1px solid rgba(237,182,85,.4);padding:6px 11px;will-change:transform}
+
+@media (max-width:860px){
+  .va .tr,.va .foot,.vb .tr,.vc .pin{display:none}
+  .vb .bottom{grid-template-columns:1fr}
+  .vc .journey,.vc .scroll{display:none}.vc .head{flex-direction:column;gap:8px}.vc .blk.right{text-align:left}
+}
+
+/* ---- navbar: square, hairline, numbered links (matches design C) */
+.nav{position:fixed;left:0;right:0;top:0;z-index:10;height:76px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;
+  padding:0 5vw;border-bottom:1px solid transparent;transition:background .5s,border-color .5s,opacity 1s var(--ease),transform 1s var(--ease)}
+body:not(.built) .nav{opacity:0;transform:translateY(-12px)}
+.nav.solid{background:rgba(20,17,14,.82);backdrop-filter:blur(10px);border-color:var(--line)}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;font:600 1.05rem var(--f);letter-spacing:-.01em}
+.brand svg{width:34px;height:34px;border:1px solid var(--gold);padding:5px}
+.brand small{display:block;font:500 .6rem var(--f);letter-spacing:.24em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+.links{display:flex;gap:34px}
+.links a{position:relative;color:var(--ink-2);text-decoration:none;font-size:.86rem;padding:8px 0;display:flex;gap:7px;align-items:baseline;transition:color .3s}
+.links a b{font:500 .62rem var(--f);color:var(--gold);letter-spacing:.08em}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
+.links a:hover,.links a[aria-current]{color:var(--ink)}
+.links a:hover::after,.links a[aria-current]::after{transform:none}
+.nav-r{display:flex;justify-content:flex-end;align-items:center;gap:22px}
+.phone{color:var(--ink);text-decoration:none;font-size:.86rem;display:flex;align-items:center;gap:10px}
+.phone small{display:block;font-size:.62rem;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.sq{width:42px;height:42px;display:grid;place-items:center;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer;transition:border-color .3s}
+.sq:hover{border-color:var(--gold)}
+.sq svg{width:18px;height:18px}
+.nav .cta{padding:13px 18px}
+.menu{display:none}
+@media (max-width:1100px){.phone{display:none}}
+@media (max-width:860px){.links,.nav .cta{display:none}.menu{display:grid}.nav{grid-template-columns:1fr auto}}
+
+/* preview-only: replay the intro */
+.replay{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:11;background:rgba(20,17,14,.85);border:1px solid var(--line);color:var(--muted);font:500 .75rem var(--f);padding:8px 12px;cursor:pointer}
+</style>
+</head>
+<body data-v="c">
+<header class="nav" id="nav">
+  <a class="brand" href="#" aria-label="Manidhay Business Services, home">
+    <svg viewBox="0 0 32 32" fill="none" stroke="#EDB655" stroke-width="1.6" aria-hidden="true"><path d="M8 24V14l8-6 8 6v10M12 24v-7l4 4 4-4v7"/></svg>
+    <span>Manidhay<small>Business services</small></span>
+  </a>
+  <nav class="links" aria-label="Main">
+    <a href="#" aria-current="page"><b>01</b>Home</a><a href="#"><b>02</b>Services</a><a href="#"><b>03</b>Projects</a><a href="#"><b>04</b>Academy</a><a href="#"><b>05</b>About</a>
+  </nav>
+  <div class="nav-r">
+    <a class="phone" href="tel:+919986470846"><span class="sq" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><span><small>Call us</small>+91 99864 70846</span></a>
+    <a class="cta" href="#">Get a quote <span>→</span></a>
+    <button class="sq menu" type="button" aria-label="Open menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16M4 16h16"/></svg></button>
+  </div>
+</header>
+<button class="replay" id="replay" type="button">Replay intro</button>
+
+<section class="hero">
+  <canvas id="house" aria-label="A home is built, its front door opens and the rooms light up"></canvas>
+
+  <!-- A -->
+  <div class="v va">
+    <div class="tl tag" data-at="built">Manidhay · Civil engineering · Karnataka</div>
+    <div class="l1"><span class="num" data-at="built">01</span><h1 class="m" style="--i:0"><span>From bhoomi puja</span></h1></div>
+    <div class="l2"><div class="m" style="--i:2"><span class="big serif">to griha pravesha.</span></div><span class="num" data-at="built">06</span></div>
+    <div class="tr" data-at="built"><div><b>30+</b><small>years building</small></div><div><b>07</b><small>services</small></div><div><b>01</b><small>phone number</small></div></div>
+    <div class="bl" data-at="open">
+      <p class="muted">Design, approvals, loans and construction. One team carries your home from the first stone to the first lamp.</p>
+      <div class="row"><a class="cta" href="#">Book a site visit <span>→</span></a><a class="link" href="#">Call us</a></div>
+    </div>
+  </div>
+
+  <!-- B: the giant word sits behind the canvas -->
+  <div class="v vb back"><div class="giant" data-at="built">Home</div></div>
+  <div class="v vb">
+    <div class="tl tag" data-at="built">Manidhay · Civil engineering · Karnataka</div>
+    <div class="tr" data-at="built"><b>30+ years</b> building homes<br><b>7 services</b>, one team<br>Across Karnataka</div>
+    <div class="bottom" data-at="open">
+      <h1>Thirty years of building homes in Karnataka. <span class="serif" style="color:var(--gold)">Yours is next.</span></h1>
+      <div class="row"><a class="link" href="#">Call us</a><a class="cta" href="#">Start your build <span>→</span></a></div>
+    </div>
+  </div>
+
+  <!-- C: pins are positioned every frame from points on the model -->
+  <div class="v vc">
+    <div class="head">
+      <div class="blk left">
+        <span class="kick" data-at="built">Civil engineering · Karnataka</span>
+        <h1 class="m" style="--i:0"><span class="big">Your <em>plot.</em></span></h1>
+        <div class="dim" data-at="built">Where we start</div>
+      </div>
+      <div class="journey" data-at="open"><p>Everything in between, <em>one team.</em></p><i></i></div>
+      <div class="blk right">
+        <span class="kick" aria-hidden="true"></span>
+        <div class="m" style="--i:2"><span class="big">Your <em>keys.</em></span></div>
+        <div class="dim" data-at="built">Where we finish</div>
+      </div>
+    </div>
+    <div id="pins" data-at="open">
+      <svg class="leaders" id="leaders" aria-hidden="true"></svg>
+      <div class="pin" data-p="-1.5,7.9,-1" data-o="-80,-64">Design</div>
+      <div class="pin" data-p="2.6,2.4,3.6" data-o="-150,96">Construction</div>
+      <div class="pin" data-p="-10,.6,9.6" data-o="-40,-56">Compound walls</div>
+    </div>
+    <div class="scroll" data-at="open"><i></i>Scroll to see how we build</div>
+    <a class="go" href="#" data-at="open"><span><small>Start here</small>Book a site visit</span><b>→</b></a>
+  </div>
+</section>
+
+<script type="module">
+// Preview of hero designs around the real Blender model (models/house.glb).
+// ponytail: copied from index.html modelHero (dark/dusk only, plus the door); merge back into index.html once a design is picked.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { Sky } from 'three/addons/objects/Sky.js';
+
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp01 = t => Math.min(1, Math.max(0, t));
+const ease = t => 1 - Math.pow(1 - clamp01(t), 3);
+const easeIO = t => { t = clamp01(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+const easeBack = t => { t = clamp01(t); const c = 1.4; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+const hash = (a, b, c) => { const s = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return s - Math.floor(s); };
+
+// design switcher (preview only): camera framing per design
+const FRAME = { a: { k: 1.14, oy: .03 }, b: { k: 1.08, oy: -.1 }, c: { k: 1.12, oy: -.08 } };
+const body = document.body;
+const setV = v => { body.dataset.v = v; document.querySelectorAll('[data-set]').forEach(b => b.classList.toggle('on', b.dataset.set == v)); hero?.fit(); };
+document.querySelectorAll('[data-set]').forEach(b => b.onclick = () => setV(b.dataset.set));
+let hero, t0 = performance.now();
+document.getElementById('replay').onclick = () => { t0 = performance.now(); body.classList.remove('built', 'open'); };
+setV(new URLSearchParams(location.search).get('v') || 'c');
+
+// Cut the triangles that sit inside an axis-aligned box out of a mesh (the door is baked into the ground mesh).
+function cut(mesh, [x0, y0, z0, x1, y1, z1]) {
+  const g = mesh.geometry, p = g.attributes.position, idx = g.index.array, keep = [];
+  const inside = i => { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); return x > x0 && x < x1 && y > y0 && y < y1 && z > z0 && z < z1; };
+  for (let i = 0; i < idx.length; i += 3) if (!(inside(idx[i]) && inside(idx[i + 1]) && inside(idx[i + 2]))) keep.push(idx[i], idx[i + 1], idx[i + 2]);
+  g.setIndex(keep);
+}
+
+function modelHero(canvas, gltf, carGltf) {
+  const big = innerWidth > 900;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  const pr = Math.min(Math.max(devicePixelRatio, big ? 1.5 : 1), 2);
+  renderer.setPixelRatio(pr);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = .6;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.VSMShadowMap;
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(26, 1, .5, 400);
+  const aniso = renderer.capabilities.getMaxAnisotropy();
+  const uTime = { value: 0 };
+
+  let composer = null;
+  if (big) {
+    composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
+    composer.addPass(new RenderPass(scene, camera));
+    const ao = new GTAOPass(scene, camera, 1, 1);
+    ao.updateGtaoMaterial({ radius: .7, distanceExponent: 1.5, thickness: 2, scale: 1.25, samples: 16 });
+    composer.addPass(ao);
+    composer.addPass(new OutputPass());
+  }
+
+  const sway = (m, body, canopy) => {
+    m.onBeforeCompile = s => {
+      s.uniforms.uTime = uTime;
+      s.vertexShader = 'uniform float uTime;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n' + body);
+      if (canopy) s.fragmentShader = s.fragmentShader.replace('#include <normal_fragment_begin>', '#include <normal_fragment_begin>\nnormal = normalize(vNormal);');
+    };
+  };
+  function tint(geo, spread, cell) {
+    const p = geo.attributes.position, col = new Float32Array(p.count * 3);
+    for (let i = 0; i < p.count; i++) {
+      const x = Math.floor(p.getX(i) * cell), y = Math.floor(p.getY(i) * cell), z = Math.floor(p.getZ(i) * cell);
+      const k = 1 - spread + hash(x, y, z) * spread * 2, yel = hash(z, x, y) * .14;
+      col.set([k * (1 + yel), k, k * (1 - yel * 1.6)], i * 3);
+    }
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  }
+  function leafTexture() {
+    const c = document.createElement('canvas'); c.width = c.height = 512;
+    const g = c.getContext('2d');
+    for (let i = 0; i < 320; i++) {
+      const a = Math.random() * 6.28, d = Math.sqrt(Math.random()) * 205, r = 10 + Math.random() * 16;
+      const hue = 78 + Math.random() * 28, sat = 22 + Math.random() * 22, lit = 13 + Math.random() * 22;
+      g.save(); g.translate(256 + Math.cos(a) * d, 256 + Math.sin(a) * d); g.rotate(Math.random() * 6.28);
+      g.fillStyle = `hsl(${hue} ${sat}% ${lit}%)`; g.beginPath(); g.ellipse(0, 0, r, r * .45, 0, 0, 6.28); g.fill();
+      g.fillStyle = `hsl(${hue} ${sat + 8}% ${lit + 9}% / .55)`; g.beginPath(); g.ellipse(0, -r * .12, r * .9, r * .26, 0, Math.PI, 6.28); g.fill();
+      g.restore();
+    }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso;
+    return t;
+  }
+  const glass = new THREE.MeshPhysicalMaterial({ color: 0xC9DCE2, roughness: .03, metalness: 0, transparent: true, opacity: .18, envMapIntensity: 1.6, depthWrite: false });
+  const foliage = new THREE.MeshStandardMaterial({ map: leafTexture(), alphaTest: .5, side: THREE.DoubleSide, roughness: .8, vertexColors: true });
+  sway(foliage, 'transformed += vec3(sin(uTime * 2.1 + position.x * 2.3 + position.z * 1.7), 0., cos(uTime * 1.7 + position.y * 2.)) * .025;', true);
+
+  const root = gltf.scene; scene.add(root);
+  let lamp, carPaint, doorMat, metalMat;
+  const mats = new Set();
+  root.traverse(o => {
+    if (!o.isMesh) return;
+    const name = o.material.name;
+    if (name === 'glass') { o.material = glass; o.renderOrder = 2; return; }
+    if (name === 'foliage') { o.material = foliage; tint(o.geometry, .22, 2.2); }
+    if (name === 'palm' || name === 'palm_dry') {
+      tint(o.geometry, .18, 3);
+      if (!o.material.userData.sway) {
+        o.material.userData.sway = 1; o.material.vertexColors = true;
+        sway(o.material, 'float hh = max(0., position.y - 4.); transformed.xz += vec2(sin(uTime * 1.2 + modelMatrix[3].x), cos(uTime * .9 + modelMatrix[3].z)) * .018 * hh * hh;', true);
+      }
+    }
+    o.castShadow = o.receiveShadow = true;
+    if (name === 'lamp') { lamp = o.material; o.castShadow = false; }
+    if (name === 'carpaint' && !o.material.isMeshPhysicalMaterial) {
+      o.material = carPaint ??= new THREE.MeshPhysicalMaterial({ name, color: 0x5A0407, metalness: .25, roughness: .42, clearcoat: .8, clearcoatRoughness: .08 });
+      o.material.userData.envBoost = 1;
+    }
+    if (name === 'carglass') o.material.userData.envBoost = 3;
+    if (name === 'alloy') o.material.userData.envBoost = 2;
+    // front door leaf and its pull handle are baked into the ground floor; cut them out (three.js coords, see models/house.py)
+    const inGround = o.parent?.name === 'ground';      // GLTFLoader strips the dots, so match parent + material
+    if (inGround && name === 'wood_dark') { doorMat = o.material; cut(o, [2.06, .44, 3.43, 3.14, 2.89, 3.53]); }
+    if (inGround && name === 'metal') { metalMat = o.material; cut(o, [2.9, 1.18, 3.5, 2.98, 2.12, 3.62]); }
+    if (o.material.map) o.material.map.anisotropy = aniso;
+    mats.add(o.material);
+  });
+  mats.add(foliage);
+
+  // ---- the new hinged door: pivot on the left jamb, swings into the house
+  const door = new THREE.Group(); door.position.set(2.07, 0, 3.48);
+  (root.getObjectByName('ground') || root).add(door);
+  const leaf = new THREE.Mesh(new THREE.BoxGeometry(1.06, 2.43, .08), doorMat); leaf.position.set(.53, .45 + 1.215, 0);
+  const handle = new THREE.Mesh(new THREE.BoxGeometry(.04, .9, .08), metalMat); handle.position.set(.87, .45 + 1.2, .08);
+  leaf.castShadow = handle.castShadow = true;
+  door.add(leaf, handle);
+  const spill = new THREE.PointLight(0xFFB068, 0, 9, 2); spill.position.set(2.6, 1.7, 2.6); scene.add(spill);
+  const porch = new THREE.PointLight(0xFFC488, 0, 6, 2); porch.position.set(2.6, 1.4, 4.6); scene.add(porch);
+
+  // ---- lawn
+  {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute([-.5, 0, 0, .5, 0, 0, -.3, .5, .1, .3, .5, .1, 0, 1, .32], 3));
+    g.setAttribute('normal', new THREE.Float32BufferAttribute([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0], 3));
+    g.setIndex([0, 1, 2, 1, 3, 2, 2, 3, 4]);
+    const m = new THREE.MeshStandardMaterial({ roughness: .92, side: THREE.DoubleSide });
+    m.onBeforeCompile = s => {
+      s.uniforms.uTime = uTime;
+      s.vertexShader = 'uniform float uTime;\nvarying float vH;\n' + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>
+        float h = position.y; vH = h; vec3 ip = instanceMatrix[3].xyz;
+        float gust = sin(uTime * .7 + ip.x * .12) * .5 + .5;
+        transformed.x += sin(uTime * 2.2 + ip.x * .5 + ip.z * .3) * (.6 + gust) * h * h;
+        transformed.z += cos(uTime * 1.6 + ip.z * .4) * .4 * h * h;`);
+      s.fragmentShader = 'varying float vH;\n' + s.fragmentShader.replace('#include <color_fragment>',
+        '#include <color_fragment>\ndiffuseColor.rgb *= mix(.32, 1.05, vH);\ndiffuseColor.rgb += vec3(.05, .045, 0.) * smoothstep(.6, 1., vH);');
+    };
+    const vn = (x, z) => { const xi = Math.floor(x), zi = Math.floor(z), u = x - xi, v = z - zi, su = u * u * (3 - 2 * u), sv = v * v * (3 - 2 * v);
+      return (hash(xi, zi, 0) * (1 - su) + hash(xi + 1, zi, 0) * su) * (1 - sv) + (hash(xi, zi + 1, 0) * (1 - su) + hash(xi + 1, zi + 1, 0) * su) * sv; };
+    const out = [[-6.75, 6.75, -5.25, 6.35], [.15, 7.75, 6.1, 9.9], [4.25, 7.75, 5.2, 6.4]];
+    for (let k = 0; k < 5; k++) out.push([-1.05 - k * 1.1, -.35 - k * 1.1, 6.35 - k * .35, 7.05 - k * .35]);
+    const count = big ? 150000 : 40000, grass = new THREE.InstancedMesh(g, m, count);
+    const M = new THREE.Matrix4(), q = new THREE.Quaternion(), q2 = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3(), c = new THREE.Color();
+    const up = new THREE.Vector3(0, 1, 0), ax = new THREE.Vector3(1, 0, 0);
+    let n = 0;
+    while (n < count) {
+      const x = (Math.random() - .5) * 25.3, z = (Math.random() - .5) * 19.3;
+      if (out.some(([a, b, cc, d]) => x > a && x < b && z > cc && z < d)) continue;
+      const clump = vn(x * .9, z * .9), patch = vn(x * .25 + 40, z * .25), dry = Math.max(0, vn(x * .4 + 9, z * .4 + 3) - .62) * 2.6;
+      const stripe = (Math.floor((x + z) / 1.6) & 1) ? .045 : -.045;
+      const hgt = (.06 + Math.random() * .1) * (.6 + clump * .9);
+      q.setFromAxisAngle(up, Math.random() * 6.28).multiply(q2.setFromAxisAngle(ax, (Math.random() - .5) * .5));
+      M.compose(p.set(x, 0, z), q, s.set(.022 + Math.random() * .022, hgt, hgt));
+      grass.setMatrixAt(n, M);
+      c.setHSL(.24 - dry * .07 + Math.random() * .03, .34 + patch * .14 - dry * .08, .13 + patch * .07 + dry * .1 + stripe + Math.random() * .05);
+      grass.setColorAt(n, c);
+      n++;
+    }
+    grass.receiveShadow = true; grass.frustumCulled = false;
+    (root.getObjectByName('site') || root).add(grass);
+  }
+
+  // ---- warm room lights at the markers exported from Blender
+  const lights = [], seen = [];
+  root.updateMatrixWorld(true);
+  root.traverse(o => {
+    if (!o.name.startsWith('L_in')) return;
+    const p = o.getWorldPosition(new THREE.Vector3());
+    if (seen.some(q => q.distanceTo(p) < 1.6)) return;
+    seen.push(p);
+    const L = new THREE.PointLight(0xFFB068, 16, 7, 2); L.position.copy(p); L.userData.base = 16;
+    scene.add(L); lights.push(L);
+  });
+  // rooms switch on one after another, starting at the entrance (as if someone just walked in)
+  const entry = new THREE.Vector3(2.6, 1.8, 3.5);
+  lights.forEach(l => { l.userData.delay = l.position.distanceTo(entry) * .13; });
+
+  // ---- dusk
+  const sun = new THREE.DirectionalLight(0xFF9A5C, 1.4);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(big ? 4096 : 2048, big ? 4096 : 2048);
+  Object.assign(sun.shadow.camera, { left: -19, right: 19, top: 19, bottom: -19, near: 1, far: 120 });
+  sun.shadow.radius = 5; sun.shadow.blurSamples = 16; sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
+  scene.add(sun);
+  scene.add(new THREE.HemisphereLight(0xDDE8FF, 0xB8A584, .12));
+  // ---- the street around the plot: ground that fades into the night, a road with pavements, lamps, palms and passing cars.
+  // Background and fog share one colour so the ground melts into it.
+  // ponytail: on phones (no composer) fog is mixed after tone mapping, so the far edge can show a faint seam; tune there if it shows.
+  scene.background = new THREE.Color('#2B231C');
+  scene.fog = new THREE.Fog(scene.background, 75, 230);
+  const env = new THREE.Group(); env.name = 'env'; root.add(env);
+  const canvasTex = (w, h, draw, rx, ry) => {
+    const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.anisotropy = aniso;
+    return t;
+  };
+  const speckle = (g, w, h, base, n, cols) => {
+    g.fillStyle = base; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < n; i++) { g.fillStyle = cols[i % cols.length]; g.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 2, 1 + Math.random() * 2); }
+  };
+  const flat = (w, d, mat, x, y, z) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.receiveShadow = true; env.add(m); return m; };
+  // dry grass and earth
+  flat(600, 600, new THREE.MeshStandardMaterial({ roughness: 1, map: canvasTex(256, 256, (g, w, h) => speckle(g, w, h, '#2E3320', 2600, ['#3A3F26', '#272A1B', '#4A4530', '#33301F']), 90, 90) }), 0, -.03, 0);
+  // road along the front of the plot; the texture is 20 m of road: pavements, kerbs, edge lines and a dashed centre line
+  const roadTex = canvasTex(512, 256, (g, w, h) => {
+    const u = h / 10;
+    speckle(g, w, h, '#2A2927', 5000, ['#323130', '#232221', '#3A3836']);
+    g.fillStyle = '#6E6961'; g.fillRect(0, 0, w, 1.3 * u); g.fillRect(0, 8.7 * u, w, 1.3 * u);
+    g.fillStyle = '#8C867C'; g.fillRect(0, 1.3 * u - 3, w, 3); g.fillRect(0, 8.7 * u, w, 3);
+    g.fillStyle = 'rgba(230,224,212,.75)'; g.fillRect(0, 1.75 * u, w, 2); g.fillRect(0, 8.25 * u - 2, w, 2);
+    g.fillStyle = 'rgba(240,236,226,.85)'; for (let x = 0; x < w; x += w / 4) g.fillRect(x, 5 * u - 2, w / 4 * .6, 4);
+  }, 30, 1);
+  flat(600, 10, new THREE.MeshStandardMaterial({ map: roadTex, roughness: .9 }), 0, .01, 15.6);
+  flat(7.6, 1.1, new THREE.MeshStandardMaterial({ color: '#77716A', roughness: .95 }), 3.95, .015, 10.1);   // driveway apron to the gate
+  // street lamps on the plot-side pavement, kept clear of the house
+  const poleM = new THREE.MeshStandardMaterial({ color: '#2F2D2A', roughness: .6, metalness: .4 });
+  const headM = new THREE.MeshStandardMaterial({ color: '#FFE3B0', emissive: '#FFC27A', emissiveIntensity: 4 });
+  for (const x of [-38, -19, 19, 38]) {
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(.07, .1, 5.2, 10), poleM); pole.position.set(x, 2.6, 11); pole.castShadow = true;
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(.08, .08, 1.6), poleM); arm.position.set(x, 5.15, 11.75);
+    const head = new THREE.Mesh(new THREE.BoxGeometry(.3, .1, .55), headM); head.position.set(x, 5.08, 12.45);
+    const L = new THREE.PointLight(0xFFC27A, 60, 16, 2); L.position.set(x, 4.8, 12.5);
+    env.add(pole, arm, head, L);
+  }
+  // palms copied from the model, planted around the neighbourhood (outside the plot and off the road)
+  const palms = root.children.filter(o => /^palm_/.test(o.name));
+  [[-20, -4, 1.1], [-25, 7, .9], [21, -6, 1], [27, 5, 1.15], [-14, -15, .95], [10, -17, 1.05], [31, -15, .9], [-33, -12, 1], [-28, 23, 1], [24, 24, .95]]
+    .forEach(([x, z, s], i) => { if (!palms.length) return; const p = palms[i % palms.length].clone(); p.name = 'env_palm'; p.position.set(x, 0, z); p.scale.setScalar(s); p.rotation.y = i * 1.7; env.add(p); });
+  // ---- cars: the detailed model (front faces -z, like the house's own car) with its own paint per car
+  const carSrc = root.getObjectByName('car');
+  const carGlass = new THREE.MeshPhysicalMaterial({ color: 0x0E1114, metalness: .3, roughness: .04, transparent: true, opacity: .62 });
+  carGlass.userData.envBoost = 3; mats.add(carGlass);
+  const makeCar = color => {
+    const c = carGltf.scene.clone(true);
+    const paint = new THREE.MeshPhysicalMaterial({ color, metalness: .55, roughness: .32, clearcoat: 1, clearcoatRoughness: .04 });
+    paint.userData.envBoost = 2.2; mats.add(paint);
+    c.traverse(o => {
+      if (!o.isMesh) return;
+      o.castShadow = o.receiveShadow = true;
+      if (o.name === 'body' || o.material.name === 'Body_Color') o.material = paint;
+      else if (o.name === 'glass') o.material = carGlass;
+      else mats.add(o.material);
+    });
+    return c;
+  };
+  // the parked car keeps its place in the build (it drops in), only its body is swapped
+  if (carGltf && carSrc) { carSrc.children.forEach(ch => { ch.visible = false; }); carSrc.add(makeCar(0x5A0407)); }
+
+  // ---- the red car drives home during the build: along the near lane, a left turn in through the gate, then nose-in
+  // on the driveway, stopping just before the front door opens. Path: straight -> quarter circle -> straight (three.js x/z).
+  const D = { t0: .3, t1: 4.4, x0: -30, lane: 13.4, r: 3.5, cx: 2.5, cz: 9.9, park: 7.55 };   // cx + r = 6 = the parking spot's x
+  const LA = D.cx - D.x0, LB = Math.PI / 2 * D.r, LT = LA + LB + (D.cz - D.park);
+  const own = { wheels: [], steer: [], beam: new THREE.PointLight(0xFFF1D6, 0, 10, 2) };
+  if (carSrc) {
+    own.beam.position.set(0, .7, -3.2); carSrc.add(own.beam);
+    own.wheels = ['wheel_fl', 'wheel_fr', 'wheel_rl', 'wheel_rr'].map(n => carSrc.getObjectByName(n)).filter(Boolean);
+    // front wheels sit in a pivot so they can steer about the vertical axis while spinning about their own
+    own.steer = own.wheels.slice(0, 2).map(w => { const g = new THREE.Group(); g.position.copy(w.position); w.parent.add(g); g.add(w); w.position.set(0, 0, 0); return g; });
+  }
+  function drive(t) {
+    if (!carSrc) return;
+    const k = clamp01((t - D.t0) / (D.t1 - D.t0)), s = LT * (1 - (1 - k) * (1 - k));   // eases out: ~20 m/s on the road, stops gently
+    let x, z, ry, steer = 0;
+    if (s < LA) { x = D.x0 + s; z = D.lane; ry = -Math.PI / 2; }                                        // heading +x
+    else if (s < LA + LB) { const f = (s - LA) / D.r; x = D.cx + D.r * Math.sin(f); z = D.cz + D.r * Math.cos(f); ry = -Math.PI / 2 + f; steer = .55 * Math.sin(f * 2); }
+    else { x = D.cx + D.r; z = D.cz - (s - LA - LB); ry = 0; }                                         // heading -z, into the drive
+    carSrc.position.set(x, 0, z); carSrc.rotation.y = ry;
+    for (const w of own.wheels) w.rotation.x = -Math.PI / 2 - s / .358;
+    for (const g of own.steer) g.rotation.y = steer;
+    own.beam.intensity = 10 * (1 - ease((t - D.t1) / 1.2));                                            // headlights fade once parked
+  }
+  // two cars passing on the road, keeping left as in India; real wheel nodes spin as they roll
+  const traffic = [];
+  if (carSrc) [[13.4, 1, 0, 0xD9D4CA], [17.8, -1, 230, 0x1C2836]].forEach(([z, dir, off, col]) => {
+    const c = carGltf ? makeCar(col) : carSrc.clone();
+    c.name = 'env_car'; c.position.set(0, 0, z); c.rotation.y = -dir * Math.PI / 2;
+    const beam = new THREE.PointLight(0xFFF1D6, 10, 10, 2); beam.position.set(0, .7, -3.2); c.add(beam);   // headlight pool ahead
+    const wheels = ['wheel_fl', 'wheel_fr', 'wheel_rl', 'wheel_rr'].map(n => c.getObjectByName(n)).filter(Boolean);
+    env.add(c); traffic.push({ c, dir, off, wheels });
+  });
+  {
+    const pmrem = new THREE.PMREMGenerator(renderer), sky = new Sky(), skyScene = new THREE.Scene();
+    sky.scale.setScalar(300); skyScene.add(sky);
+    const dirSun = new THREE.Vector3().setFromSphericalCoords(1, THREE.MathUtils.degToRad(90 - 14), THREE.MathUtils.degToRad(-55));
+    const u = sky.material.uniforms;
+    u.turbidity.value = 9; u.rayleigh.value = 2.6; u.mieCoefficient.value = .005; u.mieDirectionalG.value = .8; u.sunPosition.value.copy(dirSun);
+    scene.environment = pmrem.fromScene(skyScene).texture;
+    sun.position.copy(dirSun).multiplyScalar(45);
+    mats.forEach(m => { m.envMapIntensity = .5 * (m.userData.envBoost || 1); });
+  }
+
+  // ---- build order, then the door opens and the camera eases in toward it
+  const get = n => root.getObjectByName(n);
+  const parts = [['site', 0, 'rise'], ['ground', .75, 'drop'], ['upper', 1.15, 'drop'], ['roof', 1.5, 'drop'], ['int_ground', 1.95, 'grow'], ['int_upper', 2.15, 'grow']]
+    .map(([n, at, how]) => ({ o: get(n), at, how })).filter(p => p.o);
+  root.children.filter(o => /^(palm|tree)_/.test(o.name)).forEach((o, i) => parts.push({ o, at: .45 + i * .14, how: 'tree' }));
+  parts.forEach(p => { p.y = p.o.position.y; });
+  const lampBase = lamp ? lamp.emissiveIntensity : 1;
+  // timeline (seconds): build while the camera slowly closes in on the door -> door opens in close-up
+  // -> rooms light up from the entrance -> camera pulls back to the hero framing and the text comes in
+  const DOOR = 4.6, T1 = DOOR + 1.3, T2 = DOOR + 3.2, T3 = T2 + 2.6;
+  const W = { ang: 1.05, el: .66, d: 1.3, a: 0 }, C = { ang: .2, el: .17, d: .27, a: 1 }, F = { ang: .52, el: .38, d: 1, a: 0 };
+  const cs = { ...W };
+  const mix = (A, B, s) => { for (const k in A) cs[k] = A[k] + (B[k] - A[k]) * s; };
+  // a light that catches: two quick flickers, then settles to full
+  const flick = k => k <= 0 ? 0 : k < .28 ? (Math.sin(k * 70) > .2 ? .7 : .08) : ease((k - .28) / .35);
+  function tick(t) {
+    uTime.value = t;
+    drive(t);
+    for (const { c, dir, off, wheels } of traffic) {
+      c.position.x = dir * (((t * 11 + off) % 460 + 460) % 460 - 230);
+      for (const w of wheels) w.rotation.x = -Math.PI / 2 - t * 11 / .358;     // rolling at 11 m/s on .358 m wheels; forward is -z
+    }
+    for (const p of parts) {
+      const k = (t - p.at) / (p.how === 'tree' || p.how === 'grow' ? .8 : .85);
+      if (p.how === 'rise') p.o.position.y = p.y - (1 - ease(k)) * 2;
+      if (p.how === 'drop') p.o.position.y = p.y + (1 - ease(k)) * 5;
+      if (p.how === 'grow') p.o.scale.y = Math.max(1e-3, easeBack(k));
+      if (p.how === 'tree') p.o.scale.setScalar(Math.max(1e-3, easeBack(k)));
+      p.o.visible = k > 0;
+    }
+    const d = easeIO((t - DOOR) / 1.8);
+    door.rotation.y = d * 1.4;
+    spill.intensity = 40 * d;
+    porch.intensity = 14 * flick(t - DOOR + .5);                 // porch light catches just before the door moves
+    const on = DOOR + .9;
+    lights.forEach(l => { l.intensity = l.userData.base * 1.8 * flick(t - on - l.userData.delay); });
+    if (lamp) lamp.emissiveIntensity = lampBase * (.08 + .92 * flick(t - on - .9)) * 1.4;
+    if (t < T1) mix(W, C, easeIO(t / T1)); else if (t < T2) mix(C, C, 0); else mix(C, F, easeIO((t - T2) / (T3 - T2)));
+    body.classList.toggle('built', t > T2 + .6);
+    body.classList.toggle('open', t > T3 - .6);
+    place();
+  }
+
+  const target = new THREE.Vector3(.4, 2.4, 0), doorAt = new THREE.Vector3(2.6, 1.8, 3.5), aim = new THREE.Vector3(), dir = new THREE.Vector3();
+  let dist = 30, w = 1, h = 1, f = FRAME.a;
+  function fit() {
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    if (composer) { composer.setPixelRatio(pr); composer.setSize(w, h); }
+    f = FRAME[body.dataset.v] || FRAME.a;
+    const aspect = w / h, tan = Math.tan(THREE.MathUtils.degToRad(13));
+    camera.aspect = aspect;
+    dist = Math.max(50, 19 / (tan * aspect)) * f.k;
+    place();
+  }
+  function place() {
+    aim.lerpVectors(target, doorAt, cs.a);
+    dir.set(Math.sin(cs.ang), cs.el, Math.cos(cs.ang)).normalize();
+    // the close-up uses its own distance (not the per-design one) so the door fills the same share of every layout
+    const d = THREE.MathUtils.lerp(dist * cs.d, 50 * cs.d, cs.a);
+    camera.position.copy(aim).addScaledVector(dir, d);
+    camera.lookAt(aim);
+    camera.setViewOffset(w, h, 0, h * f.oy * (1 - cs.a), w, h);
+    camera.updateProjectionMatrix();
+  }
+  fit();
+  return { root, canvas, camera, fit, tick, render: () => composer ? composer.render() : renderer.render(scene, camera) };
+}
+
+const canvas = document.getElementById('house');
+const draco = new DRACOLoader().setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/libs/draco/gltf/');
+const loader = new GLTFLoader().setDRACOLoader(draco);
+// Detailed car from the three.js examples (Ferrari 458, front faces -z, real wheel nodes). If it can't load, the house's own car is used.
+// ponytail: loaded from the three.js repo for this preview; check its licence and self-host it in models/ before going live.
+const CAR_URL = 'https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/models/gltf/ferrari.glb';
+Promise.all([loader.loadAsync('../models/house.glb'), loader.loadAsync(CAR_URL).catch(err => { console.warn('car model:', err); return null; })]).then(([g, car]) => {
+  hero = modelHero(canvas, g, car);
+  let sw = 0;
+  addEventListener('pointermove', e => { sw = (e.clientX / innerWidth - .5) * .16; }, { passive: true });
+  new ResizeObserver(() => hero.fit()).observe(canvas);
+  // design C: callouts pinned to points on the model (three.js coords in the model's own space), re-projected every frame.
+  // Each one: a marker on the point, an elbow line out by data-o (px), then the label in clear space.
+  const NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('leaders');
+  const el = (tag, cls) => { const e = document.createElementNS(NS, tag); if (cls) e.setAttribute('class', cls); svg.appendChild(e); return e; };
+  const pins = [...document.querySelectorAll('.pin')].map(pin => {
+    const [ox, oy] = pin.dataset.o.split(',').map(Number);
+    return { pin, ox, oy, p: new THREE.Vector3(...pin.dataset.p.split(',').map(Number)), line: el('path'), ring: el('rect', 'ring'), dot: el('rect', 'dot') };
+  });
+  const v = new THREE.Vector3();
+  t0 = performance.now();
+  const loop = now => {
+    const t = reduce ? 99 : (now - t0) / 1000;
+    hero.tick(t);
+    hero.root.rotation.y += ((sw + Math.sin(t * .2) * .04) - hero.root.rotation.y) * .035;
+    hero.render();
+    if (body.dataset.v === 'c') {
+      hero.root.updateMatrixWorld();
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      for (const { pin, ox, oy, p, line, ring, dot } of pins) {
+        hero.root.localToWorld(v.copy(p)).project(hero.camera);
+        const x = (v.x + 1) / 2 * w, y = (1 - v.y) / 2 * h, ex = x + ox, ey = y + oy, hx = ex + Math.sign(ox) * 22;
+        line.setAttribute('d', `M${x} ${y}L${ex} ${ey}L${hx} ${ey}`);
+        for (const [r, s] of [[ring, 10], [dot, 7]]) { r.setAttribute('x', x - s / 2); r.setAttribute('y', y - s / 2); r.setAttribute('width', s); r.setAttribute('height', s); }
+        pin.style.transform = ox < 0 ? `translate(calc(${hx}px - 100%), calc(${ey}px - 50%))` : `translate(${hx}px, calc(${ey}px - 50%))`;
+      }
+    }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}).catch(err => console.error('hero model:', err));
+</script>
+</body>
+</html>
