@@ -9,7 +9,7 @@ const { member, locale, showBio = true, academy = false } = Astro.props;
 const role = academy ? (tr(member.academyRole, locale) || tr(member.role, locale)) : tr(member.role, locale);
 ---
 <article class="mate" data-r>
-  <div class="portrait" style={`background:var(--${member.tile || 't2'})`} aria-hidden="true">
+  <div class="portrait" style={`background:var(--${member.tint || 't2'})`} aria-hidden="true">
     {member.initials}<Photo photo={member.photo} locale={locale} decorative sizes="(max-width: 460px) 100vw, (max-width: 1000px) 50vw, 25vw" widths={[320, 480, 768]} />
   </div>
   <div class="body">

@@ -5,7 +5,8 @@ import { accent, tr, type Locale } from '../lib/i18n';
 import type { Text } from '../lib/types';
 
 interface Props { text: Text | string; locale: Locale; as?: string; words?: boolean; class?: string; id?: string }
-const { text, locale, as: Tag = 'span', words = false, class: cls, id } = Astro.props;
+const { text, locale, as = 'span', words = false, class: cls, id } = Astro.props;
+const Tag = as as any;   // any HTML tag name
 const html = accent(tr(text, locale), { words });
 const classes = [cls, words && 'words'].filter(Boolean).join(' ') || undefined;
 ---

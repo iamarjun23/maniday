@@ -19,7 +19,7 @@ interface Props {
 }
 const { photo, locale, sizes = '(max-width: 900px) 100vw, 50vw', widths = [480, 800, 1200, 1600], priority = false, decorative = false, class: cls } = Astro.props;
 const props = imageProps(photo);
-const max = 'width' in props ? props.width : (props.src as { width: number }).width;
+const max: number = typeof props.src === 'string' ? (props as { width: number }).width : props.src.width;
 const usable = widths.filter(w => w <= max);
 ---
 <Image

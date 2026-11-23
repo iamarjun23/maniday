@@ -1,4 +1,4 @@
-﻿/* Academy page only: hero collage, flagship programme, course cards and dialog, instructors, how-you-learn. */
+/* Academy page only: hero collage, flagship programme, course cards and dialog, instructors, how-you-learn. */
 /* hero */
 .ac-hero{padding:var(--gut)}
 .ac-hp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,calc(4*var(--vw)),72px);align-items:center;border-radius:var(--r-lg);background:var(--bg-2);padding:clamp(120px,calc(12*var(--vw)),150px) clamp(24px,calc(5*var(--vw)),72px) clamp(40px,calc(5*var(--vw)),72px);min-height:calc(calc(100*var(--svh)) - 2*var(--gut))}

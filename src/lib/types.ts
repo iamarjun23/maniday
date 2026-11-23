@@ -55,7 +55,7 @@ export interface Course extends Item {
 }
 
 export interface TeamMember extends Item {
-  name: Text; initials: string; role: Text; academyRole: Text; bio: Text; group: string; tile: string;
+  name: Text; initials: string; role: Text; academyRole: Text; bio: Text; group: string; tint: string;
   showOnAcademy: boolean; photo: Photo;
 }
 
