@@ -1,5 +1,5 @@
 {
-  "_about": "The 3BHK in the home page's 'How we work' section. Plan metres: x to the right, z toward the front door (front wall at z = 11). Read by models/floorplan.py and src/scripts/floorplan-*.js.",
+  "_about": "The 3BHK in the home page's 'How we work' section. Plan metres: x to the right, z toward the front door (front wall at z = 11). Read by models/floorplan.py and src/scripts/floorplan-*.js. Item 'rot' (degrees, about the vertical) turns a Poly Haven model whose front faces the front door.",
   "size": [11, 11],
   "wallHeight": 2.6,
   "walls": [
@@ -21,12 +21,12 @@
     { "id": "counter_back", "room": "kitchen", "rect": [0.75, 3.6, 2.9, 4.2], "h": 0.94, "asset": "counter", "solid": true },
     { "id": "fridge", "room": "kitchen", "rect": [2.95, 3.6, 3.75, 4.35], "h": 1.9, "asset": "fridge", "solid": true },
     { "id": "dining", "room": "dining", "rect": [1.8, 5.1, 3.0, 6.2], "h": 0.76, "asset": "polyhaven:dining_table", "solid": true },
-    { "id": "chair1", "room": "dining", "rect": [1.28, 5.18, 1.72, 5.62], "h": 0.95, "asset": "polyhaven:dining_chair_02", "solid": false },
-    { "id": "chair2", "room": "dining", "rect": [1.28, 5.68, 1.72, 6.12], "h": 0.95, "asset": "polyhaven:dining_chair_02", "solid": false },
-    { "id": "chair3", "room": "dining", "rect": [3.08, 5.18, 3.52, 5.62], "h": 0.95, "asset": "polyhaven:dining_chair_02", "solid": false },
-    { "id": "chair4", "room": "dining", "rect": [3.08, 5.68, 3.52, 6.12], "h": 0.95, "asset": "polyhaven:dining_chair_02", "solid": false },
+    { "id": "chair1", "room": "dining", "rect": [1.28, 5.18, 1.72, 5.62], "h": 0.95, "asset": "polyhaven:dining_chair_02", "solid": false, "rot": 90 },
+    { "id": "chair2", "room": "dining", "rect": [1.28, 5.68, 1.72, 6.12], "h": 0.95, "asset": "polyhaven:dining_chair_02", "solid": false, "rot": 90 },
+    { "id": "chair3", "room": "dining", "rect": [3.08, 5.18, 3.52, 5.62], "h": 0.95, "asset": "polyhaven:dining_chair_02", "solid": false, "rot": -90 },
+    { "id": "chair4", "room": "dining", "rect": [3.08, 5.68, 3.52, 6.12], "h": 0.95, "asset": "polyhaven:dining_chair_02", "solid": false, "rot": -90 },
     { "id": "rug", "room": "living", "rect": [6.6, 4.6, 9.6, 7.1], "h": 0.012, "asset": "rug", "solid": false },
-    { "id": "sofa", "room": "living", "rect": [6.9, 6.15, 9.3, 6.95], "h": 0.85, "asset": "polyhaven:sofa_02", "solid": true },
+    { "id": "sofa", "room": "living", "rect": [6.9, 6.15, 9.3, 6.95], "h": 0.85, "asset": "polyhaven:sofa_02", "solid": true, "rot": 180 },
     { "id": "coffee_table", "room": "living", "rect": [7.5, 4.9, 8.7, 5.5], "h": 0.4, "asset": "polyhaven:modern_coffee_table_01", "solid": false },
     { "id": "tv", "room": "living", "rect": [7.4, 3.6, 9.4, 4.0], "h": 1.4, "asset": "tv", "solid": true },
     { "id": "plant", "room": "living", "rect": [10.35, 6.75, 10.75, 7.15], "h": 1.1, "asset": "polyhaven:potted_plant_02", "solid": false },
@@ -39,7 +39,7 @@
     { "id": "wardrobe_master", "room": "master", "rect": [10.3, 8.4, 10.85, 10.6], "h": 2.1, "asset": "wardrobe", "solid": true }
   ],
   "tour": [
-    { "pos": [8, 12, 16], "look": [5.5, 0, 5] },
+    { "pos": [7.5, 16, 13], "look": [5.5, 0, 5.2] },
     { "pos": [4.75, 1.6, 13.5], "look": [4.75, 1.4, 8] },
     { "pos": [4.75, 1.6, 9.5], "look": [4.75, 1.4, 5] },
     { "pos": [5, 1.6, 6.2], "look": [8.5, 1, 4] },

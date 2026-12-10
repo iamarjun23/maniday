@@ -152,6 +152,7 @@ Kannada by the developer and need a native speaker's check.
 - **Undo a bad publish:** every publish commits `content/site-content.json`. Restore an older one with
   `git show <commit>:content/site-content.json > old.json`, then `npm run content:seed -- old.json`, then Publish.
 - **3D model:** run `models/house.py` in Blender to export `models/house.glb`, then `npm run assets:3d`.
+- **Floor plan ("How we work"):** edit `src/data/floorplan.json`, run `blender -b -P models/floorplan.py -- models/floorplan.glb models/_tex`, then `npm run assets:3d -- floorplan`.
 
 ## 9. Before launch: placeholders to confirm with the client
 

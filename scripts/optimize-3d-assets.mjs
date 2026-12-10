@@ -18,6 +18,25 @@ mkdirSync(TEX_OUT, { recursive: true });
 const kb = f => (statSync(f).size / 1024).toFixed(0) + ' KB';
 const cli = (...args) => execFileSync(process.execPath, ['node_modules/@gltf-transform/cli/bin/cli.js', ...args], { stdio: 'inherit' });
 
+// floorplan.glb (models/floorplan.py) for the "How we work" story: WebP textures and meshopt geometry (the story scene
+// and tests/floorplan-glb.test.mjs decode meshopt), plus its baked lightmap and its still as WebP.
+// `npm run assets:3d -- floorplan` does only this and leaves the other models alone.
+{
+  const src = join(SRC, 'floorplan.glb');
+  if (!existsSync(src)) console.warn('missing', src);
+  else {
+    const tmp = join(OUT, 'floorplan.tmp.glb'), tmp2 = join(OUT, 'floorplan.tmp2.glb'), to = join(OUT, 'floorplan.glb');
+    cli('resize', src, tmp, '--width', '1024', '--height', '1024');
+    cli('webp', tmp, tmp2, '--quality', '82');
+    cli('meshopt', tmp2, to);
+    for (const f of [tmp, tmp2]) rmSync(f);
+    await sharp(join(SRC, 'floorplan-light.png')).webp({ quality: 90 }).toFile(join(OUT, 'floorplan-light.webp'));
+    await sharp(join(SRC, 'renders', 'floorplan-still.png')).webp({ quality: 80 }).toFile(join(OUT, 'floorplan-still.webp'));
+    for (const f of ['floorplan.glb', 'floorplan-light.webp', 'floorplan-still.webp']) console.log(f, kb(join(OUT, f)));
+  }
+  if (process.argv[2] === 'floorplan') process.exit(0);
+}
+
 const tmp = join(OUT, 'house.tmp.glb'), tmp2 = join(OUT, 'house.tmp2.glb');
 cli('resize', join(SRC, 'house.glb'), tmp, '--width', '1024', '--height', '1024');
 cli('webp', tmp, tmp2, '--quality', '82');
