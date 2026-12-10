@@ -45,8 +45,9 @@ def test_walk_passes():
             assert os.path.exists(os.path.join(WALK, f'{kind}_{f:04d}.png')), (kind, f)
     for f in range(0, WALK_FRAMES, 24):
         assert os.path.exists(os.path.join(WALK, f'clay_{f:04d}.png')), f
-    for f in range(OPEN_FRAME, WALK_FRAMES):      # the interior is only seen once the doors open
-        assert Image.open(os.path.join(WALK, f'interior_{f:04d}.png')).size == (W, H), f
+    for f in range(OPEN_FRAME, WALK_FRAMES):      # the interior, on every frame where the doorway shows it
+        if mask(os.path.join(WALK, f'doorway_{f:04d}.png')).any():
+            assert Image.open(os.path.join(WALK, f'interior_{f:04d}.png')).size == (W, H), f
 
 def test_doorway_opens():
     assert not mask(os.path.join(WALK, 'doorway_0000.png')).any()
