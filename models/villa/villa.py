@@ -99,6 +99,7 @@ DOOR = (1.7, 3.3)         # the arched entrance: x span; doors to SPRING, round 
 SPRING = PL + 2.4
 ARCH_R = (DOOR[1] - DOOR[0]) / 2
 DOOR_CX = (DOOR[0] + DOOR[1]) / 2
+VOID = (1.2, 5.5, 4.3, 7.6)   # x0, y0, x1, y1 of the double-height void over the foyer
 
 def finish(name, x0, x1, y, t, z0, z1, holes, final, a):
     """a front wall the way it is built: brick, then wet plaster, then its final face"""
@@ -125,7 +126,7 @@ def arch_head(name, y, t, m, a, b):
 def leaf(name, hinge_x, width, sign):
     """one door leaf with its origin on the hinge, so it can swing (Task 4 animates rotation z)"""
     o = box(name, hinge_x, YF + .02, PL, hinge_x + sign * width, YF + .08, SPRING, 'teak', 'house', 'finished')
-    o.data.transform(__import__('mathutils').Matrix.Translation((o.location.x - hinge_x, 0, 0)))
+    o.data.transform(__import__('mathutils').Matrix.Translation(((o.location.x - hinge_x) / o.scale.x, 0, 0)))
     o.location.x = hinge_x
     for k in range(4):   # raised panels read as a carved door
         zz = PL + .25 + k * .55
@@ -162,8 +163,13 @@ def build_villa():
             box(f'ff_col_{x}_{y}', x - .14, y - .14, GF + SL, x + .14, y + .14, FF, 'concrete', 'house', 'ff_frame')
             for dx in (-.08, .08):
                 cyl(f'gf_starter_{x}_{y}_{dx}', x + dx, y, GF + SL, GF + 1.1, .012, 'rebar', 'house', 'gf_frame', 'ff_frame', 5)
-    box('gf_slab', X0 - .35, YF - 1.0, GF, X1 + .35, YB + .3, GF + SL, 'concrete', 'house', 'gf_frame', 'plaster')
-    box('gf_slab_f', X0 - .37, YF - 1.02, GF - .01, X1 + .37, YB + .32, GF + SL + .01, 'plaster', 'house', 'plaster')
+    # the slab has a void over the back of the foyer (double height behind the entrance, under the stair room)
+    for nm, m, a, b, e in (('gf_slab', 'concrete', 'gf_frame', 'plaster', 0), ('gf_slab_f', 'plaster', 'plaster', END, .02)):
+        z0, z1 = GF - e / 2, GF + SL + e / 2
+        box(nm, X0 - .35 - e, YF - 1.0 - e, z0, X1 + .35 + e, VOID[1], z1, m, 'house', a, b)
+        box(nm + '_back', X0 - .35 - e, VOID[3], z0, X1 + .35 + e, YB + .3 + e, z1, m, 'house', a, b)
+        box(nm + '_l', X0 - .35 - e, VOID[1], z0, VOID[0], VOID[3], z1, m, 'house', a, b)
+        box(nm + '_r', VOID[2], VOID[1], z0, X1 + .35 + e, VOID[3], z1, m, 'house', a, b)
     for i, x in enumerate([-3.8, -2.2, -.6, 1.0, 2.6, 4.0]):
         for j, y in enumerate([3.0, 5.2, 7.4, 9.6, 11.4]):
             cyl(f'prop_{i}_{j}', x, y, PL, GF, .03, 'pole', 'house', 'gf_frame', 'gf_walls', 6)
@@ -227,10 +233,14 @@ def build_villa():
         box(f'box_slat_{k}', 1.2, YF - 1.05, FF + .3 + k * .1, 4.0, YF - 1.0, FF + .35 + k * .1, 'teak', 'house', 'finished')
     # the arched entrance: double teak doors, a glass fanlight in the arch, brass handles
     leaf('door_l', DOOR[0], ARCH_R, 1); leaf('door_r', DOOR[1], ARCH_R, -1)
-    for nm, x in (('handle_l', DOOR_CX - .12), ('handle_r', DOOR_CX + .08)):
-        box(nm, x, YF - .03, PL + .9, x + .04, YF + .02, PL + 1.7, 'brass', 'house', 'finished')
+    for nm, x, door in (('handle_l', DOOR_CX - .12, 'door_l'), ('handle_r', DOOR_CX + .08, 'door_r')):
+        h = box(nm, x, YF - .03, PL + .9, x + .04, YF + .02, PL + 1.7, 'brass', 'house', 'finished')
+        h.parent = bpy.data.objects[door]; h.matrix_parent_inverse = h.parent.matrix_world.inverted()
     bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=ARCH_R, depth=.03, location=(DOOR_CX, YF + .05, SPRING), rotation=(math.pi / 2, 0, 0))
     o = bpy.context.object; o.name = 'fanlight'; o.data.materials.append(mat('glass', C['glass'])); move(o, 'house'); stage_of(o, 'finished')
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(DOOR_CX, YF, SPRING - 1)); cut = bpy.context.object   # keep the top half
+    cut.name = 'fan_cutter'; cut.scale = (3, 3, 2); move(cut, 'cutters'); cut.hide_render = True
+    mod = o.modifiers.new('half', 'BOOLEAN'); mod.object = cut; mod.operation = 'DIFFERENCE'
     box('fanlight_bar', DOOR[0], YF + .02, SPRING - .04, DOOR[1], YF + .08, SPRING + .04, 'teak', 'house', 'finished')
     # porch: stone-clad front face, stone + teak steps down to the path, rangoli and diya at the threshold
     box('porch_face', X0, YP - .04, 0, DOOR[0] - .9, YP, PL, 'stone', 'house', 'finished')
@@ -371,8 +381,78 @@ def render(path, kind, only=None):
     bg['Color'].default_value, bg['Strength'].default_value = keep
     print('RENDER', path, flush=True)
 
+# ---------------------------------------------------------------- the walk to the door (9.0 s .. 15.0 s)
+from timeline import CUES, FPS
+WALK_T0, WALK_T1 = 9.0, 15.0
+# (seconds from 9.0, camera position, look-at): street camera -> path -> up the steps -> the porch -> the threshold
+WAY = [(0.0, (0, -18.5, 1.7), (0, 6.0, 3.0)), (1.7, (1.5, -8.0, 1.68), (2.4, 3.5, 2.9)),
+       (3.1, (2.5, -.8, 1.66), (2.5, 3.5, 2.5)), (4.0, (2.5, 1.2, PL + 1.5), (2.5, 3.5, PL + 1.45)),
+       (6.0, (2.5, 1.9, PL + 1.6), (2.3, 11.0, PL + 1.25))]
+DOOR_OPEN_S, DOOR_SWING_S, DOOR_ANGLE = CUES['door_open'] - WALK_T0, 1.5, 85
+
+def _ease(u): return u * u * (3 - 2 * u)
+
+def pose(t):
+    """camera position, look-at and roll noise at t seconds into the walk"""
+    for (ta, pa, aa), (tb, pb, ab) in zip(WAY, WAY[1:]):
+        if t <= tb: break
+    u = _ease(min(max((t - ta) / (tb - ta), 0), 1))
+    pos = [pa[k] + (pb[k] - pa[k]) * u for k in range(3)]
+    aim = [aa[k] + (ab[k] - aa[k]) * u for k in range(3)]
+    walking = t < WAY[3][0]
+    pos[2] += .012 * math.sin(2 * math.pi * 1.8 * t) * walking          # footsteps
+    sway = math.radians(.4) * (.6 * math.sin(1.3 * t) + .4 * math.sin(3.1 * t + 1))   # handheld, <= 0.4 deg
+    return pos, aim, sway
+
+def door_angle(t):
+    u = min(max((t - DOOR_OPEN_S) / DOOR_SWING_S, 0), 1)
+    return math.radians(DOOR_ANGLE) * _ease(u)
+
+def set_walk(f):
+    t = f / FPS
+    pos, aim, sway = pose(t)
+    cam = scene.camera; cam.location = pos
+    dx, dy, dz = (aim[k] - pos[k] for k in range(3))
+    cam.rotation_euler = (math.pi / 2 + math.atan2(dz, math.hypot(dx, dy)) + sway * .5, sway, -math.atan2(dx, dy))
+    a = door_angle(t)
+    bpy.data.objects['door_l'].rotation_euler.z = a
+    bpy.data.objects['door_r'].rotation_euler.z = -a
+    return a > 0
+
+def render_doorway(path):
+    """white where the interior is seen, black elsewhere: everything else is a holdout"""
+    lcs = bpy.context.view_layer.layer_collection.children
+    for lc in lcs: lc.holdout = lc.name != 'interior'
+    scene.render.film_transparent = True
+    render(path, 'mask')
+    scene.render.film_transparent = False
+    for lc in lcs: lc.holdout = False
+
+def render_interior(path):
+    """the real Cycles beauty of the scene, warm interior lights on, evening outside"""
+    bg = scene.world.node_tree.nodes['Background'].inputs; keep = bg['Strength'].default_value
+    sun = bpy.data.lights['sun']; e = sun.energy; sun.energy = 1.2; sun.color = (1, .75, .5)
+    bg['Strength'].default_value = .25
+    s = SAMPLES; globals()['SAMPLES'] = 160
+    scene.view_settings.view_transform = 'AgX'; scene.view_settings.look = 'AgX - Medium High Contrast'
+    render(path, 'clay')
+    scene.view_settings.view_transform = 'Standard'; scene.view_settings.look = 'None'
+    globals()['SAMPLES'] = s; sun.energy = e; sun.color = (1, 1, 1); bg['Strength'].default_value = keep
+
 if __name__ == '__main__':
+    from interior import build_interior
     build_villa(); build_street(); camera(); lights(); setup_render()
+    build_interior(box, stage_of, move, PL, GF, FF, SL, YF, YB, X0, X1, VOID, DOOR)
+    if '--walk' in argv:
+        visible('finished')
+        w = os.path.join(OUT, 'walk'); first = opt('--from', 0); last = opt('--to', round((WALK_T1 - WALK_T0) * FPS) - 1)
+        for f in range(first, last + 1):
+            open_ = set_walk(f)
+            render(os.path.join(w, f'depth_{f:04d}.png'), 'depth')
+            render_doorway(os.path.join(w, f'doorway_{f:04d}.png'))
+            if f % 24 == 0: render(os.path.join(w, f'clay_{f:04d}.png'), 'clay')
+            if open_: render_interior(os.path.join(w, f'interior_{f:04d}.png'))
+        sys.exit(0)
     d = os.path.join(OUT, 'stages')
     for st in ONLY or STAGES:
         visible(st)

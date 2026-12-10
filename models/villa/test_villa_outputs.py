@@ -35,6 +35,24 @@ def test_house_grows():
     assert areas[0] == 0 and areas[-1] > .08, areas
     assert areas[STAGES.index('ff_frame')] > areas[STAGES.index('gf_walls')], areas
 
+WALK = os.path.join(HERE, '..', 'renders', 'villa', 'walk')
+WALK_FRAMES = 144                      # 9.0 s .. 15.0 s
+OPEN_FRAME = 96                        # CUES['door_open'] - 9.0 s, at 24 fps
+
+def test_walk_passes():
+    for f in range(WALK_FRAMES):
+        for kind in ('depth', 'doorway'):
+            assert os.path.exists(os.path.join(WALK, f'{kind}_{f:04d}.png')), (kind, f)
+    for f in range(0, WALK_FRAMES, 24):
+        assert os.path.exists(os.path.join(WALK, f'clay_{f:04d}.png')), f
+    for f in range(OPEN_FRAME, WALK_FRAMES):      # the interior is only seen once the doors open
+        assert Image.open(os.path.join(WALK, f'interior_{f:04d}.png')).size == (W, H), f
+
+def test_doorway_opens():
+    assert not mask(os.path.join(WALK, 'doorway_0000.png')).any()
+    assert not mask(os.path.join(WALK, f'doorway_{OPEN_FRAME - 1:04d}.png')).any()
+    assert mask(os.path.join(WALK, f'doorway_{WALK_FRAMES - 1:04d}.png')).mean() > .05
+
 if __name__ == '__main__':
     for n, fn in list(globals().items()):
         if n.startswith('test_'): fn()
