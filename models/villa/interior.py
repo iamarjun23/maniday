@@ -63,9 +63,11 @@ def build_interior(box, stage_of, move, PL, GF, FF, SL, YF, YB, X0, X1, VOID, DO
     # no inner front wall: the front wall's own inside face is enough, and a skin here would close the doorway
     part('in_wall_back', xi0, yi1 - .02, PL, xi1, yi1, GF, pbr('in_back', 'painted_plaster_wall', 2.0, (.9, .93, .96)))   # soft cool-grey plaster closes the long view
     part('in_wall_l', xi0, yi0, PL, xi0 + .02, yi1, GF, plaster)
-    part('in_wall_r', xi1 - .02, yi0, PL, xi1, yi1, FF, plaster)
+    part('in_wall_r', xi1 - .02, yi0, PL, xi1, yi1, GF, plaster)
+    part('in_wall_r_hi', xi1 - .02, VOID[1], GF, xi1, VOID[3], FF, plaster)   # only the void is double height
     # the stacked-stone feature wall along the right, rising through the void
-    part('in_stone_wall', xi1 - .12, yi0, PL, xi1, yi1, FF, stone)
+    part('in_stone_wall', xi1 - .12, yi0, PL, xi1, yi1, GF, stone)
+    part('in_stone_wall_hi', xi1 - .12, VOID[1], GF, xi1, VOID[3], FF, stone)
     # cove light strips along the ceiling edges of the living room, a warm wall wash at the stone
     for nm, x0, y0, x1, y1 in (('cove_l', xi0, yi0 + .3, xi0 + .06, yi1 - .3), ('cove_back', xi0 + .3, yi1 - .06, xi1 - .3, yi1)):
         part(nm, x0, y0, GF - .08, x1, y1, GF - .04, emissive('in_cove', WARM, 12))

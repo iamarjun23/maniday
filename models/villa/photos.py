@@ -22,7 +22,7 @@ def composite(house, plate, mask, feather=6):
     m = mask.convert('L').filter(ImageFilter.GaussianBlur(feather))
     return Image.composite(house.convert('RGB'), plate.convert('RGB').resize(house.size), m.resize(house.size))
 
-def graph(clay, depth, prompt, seed, denoise=.78, strength=.9):
+def graph(clay, depth, prompt, seed, denoise=1.0, strength=.7):
     scale = lambda src, w, h: {'class_type': 'ImageScale', 'inputs': {'image': src, 'upscale_method': 'lanczos', 'width': w, 'height': h, 'crop': 'disabled'}}
     sample = lambda model, latent, d: {'class_type': 'KSampler', 'inputs': {
         'model': model, 'positive': ['12', 0], 'negative': ['13', 0], 'latent_image': latent, 'seed': seed,
