@@ -13,20 +13,32 @@ exec(_src[:_mark('# ------------------------------------------------------------
 
 PLAN = json.load(open(os.path.join(HERE, '..', 'src', 'data', 'floorplan.json'), encoding='utf-8'))
 H = PLAN['wallHeight']
-LIGHT_K = 2.8          # baked irradiance is divided by this before 8-bit encoding; the web scene multiplies it back
+LIGHT_K = 3.3          # baked irradiance is divided by this before 8-bit encoding; the web scene multiplies it back
 BX = lambda x: x - 5.5
 BY = lambda z: -(z - 5.5)
 
+def tex_oak():
+    """Light oak planks: 8 rows of 0.15 m per 1.2 m tile, 0.6 m boards, a tone per board, grain along the board."""
+    rows = 8; r = np.floor(Y * rows).astype(int)
+    u = (X + rng.random(rows).astype(np.float32)[r]) % 1 * 2
+    tone = rng.random(rows * 2).astype(np.float32)[np.floor(u).astype(int) + r * 2]
+    grain = .6 * vnoise(N, 6, 192) + .4 * vnoise(N, 3, 64)
+    rgb = lerp((.52, .36, .22), (.78, .6, .42), .2 + .35 * tone + .45 * grain)
+    rgb[((Y * rows) % 1 < .025) | ((u % 1) < .006)] *= .6
+    return image('oak_planks', rgb)
+
 # floors and walls get materials of their own: they carry the lightmap, furniture must not share them
-real('floorwood', 'fine_grained_wood', 1.4, sat=.8, mul=(1.75, 1.45, 1.15))
-mat('paint', (.93, .91, .88), rough=.9)        # walls: clean paint, like the reference
+mat('floorwood', tex=tex_oak(), rough=.55, uv=1.2)
+mat('paint', (.94, .93, .9), rough=.9)          # walls: clean paint, like the reference
 real('floortile', 'concrete_tiles', .6, sat=.3, mul=(1.3, 1.28, 1.24))
-real('oak', 'fine_grained_wood', 1.4, sat=.8, mul=(1.55, 1.3, 1.05))    # furniture wood, a shade darker than the floor
-mat('cabinet', (.9, .88, .84), rough=.55)
-mat('worktop', (.32, .3, .28), rough=.3)
-mat('steel', (.78, .78, .77), rough=.3, metal=.6)
-mat('duvet', (.74, .73, .71), rough=1)
-mat('linen', (.95, .94, .92), rough=.9)
+mat('oak', (.5, .34, .21), rough=.55)          # furniture wood
+mat('cabinet', (.93, .92, .89), rough=.5)
+mat('worktop', (.36, .34, .32), rough=.3)
+mat('groove', (.42, .4, .38), rough=.8)
+mat('steel', (.8, .8, .79), rough=.3, metal=.6)
+mat('duvet', (.9, .89, .86), rough=1)
+mat('linen', (.97, .96, .94), rough=.9)
+mat('sage', (.58, .63, .53), rough=1)
 mat('screen', (.02, .02, .025), rough=.15)
 mat('porcelain', (.96, .96, .95), rough=.15)
 
@@ -44,31 +56,69 @@ for f in PLAN['floors']:
     top = .006 if f['finish'] == 'tile' else 0
     R(g, 'floortile' if f['finish'] == 'tile' else 'floorwood', a, b, c, d, -.04, top, bev=0)
 
-# ------------------------------------------------------------------ furniture: simple kinds, modelled here
-def k_bed(g, a, b, c, d, h):
+# ------------------------------------------------------------------ furniture: modelled here, cut at the wall height like the walls
+# rot (from the plan) is which way a chair or sofa faces: 0 the front door, 180 the back, 90 / -90 to the right / left
+def legs(g, a, b, c, d, y1, w=.04, inset=.05):
+    for x, z in ((a + inset, b + inset), (c - inset - w, b + inset), (a + inset, d - inset - w), (c - inset - w, d - inset - w)):
+        R(g, 'oak', x, z, x + w, z + w, 0, y1, bev=.004)
+def k_bed(g, a, b, c, d, h, rot=0):
     R(g, 'oak', a, b, c, b + .08, 0, h); R(g, 'oak', a, b + .08, c, d, 0, .3)
-    R(g, 'linen', a + .05, b + .1, c - .05, d - .05, .3, .52, bev=.05)
-    R(g, 'duvet', a + .03, b + .8, c - .03, d - .02, .47, .58, bev=.04)
+    R(g, 'linen', a + .05, b + .1, c - .05, d - .05, .3, .52, bev=.06)
+    R(g, 'duvet', a + .03, b + .8, c - .03, d - .02, .47, .59, bev=.06)
+    R(g, 'sage', a + .02, d - .6, c - .02, d - .3, .585, .61, bev=.02)
     m = (a + c) / 2
-    R(g, 'linen', a + .12, b + .15, m - .05, b + .5, .5, .64, bev=.05); R(g, 'linen', m + .05, b + .15, c - .12, b + .5, .5, .64, bev=.05)
-def k_wardrobe(g, a, b, c, d, h):
+    R(g, 'linen', a + .12, b + .15, m - .05, b + .5, .5, .66, bev=.07); R(g, 'linen', m + .05, b + .15, c - .12, b + .5, .5, .66, bev=.07)
+def k_wardrobe(g, a, b, c, d, h, rot=0):
     R(g, 'oak', a, b, c, d, 0, h)
-def k_counter(g, a, b, c, d, h):
-    R(g, 'cabinet', a, b, c, d, 0, h - .04); R(g, 'worktop', a - .01, b - .01, c + .01, d + .01, h - .04, h, bev=.005)
-def k_fridge(g, a, b, c, d, h):
+def k_counter(g, a, b, c, d, h, rot=0):
+    R(g, 'cabinet', a, b, c, d, .08, h - .04); R(g, 'groove', a + .03, b + .03, c - .03, d - .03, 0, .08, bev=0)
+    R(g, 'worktop', a - .01, b - .01, c + .01, d + .01, h - .04, h, bev=.005)
+    along_z = (d - b) > (c - a)                     # the long side is against the wall; the doors face the room
+    L = (d - b) if along_z else (c - a); n = max(1, round(L / .6))
+    for i in range(n):
+        p0 = (b if along_z else a) + L * i / n; mid = p0 + L / n / 2
+        if along_z:
+            R(g, 'groove', c, p0, c + .004, p0 + .006, .1, h - .06, bev=0); R(g, 'steel', c, mid - .15, c + .02, mid + .15, h - .17, h - .15, bev=.004)
+        else:
+            R(g, 'groove', p0, d, p0 + .006, d + .004, .1, h - .06, bev=0); R(g, 'steel', mid - .15, d, mid + .15, d + .02, h - .17, h - .15, bev=.004)
+    m = (b + d) / 2 if along_z else (a + c) / 2
+    if along_z: R(g, 'steel', a + .1, m - .3, c - .08, m + .3, h - .01, h + .003, bev=.02)        # sink
+    else: R(g, 'screen', m - .35, b + .08, m + .35, d - .08, h - .005, h + .004, bev=.01)         # hob
+def k_fridge(g, a, b, c, d, h, rot=0):
     R(g, 'steel', a, b, c, d, 0, h, bev=.03)
-def k_tv(g, a, b, c, d, h):
+def k_tv(g, a, b, c, d, h, rot=0):
     R(g, 'oak', a, b, c, d, 0, .5); R(g, 'screen', a + .3, b + .04, c - .3, b + .1, .6, h, bev=.005)
-def k_tub(g, a, b, c, d, h):
+def k_tub(g, a, b, c, d, h, rot=0):
     R(g, 'porcelain', a, b, c, d, 0, h, bev=.06)
-def k_vanity(g, a, b, c, d, h):
+def k_vanity(g, a, b, c, d, h, rot=0):
     R(g, 'oak', a, b, c, d, 0, h - .05); R(g, 'porcelain', a, b, c, d, h - .05, h, bev=.02)
-def k_toilet(g, a, b, c, d, h):
+def k_toilet(g, a, b, c, d, h, rot=0):
     R(g, 'porcelain', a, b + .1, a + .18, d - .1, 0, .75, bev=.03); R(g, 'porcelain', a + .15, b + .05, c, d - .05, 0, h, bev=.08)
-def k_nightstand(g, a, b, c, d, h):
+def k_nightstand(g, a, b, c, d, h, rot=0):
     R(g, 'oak', a, b, c, d, 0, h)
-def k_rug(g, a, b, c, d, h):
+def k_rug(g, a, b, c, d, h, rot=0):
     R(g, 'rug', a, b, c, d, 0, h, bev=0)
+def k_table(g, a, b, c, d, h, rot=0):
+    R(g, 'oak', a, b, c, d, h - .04, h, bev=.01); legs(g, a, b, c, d, h - .04)
+def k_coffee(g, a, b, c, d, h, rot=0):
+    R(g, 'oak', a, b, c, d, h - .04, h, bev=.01); R(g, 'oak', a + .05, b + .05, c - .05, d - .05, .1, .13, bev=.005); legs(g, a, b, c, d, h - .04)
+def k_chair(g, a, b, c, d, h, rot=0):
+    R(g, 'oak', a, b, c, d, .42, .46, bev=.01); legs(g, a, b, c, d, .42, w=.035, inset=.02)
+    if rot == 90: R(g, 'oak', a, b, a + .04, d, .46, h, bev=.01)
+    elif rot == -90: R(g, 'oak', c - .04, b, c, d, .46, h, bev=.01)
+    elif rot == 180: R(g, 'oak', a, d - .04, c, d, .46, h, bev=.01)
+    else: R(g, 'oak', a, b, c, b + .04, .46, h, bev=.01)
+def k_sofa(g, a, b, c, d, h, rot=0):
+    back = rot == 180                               # True: the back is on the d side, the seat faces the back wall
+    R(g, 'fabric', a, b, c, d, .06, .26, bev=.03)
+    R(g, 'fabric', a, b, a + .18, d, .06, .6, bev=.05); R(g, 'fabric', c - .18, b, c, d, .06, .6, bev=.05)
+    zb0, zb1 = (d - .2, d) if back else (b, b + .2)
+    R(g, 'fabric', a + .18, zb0, c - .18, zb1, .26, h, bev=.06)
+    zs0, zs1 = (b, d - .2) if back else (b + .2, d)
+    m = (a + c) / 2
+    R(g, 'fabric', a + .18, zs0, m - .01, zs1, .26, .42, bev=.06); R(g, 'fabric', m + .01, zs0, c - .18, zs1, .26, .42, bev=.06)
+    R(g, 'linen', a + .25, (zb0 - .1) if back else zb1, a + .65, zb0 if back else zb1 + .1, .42, .78, bev=.06)
+    R(g, 'sage', c - .65, (zb0 - .1) if back else zb1, c - .25, zb0 if back else zb1 + .1, .42, .78, bev=.06)
 KINDS = {k[2:]: f for k, f in globals().items() if k.startswith('k_')}
 
 # ------------------------------------------------------------------ furniture: Poly Haven models, imported once each
@@ -104,7 +154,7 @@ for it in PLAN['items']:
     a, b, c, d = it['rect']
     g = group(f"item_{it['id']}", (BX((a + c) / 2), BY((b + d) / 2), 0))
     if not it['asset'].startswith('polyhaven:'):
-        KINDS[it['asset']](g, a, b, c, d, it['h']); continue
+        KINDS[it['asset']](g, a, b, c, d, min(it['h'], H - .05), it.get('rot', 0)); continue
     o = polyhaven(it['asset'].split(':')[1])
     o.rotation_euler = (0, 0, math.radians(it.get('rot', 0)))
     lo, hi = bbox(o)
@@ -143,8 +193,8 @@ except Exception as e: print('GPU setup skipped:', e)
 print('cycles device', cy.device)
 
 w = bpy.data.worlds.new('sky'); sc.world = w; w.use_nodes = True
-bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = (.82, .86, .95, 1); bg.inputs['Strength'].default_value = 1.0
-sun_d = bpy.data.lights.new('sun', 'SUN'); sun_d.energy = 5.5; sun_d.color = (1, .84, .66); sun_d.angle = math.radians(3)
+bg = w.node_tree.nodes['Background']; bg.inputs['Color'].default_value = (.95, .97, 1, 1); bg.inputs['Strength'].default_value = 1.5
+sun_d = bpy.data.lights.new('sun', 'SUN'); sun_d.energy = 4.5; sun_d.color = (1, .96, .9); sun_d.angle = math.radians(10)
 sun = bpy.data.objects.new('sun', sun_d); sun.rotation_euler = (0, math.radians(54), math.radians(-24)); sc.collection.objects.link(sun)
 bpy.ops.mesh.primitive_plane_add(size=80, location=(0, 0, -.045))
 ground = bpy.context.active_object; ground.name = 'paper'
@@ -190,7 +240,7 @@ for o in shell:
 for o in furniture: o.hide_render = False
 ground.is_shadow_catcher = True
 sc.render.film_transparent = True
-sc.view_settings.exposure = .4
+sc.view_settings.view_transform = 'Khronos PBR Neutral'; sc.view_settings.exposure = 0
 cam_d = bpy.data.cameras.new('cam'); cam_d.sensor_fit = 'VERTICAL'; cam_d.angle = math.radians(42)
 cam = bpy.data.objects.new('cam', cam_d); sc.collection.objects.link(cam); sc.camera = cam
 p, l = PLAN['tour'][0]['pos'], PLAN['tour'][0]['look']

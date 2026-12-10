@@ -10,7 +10,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import plan from '../data/floorplan.json';
 import { phases } from './floorplan-logic.js';
 
-const LIGHT_K = 2.8;   // models/floorplan.py divides the baked light by this before saving it
+const LIGHT_K = 3.3;   // models/floorplan.py divides the baked light by this before saving it
 const clamp01 = t => Math.min(1, Math.max(0, t));
 const ease = t => 1 - Math.pow(1 - clamp01(t), 3);
 const easeIO = t => { t = clamp01(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
@@ -36,11 +36,11 @@ export async function makeFloorplanScene(canvas) {
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.15;
+  renderer.toneMappingExposure = .95;
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), .04).texture;
-  const sun = new THREE.DirectionalLight(0xffdcb0, 1.6); sun.position.set(10, 12, -3); scene.add(sun);
+  const sun = new THREE.DirectionalLight(0xfff2e0, 1.1); sun.position.set(10, 12, -3); scene.add(sun);
   const camera = new THREE.PerspectiveCamera(42, 1, .05, 200);
 
   // the model comes out of Blender already centred; things drawn here in plan metres go in onPlan, shifted to match
@@ -53,7 +53,7 @@ export async function makeFloorplanScene(canvas) {
   // shell: unlit, lit by the bake. ACES darkens mid-tones a little, so the multiplier carries a touch of lift.
   for (const o of [...walls, ...plan.floors.map(f => node(`floor_${f.id}`))]) o.traverse(m => {
     if (!m.isMesh) return;
-    m.material = new THREE.MeshBasicMaterial({ map: m.material.map, color: m.material.color, lightMap: light, lightMapIntensity: LIGHT_K * Math.PI * 1.35 });
+    m.material = new THREE.MeshBasicMaterial({ map: m.material.map, color: m.material.color, lightMap: light, lightMapIntensity: LIGHT_K * Math.PI });
     if (o.name.startsWith('floor_')) { m.material.transparent = true; floorMats.push(m.material); }
   });
 
@@ -63,6 +63,7 @@ export async function makeFloorplanScene(canvas) {
   });
   const items = plan.items.map(it => {
     const g = node(`item_${it.id}`), [a, b, c, d] = it.rect;
+    g.traverse(m => { if (m.isMesh) m.material.envMapIntensity = .45; });   // the studio light bleaches pale wood otherwise
     const sh = new THREE.Mesh(new THREE.PlaneGeometry(c - a + .3, d - b + .3),
       new THREE.MeshBasicMaterial({ map: blur, transparent: true, depthWrite: false, opacity: 0, toneMapped: false }));
     sh.rotation.x = -Math.PI / 2; sh.position.set((a + c) / 2, .008, (b + d) / 2); onPlan.add(sh);
@@ -92,7 +93,7 @@ export async function makeFloorplanScene(canvas) {
   function applyTheme() {
     const c = new THREE.Color(getComputedStyle(canvas).color);
     inkMat.color.copy(c); grid.material.color.copy(c);
-    renderer.toneMappingExposure = darkMQ.matches && !document.documentElement.dataset.theme || document.documentElement.dataset.theme === 'dark' ? 1 : 1.15;
+    renderer.toneMappingExposure = darkMQ.matches && !document.documentElement.dataset.theme || document.documentElement.dataset.theme === 'dark' ? .85 : .95;
   }
 
   let S = 6, T = 0;
