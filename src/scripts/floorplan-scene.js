@@ -1,8 +1,8 @@
 // "How we work": the 3BHK from src/data/floorplan.json (model: models/floorplan.py -> public/models/floorplan.glb).
 // build-story.js drives it: setBuild(s) with s 0..6 (one unit per process card), then setTour(t) 0..1 after the last card.
 // Every visual is a pure function of s and t, so jumping anywhere in the scroll leaves nothing half-dropped.
-// Walls and floors are unlit with the sunlight baked into a lightmap (UV set 1); furniture is lit live and casts a
-// soft contact shadow drawn here. The background is transparent: the page colour is the paper.
+// Walls, floors and furniture are unlit, with the sunlight baked into lightmaps (UV set 1) by models/floorplan.py.
+// The background is transparent: the page colour is the paper.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
@@ -27,10 +27,11 @@ export async function makeFloorplanScene(canvas) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
   catch (e) { console.warn('floor plan: no WebGL', e); return null; }
-  let gltf, light;
+  let gltf, maps;
   try {
-    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-    [gltf, light] = await Promise.all([loader.loadAsync('/models/floorplan.glb'), new THREE.TextureLoader().loadAsync('/models/floorplan-light.webp')]);
+    const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), tl = new THREE.TextureLoader();
+    [gltf, ...maps] = await Promise.all([loader.loadAsync('/models/floorplan.glb'),
+      ...['', '-furnished', '-furniture'].map(k => tl.loadAsync(`/models/floorplan-light${k}.webp`))]);
   } catch (e) { console.warn('floor plan: model did not load', e); renderer.dispose(); return null; }
 
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -39,35 +40,41 @@ export async function makeFloorplanScene(canvas) {
   renderer.toneMappingExposure = .95;
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), .04).texture;
-  const sun = new THREE.DirectionalLight(0xfff2e0, 1.1); sun.position.set(10, 12, -3); scene.add(sun);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(renderer), .04).texture;   // only the glass still uses live light
   const camera = new THREE.PerspectiveCamera(42, 1, .05, 200);
 
   // the model comes out of Blender already centred; things drawn here in plan metres go in onPlan, shifted to match
   const house = gltf.scene; scene.add(house);
   const onPlan = new THREE.Group(); onPlan.position.set(-5.5, 0, -5.5); scene.add(onPlan);
-  light.flipY = false; light.channel = 1; light.colorSpace = THREE.SRGBColorSpace;
+  for (const t of maps) { t.flipY = false; t.channel = 1; t.colorSpace = THREE.SRGBColorSpace; }
+  const [lightEmpty, lightFurnished, lightFurniture] = maps;
   const node = name => house.getObjectByName(name);
   const walls = plan.walls.map((_, i) => node(`wall_${i}`));
   const floorMats = [];
-  // shell: unlit, lit by the bake. ACES darkens mid-tones a little, so the multiplier carries a touch of lift.
+
+  // Everything but the glass is unlit and lit by its bake (meshes with a second UV set). Walls and floors carry two
+  // bakes, the rooms empty and furnished, and cross-fade between them as the furniture arrives (furnished.value).
+  const furnished = { value: 0 };
+  const baked = (m, lightMap, twoBakes) => {
+    const mat = new THREE.MeshBasicMaterial({ map: m.material.map, color: m.material.color, alphaTest: m.material.alphaTest,
+      side: m.material.side, lightMap, lightMapIntensity: LIGHT_K * Math.PI });
+    if (twoBakes) mat.onBeforeCompile = sh => {
+      sh.uniforms.lightMap2 = { value: lightFurnished }; sh.uniforms.lightMix = furnished;
+      sh.fragmentShader = 'uniform sampler2D lightMap2;\nuniform float lightMix;\n' + sh.fragmentShader.replace(
+        'vec4 lightMapTexel = texture2D( lightMap, vLightMapUv );',
+        'vec4 lightMapTexel = mix( texture2D( lightMap, vLightMapUv ), texture2D( lightMap2, vLightMapUv ), lightMix );');
+    };
+    return mat;
+  };
   for (const o of [...walls, ...plan.floors.map(f => node(`floor_${f.id}`))]) o.traverse(m => {
-    if (!m.isMesh) return;
-    m.material = new THREE.MeshBasicMaterial({ map: m.material.map, color: m.material.color, lightMap: light, lightMapIntensity: LIGHT_K * Math.PI });
+    if (!m.isMesh || !m.geometry.attributes.uv1) return;
+    m.material = baked(m, lightEmpty, true);
     if (o.name.startsWith('floor_')) { m.material.transparent = true; floorMats.push(m.material); }
   });
-
-  // furniture, with a soft shadow under each piece that stays on the floor while the piece drops in
-  const blur = canvasTexture(128, 128, (g, w, h) => {
-    g.filter = 'blur(14px)'; g.fillStyle = '#000'; g.beginPath(); g.roundRect(28, 28, w - 56, h - 56, 18); g.fill();
-  });
   const items = plan.items.map(it => {
-    const g = node(`item_${it.id}`), [a, b, c, d] = it.rect;
-    g.traverse(m => { if (m.isMesh) m.material.envMapIntensity = .45; });   // the studio light bleaches pale wood otherwise
-    const sh = new THREE.Mesh(new THREE.PlaneGeometry(c - a + .3, d - b + .3),
-      new THREE.MeshBasicMaterial({ map: blur, transparent: true, depthWrite: false, opacity: 0, toneMapped: false }));
-    sh.rotation.x = -Math.PI / 2; sh.position.set((a + c) / 2, .008, (b + d) / 2); onPlan.add(sh);
-    return { g, sh, y: g.position.y };
+    const g = node(`item_${it.id}`);
+    g.traverse(m => { if (m.isMesh && m.geometry.attributes.uv1) m.material = baked(m, lightFurniture, false); });
+    return { g, y: g.position.y };
   });
 
   // the drawing: ink lines on the paper, a faint grid, and the approval stamp
@@ -109,10 +116,11 @@ export async function makeFloorplanScene(canvas) {
     walls.forEach(w => { w.visible = p.rise > 0; w.scale.y = .01 + .99 * r; });
     floorMats.forEach(m => { m.opacity = ease(p.rise); m.visible = p.rise > 0; });   // a see-through floor would still hide the grid
     const N = items.length;
-    items.forEach(({ g, sh, y }, k) => {
+    items.forEach(({ g, y }, k) => {
       const e = ease((p.furnish - .7 * k / N) / .3);
-      g.visible = e > 0; g.position.y = y + (1 - e) * 3; sh.material.opacity = .45 * e;
+      g.visible = e > 0; g.position.y = y + (1 - e) * 3;
     });
+    furnished.value = easeIO(p.furnish);
   }
 
   // camera: top-down over the drawing, easing to the bird's-eye view as the walls rise, then the tour after the cards

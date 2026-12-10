@@ -41,15 +41,46 @@ mat('linen', (.97, .96, .94), rough=.9)
 mat('sage', (.58, .63, .53), rough=1)
 mat('screen', (.02, .02, .025), rough=.15)
 mat('porcelain', (.96, .96, .95), rough=.15)
+mat('door', (.62, .46, .32), rough=.5)
+mat('frame', (.9, .9, .88), rough=.4)
+mat('book1', (.62, .35, .25), rough=.8)
+mat('book2', (.22, .27, .36), rough=.8)
+mat('ceramic', (.84, .8, .72), rough=.35)
 
 def R(g, m, a, b, c, d, y0, y1, bev=.015):
     box(g, m, BX(a), BY(b), y0, BX(c), BY(d), y1, bev=bev)
 
-# ------------------------------------------------------------------ shell
+# ------------------------------------------------------------------ shell: walls with windows, open doors, floors
+# windows: wall index -> (from, to, sill) along the wall, plan metres; the glass runs up to the cut
+WINDOWS = {0: [(3.0, 4.3, .9), (6.8, 7.9, .9)], 1: [(.8, 2.4, .9), (4.6, 6.4, 1.0), (7.8, 8.7, .95)],
+           2: [(.8, 2.4, .9), (4.2, 6.9, .35)], 4: [(7.0, 9.4, .9)]}
+# doors: wall index -> leaf rect in plan metres (open, against the wall, hinged at the gap's edge)
+DOORS = {5: (3.8, 2.62, 3.86, 3.45), 7: (7.14, 2.62, 7.2, 3.45), 12: (3.18, 8.94, 3.97, 9.0),
+         14: (5.53, 10.04, 6.37, 10.1), 4: (5.44, 10.03, 5.5, 10.95)}
+def frame_glazing(g, axis, c, a0, a1, z0, z1):
+    f, d = .05, .04
+    def bar(p, q, za, zb):
+        if axis == 'x': box(g, 'frame', p, c - d, za, q, c + d, zb, .004)
+        else: box(g, 'frame', c - d, p, za, c + d, q, zb, .004)
+    bar(a0, a1, z0, z0 + f); bar(a0, a0 + f, z0, z1); bar(a1 - f, a1, z0, z1)
+    n = max(1, round((a1 - a0) / 1.2))
+    for i in range(1, n): m = a0 + (a1 - a0) * i / n; bar(m - f / 2, m + f / 2, z0, z1)
+    if axis == 'x': box(g, 'glass', a0, c - .008, z0, a1, c + .008, z1 - .01, 0); box(g, 'frame', a0 - .04, c - .16, z0 - .04, a1 + .04, c + .16, z0, .008)
+    else: box(g, 'glass', c - .008, a0, z0, c + .008, a1, z1 - .01, 0); box(g, 'frame', c - .16, a0 - .04, z0 - .04, c + .16, a1 + .04, z0, .008)
 for i, (x1, z1, x2, z2, t) in enumerate(PLAN['walls']):
     g = group(f'wall_{i}', (BX((x1 + x2) / 2), BY((z1 + z2) / 2), 0))
     xa, xb = sorted((x1, x2)); za, zb = sorted((z1, z2))
-    R(g, 'paint', xa - t / 2, za - t / 2, xb + t / 2, zb + t / 2, 0, H, bev=0)
+    win = WINDOWS.get(i, [])
+    if za == zb:   # runs along plan x
+        holes = [(BX(p), BX(q), sl, H + 1) for p, q, sl in win]
+        wall_x(g, 'paint', BY(za + t / 2), BY(za - t / 2), BX(xa - t / 2), BX(xb + t / 2), 0, H, holes)
+        for p, q, sl in win: frame_glazing(g, 'x', BY(za), BX(p), BX(q), sl, H)
+    else:          # runs along plan z
+        holes = [(min(BY(p), BY(q)), max(BY(p), BY(q)), sl, H + 1) for p, q, sl in win]
+        wall_y(g, 'paint', BX(xa - t / 2), BX(xa + t / 2), BY(zb + t / 2), BY(za - t / 2), 0, H, holes)
+        for p, q, sl in win: frame_glazing(g, 'y', BX(xa), min(BY(p), BY(q)), max(BY(p), BY(q)), sl, H)
+    if i in DOORS:
+        da, db, dc, dd = DOORS[i]; R(g, 'door', da, db, dc, dd, 0, H - .02, bev=.006)
 for f in PLAN['floors']:
     a, b, c, d = f['rect']
     g = group(f"floor_{f['id']}", (BX((a + c) / 2), BY((b + d) / 2), 0))
@@ -88,20 +119,29 @@ def k_fridge(g, a, b, c, d, h, rot=0):
     R(g, 'steel', a, b, c, d, 0, h, bev=.03)
 def k_tv(g, a, b, c, d, h, rot=0):
     R(g, 'oak', a, b, c, d, 0, .5); R(g, 'screen', a + .3, b + .04, c - .3, b + .1, .6, h, bev=.005)
+    C(g, 'ceramic', a + .15, (b + d) / 2, .5, .06, .25, r2=.035); R(g, 'book2', c - .4, b + .1, c - .12, d - .1, .5, .56, bev=.004)
 def k_tub(g, a, b, c, d, h, rot=0):
     R(g, 'porcelain', a, b, c, d, 0, h, bev=.06)
+    R(g, 'sage', c - .45, d - .02, c - .1, d + .04, h - .25, h + .01, bev=.01)
 def k_vanity(g, a, b, c, d, h, rot=0):
     R(g, 'oak', a, b, c, d, 0, h - .05); R(g, 'porcelain', a, b, c, d, h - .05, h, bev=.02)
+    C(g, 'porcelain', (a + c) / 2 + .03, (b + d) / 2, h, .17, .03, r2=.19)
 def k_toilet(g, a, b, c, d, h, rot=0):
     R(g, 'porcelain', a, b + .1, a + .18, d - .1, 0, .75, bev=.03); R(g, 'porcelain', a + .15, b + .05, c, d - .05, 0, h, bev=.08)
+def C(g, m, x, z, y, r, h, r2=None, seg=24):
+    cyl(g, m, (BX(x), BY(z), y), r, h, seg=seg, r2=r2)
 def k_nightstand(g, a, b, c, d, h, rot=0):
-    R(g, 'oak', a, b, c, d, 0, h)
+    R(g, 'oak', a, b, c, d, 0, h); x, z = (a + c) / 2, (b + d) / 2
+    C(g, 'ceramic', x, z, h, .07, .03); C(g, 'steel', x, z, h + .03, .01, .2); C(g, 'linen', x, z, h + .2, .15, .17, r2=.1)
 def k_rug(g, a, b, c, d, h, rot=0):
     R(g, 'rug', a, b, c, d, 0, h, bev=0)
 def k_table(g, a, b, c, d, h, rot=0):
     R(g, 'oak', a, b, c, d, h - .04, h, bev=.01); legs(g, a, b, c, d, h - .04)
+    C(g, 'ceramic', (a + c) / 2, (b + d) / 2, h, .16, .07, r2=.11)
 def k_coffee(g, a, b, c, d, h, rot=0):
     R(g, 'oak', a, b, c, d, h - .04, h, bev=.01); R(g, 'oak', a + .05, b + .05, c - .05, d - .05, .1, .13, bev=.005); legs(g, a, b, c, d, h - .04)
+    R(g, 'book1', a + .15, b + .12, a + .45, b + .34, h, h + .035, bev=.004); R(g, 'book2', a + .17, b + .14, a + .43, b + .32, h + .035, h + .065, bev=.004)
+    C(g, 'ceramic', c - .25, (b + d) / 2, h, .07, .18, r2=.04)
 def k_chair(g, a, b, c, d, h, rot=0):
     R(g, 'oak', a, b, c, d, .42, .46, bev=.01); legs(g, a, b, c, d, .42, w=.035, inset=.02)
     if rot == 90: R(g, 'oak', a, b, a + .04, d, .46, h, bev=.01)
@@ -202,42 +242,53 @@ gm = bpy.data.materials.new('paper'); gm.use_nodes = True
 inp(gm.node_tree.nodes['Principled BSDF'], 'Base Color').default_value = (.9, .87, .83, 1)
 ground.data.materials.append(gm)
 
-# ------------------------------------------------------------------ bake the shell's light, furniture hidden
-for o in furniture: o.hide_render = True
-for o in shell:
-    l = o.data.uv_layers.new(name='light'); o.data.uv_layers.active = l
-bpy.ops.object.select_all(action='DESELECT')
-for o in shell: o.select_set(True)
-bpy.context.view_layer.objects.active = shell[0]
-bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
-bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=.004)
-bpy.ops.object.mode_set(mode='OBJECT')
-
-SIZE = 2048
-IMG = bpy.data.images.new('floorplan_light', SIZE, SIZE, float_buffer=True)
-shell_mats = {s.material for o in shell for s in o.material_slots}
-for m in shell_mats:
-    nt = m.node_tree
-    n = nt.nodes.new('ShaderNodeTexImage'); n.image = IMG; n.name = 'BAKE'
-    uvn = nt.nodes.new('ShaderNodeUVMap'); uvn.uv_map = 'light'; uvn.name = 'BAKEUV'
-    nt.links.new(uvn.outputs['UV'], n.inputs['Vector']); nt.nodes.active = n
+# ------------------------------------------------------------------ bake: the rooms empty, the rooms furnished, the furniture
+# The web scene shows the empty-room light while the walls go up, cross-fades to the furnished one as the furniture
+# arrives, and lights the furniture with its own bake. Glass is left out: it stays a live, see-through material.
+glass = [o for o in bpy.data.objects if o.type == 'MESH' and any(s_.material and s_.material.name == 'glass' for s_ in o.material_slots)]
+shell = [o for o in shell if o not in glass]
+furniture = [o for o in furniture if o not in glass]
+for o in furniture:
+    if o.data.users > 1: o.data = o.data.copy()     # linked duplicates would share one lightmap island
+def unwrap(objs):
+    for o in objs:
+        l = o.data.uv_layers.get('light') or o.data.uv_layers.new(name='light'); o.data.uv_layers.active = l
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in objs: o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
+    bpy.ops.uv.smart_project(angle_limit=math.radians(66), island_margin=.003)
+    bpy.ops.object.mode_set(mode='OBJECT')
+def bake(objs, name, size=2048):
+    img = bpy.data.images.new(name, size, size, float_buffer=True)
+    mats = {s_.material for o in objs for s_ in o.material_slots if s_.material}
+    for m in mats:
+        nt = m.node_tree
+        n = nt.nodes.new('ShaderNodeTexImage'); n.image = img; n.name = 'BAKE'
+        uvn = nt.nodes.new('ShaderNodeUVMap'); uvn.uv_map = 'light'; uvn.name = 'BAKEUV'
+        nt.links.new(uvn.outputs['UV'], n.inputs['Vector']); nt.nodes.active = n
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in objs: o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.bake(type='DIFFUSE', pass_filter={'DIRECT', 'INDIRECT'}, margin=8, use_clear=True)
+    px = np.array(img.pixels[:], np.float32).reshape(-1, 4)
+    print('lightmap', name, 'max', float(px[:, :3].max()), 'p99', float(np.percentile(px[:, :3], 99)))
+    px[:, :3] = np.clip(px[:, :3] / LIGHT_K, 0, 1) ** (1 / 2.2); px[:, 3] = 1
+    out = bpy.data.images.new(name + '_8', size, size); out.colorspace_settings.name = 'Non-Color'
+    out.pixels.foreach_set(px.ravel())
+    out.filepath_raw = os.path.join(HERE, name + '.png'); out.file_format = 'PNG'; out.save()
+    for m in mats:
+        for nm in ('BAKE', 'BAKEUV'): m.node_tree.nodes.remove(m.node_tree.nodes[nm])
 cy.samples = 256; cy.use_denoising = True
-sc.render.bake.margin = 8
-bpy.ops.object.bake(type='DIFFUSE', pass_filter={'DIRECT', 'INDIRECT'}, margin=8, use_clear=True)
-
-px = np.array(IMG.pixels[:], np.float32).reshape(-1, 4)
-print('lightmap max', float(px[:, :3].max()), 'p99', float(np.percentile(px[:, :3], 99)))
-px[:, :3] = np.clip(px[:, :3] / LIGHT_K, 0, 1) ** (1 / 2.2); px[:, 3] = 1
-out = bpy.data.images.new('floorplan_light_8', SIZE, SIZE); out.colorspace_settings.name = 'Non-Color'
-out.pixels.foreach_set(px.ravel())
-out.filepath_raw = os.path.join(HERE, 'floorplan-light.png'); out.file_format = 'PNG'; out.save()
-for m in shell_mats:
-    for nm in ('BAKE', 'BAKEUV'): m.node_tree.nodes.remove(m.node_tree.nodes[nm])
-for o in shell:
+for o in furniture: o.hide_render = True
+unwrap(shell); bake(shell, 'floorplan-light')
+for o in furniture: o.hide_render = False
+bake(shell, 'floorplan-light-furnished')
+unwrap(furniture); bake(furniture, 'floorplan-light-furniture')
+for o in shell + furniture:
     o.data.uv_layers.active = o.data.uv_layers['UVMap']; o.data.uv_layers['UVMap'].active_render = True
 
 # ------------------------------------------------------------------ still: the furnished dollhouse from the tour's first camera
-for o in furniture: o.hide_render = False
 ground.is_shadow_catcher = True
 sc.render.film_transparent = True
 sc.view_settings.view_transform = 'Khronos PBR Neutral'; sc.view_settings.exposure = 0

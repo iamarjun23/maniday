@@ -19,7 +19,7 @@ const kb = f => (statSync(f).size / 1024).toFixed(0) + ' KB';
 const cli = (...args) => execFileSync(process.execPath, ['node_modules/@gltf-transform/cli/bin/cli.js', ...args], { stdio: 'inherit' });
 
 // floorplan.glb (models/floorplan.py) for the "How we work" story: WebP textures and meshopt geometry (the story scene
-// and tests/floorplan-glb.test.mjs decode meshopt), plus its baked lightmap and its still as WebP.
+// and tests/floorplan-glb.test.mjs decode meshopt), plus its three baked lightmaps and its still as WebP.
 // `npm run assets:3d -- floorplan` does only this and leaves the other models alone.
 {
   const src = join(SRC, 'floorplan.glb');
@@ -30,9 +30,9 @@ const cli = (...args) => execFileSync(process.execPath, ['node_modules/@gltf-tra
     cli('webp', tmp, tmp2, '--quality', '82');
     cli('meshopt', tmp2, to);
     for (const f of [tmp, tmp2]) rmSync(f);
-    await sharp(join(SRC, 'floorplan-light.png')).webp({ quality: 90 }).toFile(join(OUT, 'floorplan-light.webp'));
+    for (const l of ['floorplan-light', 'floorplan-light-furnished', 'floorplan-light-furniture']) await sharp(join(SRC, l + '.png')).webp({ quality: 90 }).toFile(join(OUT, l + '.webp'));
     await sharp(join(SRC, 'renders', 'floorplan-still.png')).webp({ quality: 80 }).toFile(join(OUT, 'floorplan-still.webp'));
-    for (const f of ['floorplan.glb', 'floorplan-light.webp', 'floorplan-still.webp']) console.log(f, kb(join(OUT, f)));
+    for (const f of ['floorplan.glb', 'floorplan-light.webp', 'floorplan-light-furnished.webp', 'floorplan-light-furniture.webp', 'floorplan-still.webp']) console.log(f, kb(join(OUT, f)));
   }
   if (process.argv[2] === 'floorplan') process.exit(0);
 }
