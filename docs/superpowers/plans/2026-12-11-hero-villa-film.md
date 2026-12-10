@@ -104,7 +104,7 @@ The Astro hero swaps its WebGL canvas for a `<video>` with timed HTML text.
 - Consumes: `timeline.STAGES`
 - Produces, per stage in `models/renders/villa/stages/`: `{stage}_depth.png` (16-bit, near = white), `{stage}_edge.png`, `{stage}_house_mask.png` (house and site parts = white), `{stage}_clay.png` (Cycles clay at 1920×1080). Also `street_depth.png` and `street_edge.png` with the house hidden.
 
-Build in one file with one function per part: plot/ground, footings, plinth, columns, beams, slabs, brick courses, props, scaffolding, plaster, finishes, street (neighbour blocks of varied heights, trees, poles and wires), and camera. The villa follows the spec's "The villa" section: G+1 flat-roofed modern boxes, a cantilevered sunshade, a stone-clad wing, black-frame glazing, a teak pivot door, a slatted gate, and a coconut palm. The street camera stands 1.7 m high across the road, uses a 35 mm lens, and is 16:9.
+Build in one file with one function per part: plot/ground, footings, plinth, columns, beams, slabs, brick courses, props, scaffolding, plaster, finishes, street (neighbour blocks of varied heights, trees, poles and wires), and camera. The villa follows the spec's "The villa" section: the owner's photo-1 villa with the photo-2 arched double-door entrance (see spec). The street camera stands 1.7 m high across the road, uses a 35 mm lens, and is 16:9.
 
 - [ ] **Step 1: Write the failing test.** `test_villa_outputs.py`: for every stage, all four files exist at 1920×1080. For every stage, the white bounding box of the house mask lies inside `crop_box(1920,1080,4/5)` from Task 1.
 - [ ] **Step 2: Run it.** Expected: fail (no renders).
@@ -124,7 +124,7 @@ Build in one file with one function per part: plot/ground, footings, plinth, col
 - Consumes: `timeline.SHOTS` (walk and door), `timeline.CUES`
 - Produces, in `models/renders/villa/walk/`, frames `0000…0143` (9.0–15.0 s): `depth_####.png`, `edge_####.png`, `interior_####.png` (full Cycles beauty, interior lights on), and `doorway_####.png` (mask of the open-door gap)
 
-The interior has a double-height foyer, a floating stair, a pendant light, cove strips, a stone feature wall, and part of the living room. It imports `public/models/furniture/*.glb` and `public/models/plants/*.glb` and uses PBR wood, stone, plaster and brass. Extra Poly Haven assets need the owner's OK. The camera walks gate → path → threshold, with a small handheld sway (noise on rotation ≤ 0.4°), and stops at the threshold. The door is a pivot hinge and opens 0 → 85° over `CUES['door_open']`…`+1.5 s`, eased. Use a shallow depth of field once the camera is at the door.
+The interior has a double-height foyer, a floating stair, a pendant light, cove strips, a stone feature wall, and part of the living room. It imports `public/models/furniture/*.glb` and `public/models/plants/*.glb` and uses PBR wood, stone, plaster and brass. Extra Poly Haven assets need the owner's OK. The camera walks gate → path → threshold, with a small handheld sway (noise on rotation ≤ 0.4°), and stops at the threshold. The double doors hinge at their outer edges and open 0 → 85° each over `CUES['door_open']`…`+1.5 s`, eased. Use a shallow depth of field once the camera is at the door.
 
 - [ ] **Step 1: Write the failing tests:** 144 frames of each pass exist. `doorway_0000` is empty (the door is shut) and `doorway_0143` covers more than 5% of the frame.
 - [ ] **Step 2: Run them.** Expected: fail.
@@ -202,7 +202,7 @@ Steps: the control video drives the exterior walk from the depth and edge passes
 **Interfaces:**
 - Consumes: `comfy.load_workflow('sfx'|'music', …)`, `timeline.SHOTS`, `timeline.CUES`
 - Produces: `models/renders/villa/audio/mix.wav` (48 kHz stereo, 16.0 s, peak ≤ −1 dBFS)
-- `CUES_SFX: list[dict]`, each `{'at': float, 'dur': float, 'prompt': str, 'gain_db': float}`: birds and distant traffic from 0; a concrete mixer during gf_frame; trowel taps during gf_walls and ff_frame; a quiet room tone from 9.0; footsteps on stone during the walk; a door latch at `CUES['door_open']`; a slow pivot-door swing creak; warm interior hum
+- `CUES_SFX: list[dict]`, each `{'at': float, 'dur': float, 'prompt': str, 'gain_db': float}`: birds and distant traffic from 0; a concrete mixer during gf_frame; trowel taps during gf_walls and ff_frame; a quiet room tone from 9.0; footsteps on stone during the walk; a door latch at `CUES['door_open']`; a slow double-door swing creak; warm interior hum
 - Music: ACE-Step, 16 s, warm, soft strings with a bansuri/veena colour. It is low until `door_open`, then rises.
 - `mix_filter(cues: list[dict]) -> str`: the ffmpeg `filter_complex` string using `adelay` per cue plus `amix`, then `alimiter`
 

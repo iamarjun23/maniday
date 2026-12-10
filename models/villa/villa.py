@@ -1,4 +1,4 @@
-# The villa film's Blender scene: a modern G+1 villa on a 40x60 ft plot in a Bangalore street, built stage by stage
+# The villa film's Blender scene: a modern tropical G+1 villa (the owner's reference photo) on a 40x60 ft plot in a Bangalore street, built stage by stage
 # (timeline.STAGES), and the guides the AI paints from: per stage a colour "clay" render, a depth map (near = white)
 # and two masks (house_mask: the building; plot_mask: everything on the plot), plus the street alone.
 # Nobody sees these renders in the film; they hold the shape, the AI makes it real.
@@ -44,6 +44,7 @@ C = {  # flat colours that tell the AI what each thing is made of
     'neighbour': (.75, .68, .55), 'roof_tile': (.5, .2, .12), 'trunk': (.3, .24, .17), 'leaf': (.12, .25, .07),
     'sand': (.72, .6, .4), 'tarp': (.05, .2, .6), 'cement_bag': (.8, .8, .78), 'brass': (.7, .55, .2),
     'pole': (.5, .5, .5), 'wire': (.02, .02, .02), 'kerb': (.7, .7, .68),
+    'sandstone': (.78, .7, .55), 'teak_dark': (.26, .13, .05), 'rail': (.6, .7, .72),
 }
 
 def stage_of(obj, a, b=END):
@@ -87,118 +88,172 @@ def wall_y(name, x, t, y0, y1, z0, z1, m, where='house', a='plot', b=END):
     box(name, x, y0, z0, x + t, y1, z1, m, where, a, b)
 
 # ---------------------------------------------------------------- the villa (plot: x -6.1..6.1, y 0..18.3; road at y < 0)
-X0, X1 = -4.5, 4.5        # building width 9 m
-YF, YB = 2.0, 11.0        # ground floor front and back
-PL = .45                  # plinth top
-GF, FF = 3.6, 6.9         # slab soffits... slab tops are +.15
-SL = .15
-COLS_X, COLS_Y = [-4.5, -.8, 2.2, 4.5], [2.0, 6.5, 11.0]
-WIN = {'door': (.55, 1.65, PL, PL + 2.7), 'w1': (-3.8, -1.4, PL + .9, PL + 2.6), 'w2': (2.5, 4.1, PL + .9, PL + 2.6)}
+# The owner's photo 1 (modern tropical villa) with the arched double-door entrance from their photo 2.
+X0, X1 = -4.6, 4.6        # building width 9.2 m
+YP, YF, YB = 2.0, 3.5, 12.0   # porch front, ground-floor front wall, back wall
+PL = .9                   # raised plinth / porch top
+GF, FF = 4.2, 7.6         # slab soffits; slabs are SL thick
+SL = .25
+COLS_X, COLS_Y = [-4.6, -1.9, .9, 4.6], [YF, 7.7, YB]
+DOOR = (1.7, 3.3)         # the arched entrance: x span; doors to SPRING, round arch above
+SPRING = PL + 2.4
+ARCH_R = (DOOR[1] - DOOR[0]) / 2
+DOOR_CX = (DOOR[0] + DOOR[1]) / 2
+
+def finish(name, x0, x1, y, t, z0, z1, holes, final, a):
+    """a front wall the way it is built: brick, then wet plaster, then its final face"""
+    wall_x(name, x0, x1, y, t, z0, z1, holes, 'brick', 'house', a, 'plaster')
+    wall_x(name + '_p', x0, x1, y - .02, t + .02, z0, z1, holes, 'plaster_wet', 'house', 'plaster', 'finished')
+    wall_x(name + '_f', x0, x1, y - .03, t + .03, z0, z1, holes, final, 'house', 'finished')
+
+def side(name, x, y0, y1, z0, z1, a, final='plaster'):
+    wall_y(name, x, .23, y0, y1, z0, z1, 'brick', 'house', a, 'plaster')
+    wall_y(name + '_p', x - .02, .27, y0 - .02, y1 + .02, z0, z1, 'plaster_wet', 'house', 'plaster', 'finished')
+    wall_y(name + '_f', x - .03, .29, y0 - .03, y1 + .03, z0, z1, final, 'house', 'finished')
+
+def arch_head(name, y, t, m, a, b):
+    """the round top of the entrance: a block over the opening with a half-circle cut out (boolean)"""
+    o = box(name, DOOR[0], y, SPRING, DOOR[1], y + t, SPRING + ARCH_R, m, 'house', a, b)
+    cutter = bpy.data.objects.get('arch_cutter')
+    if cutter is None:
+        bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=ARCH_R, depth=3, location=(DOOR_CX, YF, SPRING),
+                                            rotation=(math.pi / 2, 0, 0))
+        cutter = bpy.context.object; cutter.name = 'arch_cutter'; move(cutter, 'cutters'); cutter.hide_render = True
+    mod = o.modifiers.new('arch', 'BOOLEAN'); mod.object = cutter; mod.operation = 'DIFFERENCE'
+    return o
+
+def leaf(name, hinge_x, width, sign):
+    """one door leaf with its origin on the hinge, so it can swing (Task 4 animates rotation z)"""
+    o = box(name, hinge_x, YF + .02, PL, hinge_x + sign * width, YF + .08, SPRING, 'teak', 'house', 'finished')
+    o.data.transform(__import__('mathutils').Matrix.Translation((o.location.x - hinge_x, 0, 0)))
+    o.location.x = hinge_x
+    for k in range(4):   # raised panels read as a carved door
+        zz = PL + .25 + k * .55
+        box(f'{name}_panel_{k}', hinge_x + sign * .12, YF - .01, zz, hinge_x + sign * (width - .12), YF + .02, zz + .42,
+            'teak_dark', 'house', 'finished').parent = o
+        o.children[-1].matrix_parent_inverse = o.matrix_world.inverted()
+    return o
 
 def build_villa():
-    # site: plot ground, layout lines, pegs, heaps, tarp
+    # site: ground, layout lines, pegs, heaps, tarp, brick stacks
     box('plot_earth', -6.1, 0, -.05, 6.1, 18.3, 0, 'earth', 'site', 'plot', 'finished')
-    for i, (x0, y0, x1, y1) in enumerate([(X0, YF, X1, YF), (X0, YB, X1, YB), (X0, YF, X0, YB), (X1, YF, X1, YB)]):
+    for i, (x0, y0, x1, y1) in enumerate([(X0, YP, X1, YP), (X0, YB, X1, YB), (X0, YP, X0, YB), (X1, YP, X1, YB)]):
         box(f'lime_{i}', min(x0, x1) - .04, min(y0, y1) - .04, 0, max(x0, x1) + .04, max(y0, y1) + .04, .005, 'lime', 'site', 'plot', 'footings')
     for x in COLS_X:
         for y in COLS_Y:
             cyl(f'peg_{x}_{y}', x, y, 0, .4, .025, 'wood_raw', 'site', 'plot', 'footings', 6)
-            # footings: pit spoil, footing pad + column starters
             box(f'spoil_{x}_{y}', x - .9, y - 1.6, 0, x - .2, y - 1.0, .35, 'earth', 'site', 'footings', 'plinth')
             box(f'footing_{x}_{y}', x - .6, y - .6, 0, x + .6, y + .6, .06, 'concrete', 'house', 'footings', 'plinth')
             for dx in (-.08, .08):
                 for dy in (-.15, .15):
-                    cyl(f'starter_{x}_{y}_{dx}_{dy}', x + dx, y + dy, 0, 1.2, .012, 'rebar', 'house', 'footings', 'gf_frame', 5)
-    box('sand', 3.0, .5, 0, 5.6, 1.6, .7, 'sand', 'site', 'footings', 'plaster')
-    box('aggregate', -5.8, .5, 0, -4.6, 1.5, .55, 'concrete', 'site', 'plinth', 'ff_frame')
-    box('tarp', -2.8, .3, 0, -1.2, 1.2, .5, 'tarp', 'site', 'plinth', 'plaster')
+                    cyl(f'starter_{x}_{y}_{dx}_{dy}', x + dx, y + dy, 0, 1.6, .012, 'rebar', 'house', 'footings', 'gf_frame', 5)
+    box('sand', 3.4, .4, 0, 5.8, 1.5, .7, 'sand', 'site', 'footings', 'plaster')
+    box('aggregate', -5.9, .4, 0, -4.7, 1.4, .55, 'concrete', 'site', 'plinth', 'ff_frame')
+    box('tarp', -3.0, .3, 0, -1.4, 1.2, .5, 'tarp', 'site', 'plinth', 'plaster')
     for k in range(4):
-        box(f'bricks_{k}', -5.9 + k * .55, 13.0, 0, -5.45 + k * .55, 14.2, .9, 'brick', 'site', 'gf_frame', 'plaster')
+        box(f'bricks_{k}', -5.9 + k * .55, 14.0, 0, -5.45 + k * .55, 15.2, .9, 'brick', 'site', 'gf_frame', 'plaster')
 
-    # plinth beam + floor
-    box('plinth', X0, YF, 0, X1, YB, PL, 'concrete', 'house', 'plinth')
-    # ground floor frame: columns, beams, slab, props
+    # raised plinth with the front porch
+    box('plinth', X0, YP, 0, X1, YB, PL, 'concrete', 'house', 'plinth')
+    # ground floor frame: columns, the slab band (projects all round), props, shuttering edge
     for x in COLS_X:
         for y in COLS_Y:
-            box(f'gf_col_{x}_{y}', x - .12, y - .12, PL, x + .12, y + .12, GF, 'concrete', 'house', 'gf_frame')
-            box(f'ff_col_{x}_{y}', x - .12, y - .12, GF + SL, x + .12, y + .12, FF, 'concrete', 'house', 'ff_frame') if x != 4.5 or y != 2.0 else None
+            box(f'gf_col_{x}_{y}', x - .14, y - .14, PL, x + .14, y + .14, GF, 'concrete', 'house', 'gf_frame')
+            box(f'ff_col_{x}_{y}', x - .14, y - .14, GF + SL, x + .14, y + .14, FF, 'concrete', 'house', 'ff_frame')
             for dx in (-.08, .08):
                 cyl(f'gf_starter_{x}_{y}_{dx}', x + dx, y, GF + SL, GF + 1.1, .012, 'rebar', 'house', 'gf_frame', 'ff_frame', 5)
-    box('gf_slab', X0 - .3, YF - .6, GF, X1 + .3, YB + .3, GF + SL, 'concrete', 'house', 'gf_frame')
-    for i, x in enumerate([-3.6, -2.0, -.4, 1.2, 2.8, 4.0]):
-        for j, y in enumerate([2.6, 4.6, 6.6, 8.6, 10.4]):
+    box('gf_slab', X0 - .35, YF - 1.0, GF, X1 + .35, YB + .3, GF + SL, 'concrete', 'house', 'gf_frame', 'plaster')
+    box('gf_slab_f', X0 - .37, YF - 1.02, GF - .01, X1 + .37, YB + .32, GF + SL + .01, 'plaster', 'house', 'plaster')
+    for i, x in enumerate([-3.8, -2.2, -.6, 1.0, 2.6, 4.0]):
+        for j, y in enumerate([3.0, 5.2, 7.4, 9.6, 11.4]):
             cyl(f'prop_{i}_{j}', x, y, PL, GF, .03, 'pole', 'house', 'gf_frame', 'gf_walls', 6)
-    box('shutter_edge', X0 - .32, YF - .62, GF - .25, X1 + .32, YF - .58, GF + SL + .05, 'ply', 'house', 'gf_frame', 'gf_walls')
+    box('shutter_edge', X0 - .37, YF - 1.04, GF - .3, X1 + .37, YF - 1.0, GF + SL + .05, 'ply', 'house', 'gf_frame', 'gf_walls')
 
-    # walls: brick while building, plaster skin from the plaster stage, finishes at the end
-    def walls(level, z0, z1, a):
-        if level == 'gf':
-            wall_x('gf_front', X0, X1, YF - .1, .23, z0, z1, list(WIN.values()), 'brick', 'house', a, 'plaster')
-            wall_x('gf_front_p', X0 - .02, X1 + .02, YF - .15, .28, z0, z1, list(WIN.values()), 'plaster_wet', 'house', 'plaster', 'finished')
-            wall_x('gf_front_f', X0 - .02, X1 + .02, YF - .15, .28, z0, z1, list(WIN.values()), 'plaster', 'house', 'finished')
-            for nm, ys in (('gf_back', YB - .13),):
-                wall_x(nm, X0, X1, ys, .23, z0, z1, [], 'brick', 'house', a)
-            for side, x in (('l', X0 - .1), ('r', X1 - .13)):
-                wall_y(f'gf_side_{side}', x, .23, YF, YB, z0, z1, 'brick', 'house', a, 'plaster')
-                wall_y(f'gf_side_{side}_p', x - .01, .25, YF - .02, YB + .02, z0, z1, 'plaster_wet', 'house', 'plaster', 'finished')
-                wall_y(f'gf_side_{side}_f', x - .01, .25, YF - .02, YB + .02, z0, z1, 'plaster', 'house', 'finished')
-        else:
-            # first floor: a stone-clad wing on the left, pulled forward; a glazed box on the right, set back
-            win_l = [(-3.5, -1.6, z0 + .5, z0 + 2.6)]
-            wall_x('ff_l_front', X0, -.8, YF - .7, .23, z0, z1 + .6, win_l, 'brick', 'house', a, 'plaster')
-            wall_x('ff_l_front_p', X0 - .02, -.78, YF - .72, .25, z0, z1 + .6, win_l, 'plaster_wet', 'house', 'plaster', 'finished')
-            wall_x('ff_l_front_f', X0 - .02, -.78, YF - .72, .25, z0, z1 + .6, win_l, 'stone', 'house', 'finished')
-            wall_x('ff_r_front', -.8, X1, 3.4, .23, z0, z1, [(-.2, 3.9, z0, z0 + 2.6)], 'brick', 'house', a, 'plaster')
-            wall_x('ff_r_front_p', -.8, X1 + .02, 3.38, .25, z0, z1, [(-.2, 3.9, z0, z0 + 2.6)], 'plaster_wet', 'house', 'plaster', 'finished')
-            wall_x('ff_r_front_f', -.8, X1 + .02, 3.38, .25, z0, z1, [(-.2, 3.9, z0, z0 + 2.6)], 'plaster', 'house', 'finished')
-            for side, x, y0 in (('l', X0 - .1, YF - .7), ('r', X1 - .13, 3.4), ('m', -.9, YF - .7)):
-                wall_y(f'ff_side_{side}', x, .23, y0, YB, z0, z1 + (.6 if side != 'r' else 0), 'brick', 'house', a, 'plaster')
-                wall_y(f'ff_side_{side}_f', x - .01, .25, y0 - .02, YB + .02, z0, z1 + (.6 if side != 'r' else 0),
-                       'plaster_wet', 'house', 'plaster', 'finished')
-                wall_y(f'ff_side_{side}_ff', x - .01, .25, y0 - .02, YB + .02, z0, z1 + (.6 if side != 'r' else 0),
-                       'stone' if side == 'l' else 'plaster', 'house', 'finished')
-            wall_x('ff_back', X0, X1, YB - .13, .23, z0, z1, [], 'brick', 'house', a)
-    walls('gf', PL, GF, 'gf_walls')
-    walls('ff', GF + SL, FF, 'ff_frame')
-    box('ff_cantilever', X0 - .3, YF - 1.0, GF, -.6, YF - .6, GF + SL, 'concrete', 'house', 'gf_frame')
-    box('roof_r', -.9, 2.2, FF, X1 + .3, YB + .2, FF + SL, 'concrete', 'house', 'ff_frame')
-    box('sunshade_r', -.9, 1.0, FF, X1 + .3, 2.2, FF + .12, 'concrete', 'house', 'ff_frame')     # deep cantilever
-    box('roof_l', X0 - .35, YF - 1.05, FF + .6, -.75, YB + .2, FF + .75, 'concrete', 'house', 'ff_frame')
-    box('parapet_r', -.9, YB - .1, FF + SL, X1 + .3, YB + .1, FF + .9, 'brick', 'house', 'ff_frame', 'plaster')
-    box('parapet_r_f', -.9, YB - .12, FF + SL, X1 + .32, YB + .12, FF + .9, 'plaster', 'house', 'plaster')
-    for x in (-.8, 2.2, 4.5):
+    # ground floor walls. Front: glass between a sandstone pier, the louvre bay and the white entrance wall
+    gf_glass = [(-1.75, .75, PL, GF - .2), (3.55, 4.45, PL, GF - .2)]
+    finish('gf_front_l', -2.6, .9, YF - .12, .23, PL, GF, gf_glass[:1], 'sandstone', 'gf_walls')
+    finish('gf_front_r', .9, X1, YF - .12, .23, PL, GF, [(DOOR[0], DOOR[1], PL, SPRING + ARCH_R), gf_glass[1]], 'plaster', 'gf_walls')
+    finish('gf_front_louvre_bay', X0, -2.6, YF - .12, .23, PL, GF, [], 'teak', 'gf_walls')
+    arch_head('arch_head', YF - .12, .23, 'brick', 'gf_walls', 'plaster')
+    arch_head('arch_head_p', YF - .14, .25, 'plaster_wet', 'plaster', 'finished')
+    arch_head('arch_head_f', YF - .15, .26, 'plaster', 'finished', END)
+    wall_x('gf_back', X0, X1, YB - .13, .23, PL, GF, [], 'brick', 'house', 'gf_walls')
+    side('gf_side_l', X0 - .1, YF, YB, PL, GF, 'gf_walls')
+    side('gf_side_r', X1 - .13, YF, YB, PL, GF, 'gf_walls')
+
+    # first floor: the tall fin wall (left), a recessed balcony (centre), the white box frame around a deep terrace (right)
+    box('fin', X0 - .1, YF - 1.2, PL, X0 + .6, YB, GF, 'brick', 'house', 'gf_walls', 'plaster')
+    box('fin_up', X0 - .1, YF - 1.2, GF, X0 + .6, YB, FF + 1.6, 'brick', 'house', 'ff_frame', 'plaster')
+    box('fin_p', X0 - .12, YF - 1.22, PL, X0 + .62, YB + .02, FF + 1.6, 'plaster_wet', 'house', 'plaster', 'finished')
+    box('fin_f', X0 - .13, YF - 1.23, PL, X0 + .63, YB + .03, FF + 1.62, 'plaster', 'house', 'finished')
+    finish('ff_balcony_back', X0 + .6, .5, YF + 1.0, .23, GF + SL, FF, [(-2.2, .2, GF + SL, FF - .25)], 'sandstone', 'ff_frame')
+    finish('ff_box_back', .5, X1, YF + 1.8, .23, GF + SL, FF, [(1.2, 4.0, GF + SL, FF - .25)], 'plaster', 'ff_frame')
+    wall_x('ff_back', X0, X1, YB - .13, .23, GF + SL, FF, [], 'brick', 'house', 'ff_frame')
+    side('ff_side_r', X1 - .13, YF - 1.0, YB, GF + SL, FF + 1.0, 'ff_frame')
+    side('ff_side_m', .5, YF - 1.0, YF + 1.8, GF + SL, FF + 1.0, 'ff_frame')
+    box('ff_box_top', .4, YF - 1.0, FF, X1 + .1, YF + 1.9, FF + 1.0, 'concrete', 'house', 'ff_frame', 'plaster')
+    box('ff_box_top_f', .38, YF - 1.02, FF - .02, X1 + .12, YF + 1.92, FF + 1.02, 'plaster', 'house', 'plaster')
+    box('roof', X0, YF + .9, FF, X1, YB + .2, FF + SL, 'concrete', 'house', 'ff_frame', 'plaster')
+    box('roof_f', X0, YF + .88, FF, X1 + .02, YB + .22, FF + SL + .02, 'plaster', 'house', 'plaster')
+    box('stair_room', -2.8, 8.0, FF + SL, .2, 11.0, FF + 2.6, 'brick', 'house', 'ff_frame', 'plaster')
+    box('stair_room_f', -2.82, 7.98, FF + SL, .22, 11.02, FF + 2.62, 'sandstone', 'house', 'plaster')
+    for x in (-1.9, .9, 4.6):
         cyl(f'roof_starter_{x}', x, YB, FF + SL, FF + 1.2, .012, 'rebar', 'house', 'ff_frame', 'plaster', 5)
 
     # scaffolding: casuarina poles along the front, ff_frame through plaster
-    for i, x in enumerate([X0 - .4 + k * 1.5 for k in range(8)]):
-        cyl(f'scaf_v_{i}', x, YF - 1.6, 0, FF + 1.4, .045, 'wood_raw', 'house', 'ff_frame', 'finished', 6)
-    for j, z in enumerate([1.5, 3.0, 4.5, 6.0, 7.5]):
-        rod(f'scaf_h_{j}', (X0 - .4, YF - 1.6, z), (X0 - .4 + 10.5, YF - 1.6, z), .04, 'wood_raw', 'house', 'ff_frame', 'finished')
+    for i in range(8):
+        cyl(f'scaf_v_{i}', X0 - .3 + i * 1.45, YF - 1.9, 0, FF + 1.4, .045, 'wood_raw', 'house', 'ff_frame', 'finished', 6)
+    for j, z in enumerate([1.5, 3.0, 4.5, 6.0, 7.5, 8.6]):
+        rod(f'scaf_h_{j}', (X0 - .3, YF - 1.9, z), (X0 - .3 + 10.2, YF - 1.9, z), .04, 'wood_raw', 'house', 'ff_frame', 'finished')
 
-    # finishes
-    for k, (hx0, hx1, hz0, hz1) in enumerate([WIN['w1'], WIN['w2'], (-3.5, -1.6, GF + SL + .5, GF + SL + 2.6), (-.2, 3.9, GF + SL, GF + SL + 2.6)]):
-        y = YF - .02 if k < 2 else (YF - .62 if k == 2 else 3.5)
+    # finishes: louvres, glass, railings, the entrance, steps, porch
+    for k in range(9):
+        x = X0 + .75 + k * .2
+        box(f'louvre_{k}', x, YF - .5, PL, x + .09, YF - .38, FF + 1.2, 'teak', 'house', 'finished')
+    for k, (hx0, hx1, hz0, hz1, y) in enumerate([(-1.75, .75, PL, GF - .2, YF - .1), (3.55, 4.45, PL, GF - .2, YF - .1),
+                                                 (-2.2, .2, GF + SL, FF - .25, YF + 1.08), (1.2, 4.0, GF + SL, FF - .25, YF + 1.88)]):
         box(f'glass_{k}', hx0, y, hz0, hx1, y + .03, hz1, 'glass', 'house', 'finished')
-        for xx in (hx0, (hx0 + hx1) / 2, hx1):
-            box(f'mull_{k}_{xx}', xx - .03, y - .03, hz0, xx + .03, y + .02, hz1, 'frame', 'house', 'finished')
+        for xx in [hx0 + (hx1 - hx0) * f for f in (0, 1 / 3, 2 / 3, 1)]:
+            box(f'mull_{k}_{xx:.2f}', xx - .03, y - .03, hz0, xx + .03, y + .02, hz1, 'frame', 'house', 'finished')
         for zz in (hz0, hz1):
-            box(f'tran_{k}_{zz}', hx0, y - .03, zz - .03, hx1, y + .02, zz + .03, 'frame', 'house', 'finished')
-    d = WIN['door']
-    box('door', d[0], YF - .06, d[2], d[1], YF - .0, d[3], 'teak', 'house', 'finished').name = 'front_door'
-    box('door_handle', d[0] + .12, YF - .11, d[2] + .6, d[0] + .16, YF - .07, d[2] + 1.9, 'brass', 'house', 'finished')
-    box('railing', -.8, 2.05, GF + SL, X1, 2.12, GF + SL + 1.0, 'glass', 'house', 'finished')
-    box('step', d[0] - .5, YF - 1.0, 0, d[1] + .5, YF - .1, PL, 'stone', 'house', 'finished')
+            box(f'tran_{k}_{zz:.2f}', hx0, y - .03, zz - .03, hx1, y + .02, zz + .03, 'frame', 'house', 'finished')
+    box('rail_balcony', X0 + .6, YF - .95, GF + SL, .5, YF - .9, GF + SL + 1.05, 'rail', 'house', 'finished')
+    box('rail_box', .5, YF - .95, GF + SL, X1, YF - .9, GF + SL + 1.05, 'rail', 'house', 'finished')
+    for k, x in enumerate([1.0, 2.4, 3.8]):
+        box(f'planter_{k}', x, YF - .85, GF + SL, x + .7, YF - .45, GF + SL + .5, 'plaster', 'house', 'finished')
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=.5, location=(x + .35, YF - .65, GF + SL + .9))
+        o = bpy.context.object; o.name = f'plant_{k}'; o.data.materials.append(mat('leaf', C['leaf'])); move(o, 'house'); stage_of(o, 'finished')
+    for k in range(6):   # the slatted strip at the top of the box frame
+        box(f'box_slat_{k}', 1.2, YF - 1.05, FF + .3 + k * .1, 4.0, YF - 1.0, FF + .35 + k * .1, 'teak', 'house', 'finished')
+    # the arched entrance: double teak doors, a glass fanlight in the arch, brass handles
+    leaf('door_l', DOOR[0], ARCH_R, 1); leaf('door_r', DOOR[1], ARCH_R, -1)
+    for nm, x in (('handle_l', DOOR_CX - .12), ('handle_r', DOOR_CX + .08)):
+        box(nm, x, YF - .03, PL + .9, x + .04, YF + .02, PL + 1.7, 'brass', 'house', 'finished')
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=ARCH_R, depth=.03, location=(DOOR_CX, YF + .05, SPRING), rotation=(math.pi / 2, 0, 0))
+    o = bpy.context.object; o.name = 'fanlight'; o.data.materials.append(mat('glass', C['glass'])); move(o, 'house'); stage_of(o, 'finished')
+    box('fanlight_bar', DOOR[0], YF + .02, SPRING - .04, DOOR[1], YF + .08, SPRING + .04, 'teak', 'house', 'finished')
+    # porch: stone-clad front face, stone + teak steps down to the path, rangoli and diya at the threshold
+    box('porch_face', X0, YP - .04, 0, DOOR[0] - .9, YP, PL, 'stone', 'house', 'finished')
+    box('porch_face_r', DOOR[1] + .9, YP - .04, 0, X1, YP, PL, 'stone', 'house', 'finished')
+    for k in range(5):
+        z = PL - (k + 1) * .18; y = YP - k * .32
+        box(f'step_{k}', DOOR[0] - .9, y - .32, 0, DOOR[1] + .9, y, z + .18, 'stone', 'house', 'finished')
+        box(f'step_teak_{k}', DOOR[0] - .9, y - .32, z + .16, DOOR[1] + .9, y - .3, z + .19, 'teak', 'house', 'finished')
+    box('rangoli', DOOR_CX - .45, YF - .75, PL, DOOR_CX + .45, YF - .2, PL + .005, 'lime', 'house', 'finished')
+    cyl('diya', DOOR_CX, YF - .48, PL, PL + .06, .06, 'brass', 'house', 'finished', END, 12)
 
-    # compound wall, gates, path, lawn, palm (site; finished only)
-    for nm, x0, x1 in (('cw_l', -6.1, .3), ('cw_m', 1.9, 2.2), ('cw_r', 5.6, 6.1)):
-        box(nm, x0, 0, 0, x1, .2, 1.2, 'plaster', 'site', 'finished')
-    for k in range(11):
-        box(f'gate_slat_{k}', 2.25, .05, .12 + k * .1, 5.55, .15, .18 + k * .1, 'teak', 'site', 'finished')
-    box('ped_gate', .35, .05, 0, 1.85, .15, 1.15, 'teak', 'site', 'finished')
+    # front: low grey-stone wall with a white cap, an opening at the steps, planting; palms both sides
+    for nm, x0, x1 in (('cw_l', -6.1, DOOR[0] - 1.1), ('cw_r', DOOR[1] + 1.1, 6.1)):
+        box(nm, x0, 0, 0, x1, .3, .9, 'stone', 'site', 'finished')
+        box(nm + '_cap', x0 - .02, -.02, .9, x1 + .02, .32, 1.0, 'plaster', 'site', 'finished')
+    for k in range(7):
+        x = -5.6 + k * .9
+        if DOOR[0] - 1.3 < x < DOOR[1] + 1.1: continue
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=.45, location=(x, .7, .55))
+        o = bpy.context.object; o.name = f'shrub_{k}'; o.data.materials.append(mat('leaf', C['leaf'])); move(o, 'site'); stage_of(o, 'finished')
     box('lawn', -6.1, 0, -.05, 6.1, 18.3, .01, 'lawn', 'site', 'finished')
-    box('path', .5, .1, .01, 1.7, YF - 1.0, .03, 'paving', 'site', 'finished')
-    box('drive', 2.2, .1, .01, 5.6, YF, .03, 'paving', 'site', 'finished')
-    palm(-5.4, 1.2, 6.5, 'site', 'finished')
+    box('paving', -6.1, .3, .01, 6.1, YP - 1.6, .03, 'paving', 'site', 'finished')
+    palm(-5.6, 1.6, 7.5, 'site', 'finished'); palm(5.7, 2.2, 8.5, 'site', 'finished')
 
 def palm(x, y, h, where, a, b=END):
     cyl(f'palm_trunk_{x}', x, y, 0, h, .16, 'trunk', where, a, b, 8)

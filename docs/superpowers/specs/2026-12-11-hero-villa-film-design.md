@@ -68,17 +68,22 @@ leaves the tripod and walks.
 | 6.6–7.6 | Plaster | Grey plaster, wet patches |
 | 7.6–9.0 | Finished | Scaffolding gone, cladding, paint, garden; light turns golden |
 | 9.0–13.0 | Walk-up | Handheld walk from the gate up the path to the door |
-| 13.0–15.0 | Door opens | Latch, pivot door swings in, warm light spills out, the foyer and living room resolve behind it |
+| 13.0–15.0 | Door opens | Latch, the double teak doors swing in, warm light spills out, the foyer and living room resolve behind it |
 | 15.0–16.0 | Hold | Last frame holds; "Welcome to Manidhay" fades in (HTML) |
 
 Between "days" the sun jumps like a real timelapse; small exposure flicker and grain.
 
 ## The villa (owner: "keep the villa modern")
 
-A modern villa, G+1, on a ~40×60 plot. Clean, flat-roofed boxes with a deep cantilevered sunshade. Grey-stone cladding on
-one wing, warm-white plaster elsewhere, large black-frame glazing. A tall, plain **teak pivot main door** with a long
-brass pull handle. A low modern compound wall and a slatted gate. A coconut palm and simple landscaping along the path.
-*(My call: one small Indian welcome touch, a rangoli and a brass diya at the threshold. No traditional roof or details.)*
+The owner's references (2026-12-11):
+- **House: their photo 1**, a modern tropical villa. G+1, crisp white flat-roofed boxes, and a tall white fin wall on
+  the left that rises above the roof. Next to it, tall vertical teak louvres running up both floors. Upstairs: a
+  recessed balcony with glass railing and a sandstone back wall, and on the right a cantilevered white box frame around
+  a deep terrace. A continuous white slab band between the floors, large black-frame glass, a raised porch reached by
+  wide stone-and-teak steps, a low grey-stone-clad front wall, planters, and palms on both sides.
+- **Entrance: from their photo 2.** A tall arched opening in a plain white wall, with **double teak doors** and an
+  arched glass fanlight above. Clean and modern: no tiles, no ornament.
+*(My call: one small Indian welcome touch, a rangoli and a brass diya at the threshold.)*
 
 ## Behind the door (owner: "both")
 
