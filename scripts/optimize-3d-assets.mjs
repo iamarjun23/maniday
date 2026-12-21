@@ -1,20 +1,14 @@
 // Builds the web copies of the 3D assets into public/models from the raw sources in 3d-studio/.
-//   3d-studio/house.glb  -> public/models/house.glb   (embedded textures resized to 1024 px and re-encoded as WebP)
-//   3d-studio/tex/*.jpg  -> public/models/textures/*.webp (only the maps the scenes load; diffuse 1024 px, others 512 px)
-// Geometry is left alone: it is already Draco-compressed, and the hero script cuts the door out of the
-// ground-floor mesh by vertex position, which re-quantising would break.
-// Run after re-exporting the model from 3d-studio/house.py:  npm run assets:3d
+//   3d-studio/floorplan.glb -> public/models/floorplan.glb, with its lightmaps and still as WebP
+// Run after re-exporting the model from 3d-studio/floorplan.py:  npm run assets:3d
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, statSync, existsSync, rmSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 
-const SRC = '3d-studio', OUT = 'public/models', TEX_OUT = join(OUT, 'textures');
-// the materials index.html's scenes load at runtime: story house (plaster, woods, stone) and hero street (grass, asphalt)
-const RUNTIME_TEXTURES = ['white_plaster_rough_01', 'fine_grained_wood', 'dark_wood', 'aerial_grass_rock', 'clean_asphalt', 'leafy_grass', 'concrete_wall_008', 'concrete_tiles'];   // stacked_stone_wall: 2k set below
-const MAPS = { diffuse: 1024, nor_gl: 512, rough: 512 };
+const SRC = '3d-studio', OUT = 'public/models';
 
-mkdirSync(TEX_OUT, { recursive: true });
+mkdirSync(OUT, { recursive: true });
 const kb = f => (statSync(f).size / 1024).toFixed(0) + ' KB';
 const cli = (...args) => execFileSync(process.execPath, ['node_modules/@gltf-transform/cli/bin/cli.js', ...args], { stdio: 'inherit' });
 
@@ -49,8 +43,8 @@ const cli = (...args) => execFileSync(process.execPath, ['node_modules/@gltf-tra
   if (process.argv[2] === 'floorplan') process.exit(0);
 }
 
-// house.glb (3d-studio/house.py) and apartments.glb (3d-studio/apartments.py); a model not exported yet is skipped
-for (const name of ['house', 'apartments']) {
+// apartments.glb (3d-studio/apartments.py); a model not exported yet is skipped
+for (const name of ['apartments']) {
   const src = join(SRC, `${name}.glb`);
   if (!existsSync(src)) { console.warn('missing', src); continue; }
   const tmp = join(OUT, `${name}.tmp.glb`), tmp2 = join(OUT, `${name}.tmp2.glb`);
@@ -60,14 +54,6 @@ for (const name of ['house', 'apartments']) {
   cli('draco', tmp2, join(OUT, `${name}.glb`));
   for (const f of [tmp, tmp2]) rmSync(f);
   console.log(`${name}.glb`, kb(src), '->', kb(join(OUT, `${name}.glb`)));
-}
-
-for (const name of RUNTIME_TEXTURES) for (const [map, size] of Object.entries(MAPS)) {
-  const from = join(SRC, 'tex', `${name}_${map}.jpg`), to = join(TEX_OUT, `${name}_${map}.webp`);
-  if (!existsSync(from)) { console.warn('missing', from); continue; }
-  // normal and roughness maps are data, not colour: keep them lossless-ish so lighting doesn't band
-  await sharp(from).resize(size, size, { fit: 'inside' }).webp({ quality: map === 'diffuse' ? 80 : 90 }).toFile(to);
-  console.log(to, kb(from), '->', kb(to));
 }
 
 // Daylight for the hero (Poly Haven CC0, 3d-studio/env): the 1k HDR lights the scene and makes reflections.
@@ -100,15 +86,4 @@ for (const name of ['sofa_02', 'mid_century_lounge_chair', 'modern_coffee_table_
   cli('draco', tmp, to);
   rmSync(tmp);
   console.log(to, kb(to));
-}
-
-// 2k scans (3d-studio/tex2k) for the hero's finish: painted exterior render,
-// smooth interior paint, sharper stone. The finish surfaces seen in close-up keep 2048 px colour.
-const TEX2K = { painted_plaster_wall: 2048, stacked_stone_wall: 2048, white_plaster_02: 1024 };
-for (const [name, size] of Object.entries(TEX2K)) for (const map of Object.keys(MAPS)) {
-  const from = join(SRC, 'tex2k', `${name}_${map}.jpg`), to = join(TEX_OUT, `${name}_${map}.webp`);
-  if (!existsSync(from)) { console.warn('missing', from); continue; }
-  const px = map === 'diffuse' ? size : Math.min(size, 1024);
-  await sharp(from).resize(px, px, { fit: 'inside' }).webp({ quality: map === 'diffuse' ? 80 : 90 }).toFile(to);
-  console.log(to, kb(from), '->', kb(to));
 }

@@ -35,7 +35,7 @@ npm run dev            # http://localhost:4321  (content from content/site-conte
 | `content/site-content.json` | The content as of the last publish (or the seed before the first one) |
 | `functions/` | `submitEnquiry` and `publishSite` |
 | `scripts/` | Seed/export Firestore, grant admin, optimise 3D assets, report publish status |
-| `3d-studio/house.py` | Blender script for the 3D house; raw textures in `3d-studio/tex/` (not committed) |
+| `3d-studio/floorplan.py` | Blender script for the floor plan (local only, not committed) |
 
 ## 2. Firebase project (once, in the client's Google account)
 
@@ -151,7 +151,6 @@ Kannada by the developer and need a native speaker's check.
 - **New editor:** Authentication → Add user, then `npm run admin:grant -- their@email`. Remove with `--remove`.
 - **Undo a bad publish:** every publish commits `content/site-content.json`. Restore an older one with
   `git show <commit>:content/site-content.json > old.json`, then `npm run content:seed -- old.json`, then Publish.
-- **3D model:** run `3d-studio/house.py` in Blender to export `3d-studio/house.glb`, then `npm run assets:3d`.
 - **Floor plan ("How we work"):** edit `src/features/home/floorplan/floorplan.json`, run `blender -b -P 3d-studio/floorplan.py -- 3d-studio/floorplan.glb 3d-studio/_tex`, then `npm run assets:3d -- floorplan`.
 
 ## 9. Before launch: placeholders to confirm with the client
