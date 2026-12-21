@@ -1,0 +1,54 @@
+/* HEADER =============================================================== */
+
+.top{
+  position:absolute;z-index:50;top:var(--gut);left:var(--gut);right:var(--gut);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  --pad-x:clamp(14px,calc(2*var(--vw)),26px);
+  padding:14px var(--pad-x);border-radius:var(--r);border-bottom:1px solid transparent;
+  transition:background-color var(--t) var(--ease),border-color var(--t) var(--ease),padding var(--t) var(--ease),
+    top var(--t) var(--ease),left var(--t) var(--ease),right var(--t) var(--ease),border-radius var(--t) var(--ease);
+}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:1.28rem;letter-spacing:-.03em;color:var(--ink)}
+/* original Manidhay badge, recoloured to the theme via mask; its own wordmark replaces the text (kept for screen readers) */
+.brand{font-size:0}
+.brand svg{width:76px;height:76px;margin:-10px 0;background:var(--accent-3);
+  -webkit-mask:url(/images/logo.png) center/contain no-repeat;mask:url(/images/logo.png) center/contain no-repeat}
+/* home header sits on the always-dark hero, so the badge uses the bright gold in both themes */
+body:has(.hero-panel) .top .brand svg{background:var(--hl)}
+
+.pill-nav{display:flex;gap:2px;padding:5px;background:var(--panel-dark);border-radius:var(--r-pill);box-shadow:var(--sh-1)}
+:root[data-theme="dark"] .pill-nav{background:#201E1C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pill-nav{background:#201E1C}}
+.pill-nav a{position:relative;color:#E6DFD5;text-decoration:none;font-size:.92rem;font-weight:500;padding:9px 19px;border-radius:var(--r-pill);transition:background-color var(--t) var(--ease),color var(--t)}
+.pill-nav a:hover{color:#FFF8F0;background:rgba(255,255,255,.07)}
+.pill-nav a[aria-current="page"]{background:#F7F3ED;color:#2A2622}
+
+.top-r{display:flex;align-items:center;gap:10px}
+.pill{display:flex;align-items:center;gap:8px;background:var(--surface);border-radius:var(--r-pill);box-shadow:var(--sh-1);font-size:.9rem;font-weight:500;border:1px solid var(--line)}
+.duo{padding:5px 5px 5px 16px;gap:12px}
+.duo>a:first-child{display:flex;align-items:center;gap:7px;text-decoration:none;color:var(--ink)}
+.duo>a:first-child:hover{color:var(--accent-ink)}
+.duo .btn{min-height:40px;padding:8px 20px;font-size:.9rem}
+.theme{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:var(--sh-1);transition:transform var(--t) var(--ease),color var(--t)}
+.theme:hover{transform:rotate(-18deg);color:var(--accent-ink)}
+.theme .moon{display:none}
+:root[data-theme="dark"] .theme .sun{display:none}
+:root[data-theme="dark"] .theme .moon{display:block}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme]) .theme .sun{display:none}
+  :root:not([data-theme]) .theme .moon{display:block}
+}
+
+.menu-btn{display:none;align-items:center;gap:8px;height:46px;padding:0 20px;border:0;border-radius:var(--r-pill);background:var(--panel-dark);color:#F4EEE6;font-weight:600;font-size:.95rem}
+.drawer{display:none}
+@media (max-width:1023px){
+  .pill-nav,.duo{display:none}
+  .menu-btn{display:inline-flex}
+  .drawer{position:fixed;inset:0;z-index:60;background:var(--bg);padding:104px 24px 32px;flex-direction:column;overflow:auto}
+  .drawer.open{display:flex;animation:drawer-in .45s var(--ease)}
+  .drawer a{font-size:2rem;font-weight:500;letter-spacing:-.03em;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+  .drawer a[aria-current="page"]{color:var(--accent-ink)}
+  .drawer .btn{margin-top:28px;font-size:1.05rem;border:0;align-self:flex-start;letter-spacing:0;color:var(--on-accent)}
+  .drawer .close{position:absolute;top:30px;right:24px}
+}
+@keyframes drawer-in{from{opacity:0;transform:translateY(-10px)}}

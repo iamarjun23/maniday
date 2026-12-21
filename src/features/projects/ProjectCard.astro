@@ -1,0 +1,31 @@
+---
+// A project photo with its tag (Building / Compound wall / Under construction) and caption.
+// data-type feeds the filter on the projects page.
+// feature: the projects page's card (src/shared/styles/material-cards.css): a tall photo with a swatch tag pinned on it (the kind of
+// work and its status), and a frosted panel overlapping its foot with the place and the name, on a strip of stone.
+// The home page keeps the photo card (no feature).
+import Photo from '../../shared/components/Photo.astro';
+import type { Project, PageDoc } from '../../shared/lib/types';
+import { tr, ui, type Locale } from '../../shared/lib/i18n';
+
+interface Props { project: Project; tags: PageDoc['tags']; locale: Locale; layout?: 'normal' | 'wide' | 'big'; feature?: boolean }
+const { project: p, tags, locale, layout = p.layout, feature = false } = Astro.props;
+const t = ui(locale);
+const types = [p.type, p.ongoing && 'ongoing'].filter(Boolean).join(' ');
+const sizes = layout === 'normal' ? '(max-width: 560px) 100vw, (max-width: 1000px) 50vw, 25vw' : '(max-width: 560px) 100vw, 50vw';
+---
+{feature ? (
+  <figure class:list={['proj mix m-stone', layout !== 'normal' && layout]} data-type={types}>
+    <div class="mx-photo">
+      <Photo photo={p.photo} locale={locale} sizes={sizes} />
+      <span class:list={['mx-tag', p.ongoing && 'live']}><small>{tr(tags[p.type], locale)}</small><b>{p.ongoing ? tr(tags.ongoing, locale) : t('tbComplete')}</b></span>
+    </div>
+    <figcaption class="mx-panel"><span class="mx-k">{tr(p.place, locale)}</span><b>{tr(p.name, locale)}</b></figcaption>
+  </figure>
+) : (
+  <figure class:list={['proj', layout !== 'normal' && layout]} data-type={types}>
+    <Photo photo={p.photo} locale={locale} sizes={sizes} />
+    <span class:list={['tagc glass', p.ongoing && 'live']}>{tr(p.ongoing ? tags.ongoing : tags[p.type], locale)}</span>
+    <figcaption class="glass"><b>{tr(p.name, locale)}</b><span>{tr(p.place, locale)}</span></figcaption>
+  </figure>
+)}

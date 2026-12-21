@@ -3,7 +3,7 @@
 //   npm run content:export -- backup.json     -> any other file
 import { writeFileSync } from 'node:fs';
 import { admin } from './firebase-admin.mjs';
-import { readContent, stripMeta } from '../src/lib/content-store.mjs';
+import { readContent, stripMeta } from '../src/shared/lib/content-store.mjs';
 
 const file = process.argv[2] ?? 'content/site-content.json';
 const { db } = admin();

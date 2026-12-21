@@ -1,12 +1,12 @@
 ---
 // Services: intro, the stacked service cards, the six-step process and a closing band.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import RichText from '../../components/RichText.astro';
-import SectionHead from '../../components/SectionHead.astro';
-import ServiceCard from '../../components/ServiceCard.astro';
-import CtaBand from '../../components/CtaBand.astro';
-import { getContent, shown } from '../../lib/content';
-import { localePaths, tr, type Locale } from '../../lib/i18n';
+import RichText from '../../shared/components/RichText.astro';
+import SectionHead from '../../shared/components/SectionHead.astro';
+import ServiceCard from '../../features/services/ServiceCard.astro';
+import CtaBand from '../../shared/components/CtaBand.astro';
+import { getContent, shown } from '../../shared/lib/content';
+import { localePaths, tr, type Locale } from '../../shared/lib/i18n';
 
 export async function getStaticPaths() {
   const c = await getContent();

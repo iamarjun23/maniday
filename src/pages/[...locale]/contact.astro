@@ -1,10 +1,10 @@
 ---
 // Contact: details, a click-to-load map, and the call-back form (posted to the submitEnquiry Cloud Function).
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
-import Icon from '../../components/Icon.astro';
-import { getContent } from '../../lib/content';
-import { localePaths, tr, ui, type Locale } from '../../lib/i18n';
+import PageHero from '../../shared/components/PageHero.astro';
+import Icon from '../../shared/components/Icon.astro';
+import { getContent } from '../../shared/lib/content';
+import { localePaths, tr, ui, type Locale } from '../../shared/lib/i18n';
 
 export async function getStaticPaths() {
   const c = await getContent();
@@ -74,7 +74,7 @@ const appCheckKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY ?? '';
 </BaseLayout>
 
 <script>
-  import { initContactForm, initMap } from '../../scripts/contact-form';
+  import { initContactForm, initMap } from '../../features/contact/contact-form';
   initContactForm();
   initMap();
 </script>

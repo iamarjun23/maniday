@@ -1,4 +1,4 @@
-// Static site. Content comes from Firestore at build time (src/lib/content.ts),
+// Static site. Content comes from Firestore at build time (src/shared/lib/content.ts),
 // so every Publish in the admin is a fresh build and deploy.
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';

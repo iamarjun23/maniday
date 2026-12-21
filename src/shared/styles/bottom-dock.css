@@ -1,0 +1,33 @@
+/* BOTTOM DOCK ========================================================= */
+/* Appears once the hero has scrolled away. Warm light sweeps across it as you
+   read down the page; the current page's tab is highlighted. Built by main.js. */
+
+.dock{
+  position:fixed;z-index:55;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  display:flex;align-items:center;gap:6px;padding:6px;max-width:calc(100% - 24px);
+  border-radius:var(--r-pill);background:var(--dock-bg);box-shadow:var(--sh-3);isolation:isolate;
+  transform:translate(-50%,calc(100% + 40px));opacity:0;pointer-events:none;
+  transition:transform .55s var(--ease),opacity .4s var(--ease);
+}
+.dock.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.dock::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(90deg,
+    color-mix(in srgb,var(--hl) 34%,var(--dock-bg)) 0%,
+    color-mix(in srgb,var(--hl) 14%,var(--dock-bg)) calc(var(--p,0) * 100%),
+    var(--dock-bg) calc(var(--p,0) * 100% + 12%))}
+.dock-logo{--ink:var(--on-panel);--bg:var(--dock-bg);width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%}
+.dock-logo svg{width:40px;height:40px;background:var(--hl);
+  -webkit-mask:url(/images/logo.png) center/contain no-repeat;mask:url(/images/logo.png) center/contain no-repeat}
+.dock .tab{color:var(--on-panel);opacity:.82;font-size:.88rem;font-weight:500;padding:10px 16px;border-radius:var(--r-pill);white-space:nowrap;text-decoration:none;
+  transition:background-color var(--t) var(--ease),color var(--t),opacity var(--t)}
+.dock .tab:hover{opacity:1;background:rgba(255,255,255,.07)}
+.dock .tab[aria-current="page"]{background:#F7F3ED;color:#2A2622;opacity:1}
+.dock .call,.dock .dmenu{height:42px;flex:none;border:0;border-radius:var(--r-pill);background:rgba(255,255,255,.1);color:var(--on-panel);text-decoration:none;transition:background-color var(--t)}
+.dock .call{width:42px;display:grid;place-items:center}
+.dock .call:hover,.dock .dmenu:hover{background:rgba(255,255,255,.18)}
+.dock .dmenu{display:none;align-items:center;padding:0 16px;font-weight:600;font-size:.88rem}
+.dock .btn{min-height:42px;padding:8px 20px;font-size:.9rem}
+@media (max-width:1023px){.dock .dmenu{display:inline-flex}}
+@media (max-width:720px){.dock .tab:not([aria-current]){display:none}}
+@media (max-width:400px){.dock .tab{display:none}}
+@media print{.dock{display:none!important}}

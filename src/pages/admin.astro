@@ -1,7 +1,7 @@
 ---
 // The site editor at /admin (Firebase Hosting rewrites /admin/** here). Client-rendered and never linked from the
 // public pages, so it adds nothing to what visitors download. Excluded from the sitemap and from search engines.
-import '../admin/admin.css';
+import '../features/admin/admin.css';
 ---
 <!doctype html>
 <html lang="en">
@@ -15,7 +15,7 @@ import '../admin/admin.css';
 <body>
 <div id="app"><p class="loading">Loading the editor…</p></div>
 <script>
-  import '../admin/main.ts';
+  import '../features/admin/main.ts';
 </script>
 </body>
 </html>

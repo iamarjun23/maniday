@@ -1,0 +1,22 @@
+/* TYPOGRAPHY ========================================================== */
+
+h1,h2,h3,h4{margin:0;font-family:var(--f-display);font-optical-sizing:auto;font-weight:400;line-height:1.06;letter-spacing:-.02em;text-wrap:balance;color:var(--ink);overflow-wrap:break-word}
+h1{font-size:var(--fs-h1);line-height:.98;letter-spacing:-.025em}
+h2{font-size:var(--fs-h2)}
+h3{font-size:var(--fs-h3);font-weight:500;letter-spacing:-.01em;line-height:1.15}
+h4{font-size:var(--fs-h4);font-weight:500;letter-spacing:-.005em;line-height:1.25}
+p{margin:0;text-wrap:pretty}
+em{font-style:italic;font-weight:inherit}
+:is(h1,h2,h3,h4,blockquote) em{font-weight:300;color:var(--accent-ink)}
+a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+strong,b{font-weight:600}
+.lead{font-size:var(--fs-lg);color:var(--muted);max-width:var(--measure);line-height:1.65}
+.muted{color:var(--muted)}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:var(--fs-xs);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.eyebrow::before{content:"";width:18px;height:1.5px;background:currentColor;opacity:.6;border-radius:2px}
+.eyebrow.plain::before{display:none}
+.link{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--accent-ink);text-decoration:none}
+.link .i{transition:transform var(--t) var(--ease)}
+.link:hover .i{transform:translateX(4px)}
+.prose p+p{margin-top:1em}
+.prose{max-width:var(--measure);color:var(--ink-2)}

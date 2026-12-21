@@ -10,7 +10,7 @@ A static marketing site for a construction and academy business in Karnataka. Pa
 | 3D and motion | three.js 0.160 (home hero, floor-plan "How we work" story), scroll-scrubbed hero film frames |
 | Fonts | Fontsource: Young Serif, Onest, Noto Sans/Serif Kannada (self-hosted) |
 | Content | Firestore (live) with `content/site-content.json` as the snapshot used for local builds |
-| Editor | `src/admin/`, a small Firebase Auth + Firestore + Storage app served at `/admin` |
+| Editor | `src/features/admin/`, a small Firebase Auth + Firestore + Storage app served at `/admin` |
 | Backend | Firebase Cloud Functions (`functions/`, Node, region `asia-south1`): `submitEnquiry`, `publishSite` |
 | Hosting and CI | Firebase Hosting, GitHub Actions (`.github/workflows/publish-site.yml`) |
 | Tests | Node's built-in test runner (`tests/`, `functions/test/`) |
@@ -42,11 +42,11 @@ Editor ── /admin (Firebase Auth) ── saves to Firestore / Storage
 Visitor ── Firebase Hosting (static HTML) ── /api/enquiry ── submitEnquiry function ── Firestore + email
 ```
 
-1. **Content.** Every page and list (projects, services, team, academy courses) is a document in Firestore. `src/lib/content.ts` loads it at build time, from Firestore in CI or from `content/site-content.json` locally. Each item can be hidden; Kannada text sits beside English and is shown at `/kn` when switched on.
+1. **Content.** Every page and list (projects, services, team, academy courses) is a document in Firestore. `src/shared/lib/content.ts` loads it at build time, from Firestore in CI or from `content/site-content.json` locally. Each item can be hidden; Kannada text sits beside English and is shown at `/kn` when switched on.
 2. **Pages.** `src/pages/[...locale]/` holds the six pages (home, about, services, projects, academy, contact). The `[...locale]` segment produces English at `/` and Kannada at `/kn/...`. `src/layouts/BaseLayout.astro` adds the header, footer, SEO tags and the sitemap entry.
-3. **Components.** `src/components/` has shared cards and sections. `home/` holds the hero and the build story, `academy/` the course cards.
-4. **Styles.** `src/styles/` is one stylesheet split into numbered files that load in cascade order. Colour tokens live in `01-tokens.css`: espresso and gold in light mode, deep black and gold in dark mode.
-5. **Browser code.** `src/scripts/site.ts` runs on every page. `home-scenes.js` and `floorplan-scene.js` drive the three.js scenes, `hero-film.js` and `hero-seq.js` scrub the hero frames with scroll, and `build-story.js` runs the "How we work" floor-plan story. `contact-form.ts` posts enquiries.
+3. **Features.** `src/features/` has one folder per part of the site (`home`, `about`, `services`, `projects`, `academy`, `contact`, `admin`) with its components, browser code and data together. Anything used across pages is in `src/shared/`.
+4. **Styles.** `src/shared/styles/global.css` imports every stylesheet; its import order is the cascade, so keep it. Colour tokens live in `tokens.css`: espresso and gold in light mode, deep black and gold in dark mode.
+5. **Browser code.** `src/shared/scripts/site.ts` runs on every page. In `src/features/home/`, `hero-scroll.js` scrubs the hero frames with scroll, `build-story.js` runs the "How we work" story and `floorplan/` holds its three.js scene. `src/features/contact/contact-form.ts` posts enquiries. `src/features/home/unused/` holds the earlier house scene and hero film; no page loads them.
 6. **3D assets.** The scenes load optimised files from `public/models/` (meshopt/Draco geometry, WebP textures) and `public/draco/`. Hero frames are in `public/hero/`. `npm run assets:3d` rebuilds the web copies from the raw sources (see below).
 7. **Enquiries.** The contact form posts to `/api/enquiry`, which Hosting rewrites to the `submitEnquiry` function. It validates the input, stores it in Firestore and emails the team. `functions/.env.example` lists the mail settings.
 8. **Publish.** `publishSite` checks the caller is an admin, then triggers the GitHub workflow. The workflow builds from Firestore, deploys to Hosting, and commits a fresh `content/site-content.json`. `scripts/report-publish.mjs` writes the build status back so the admin shows progress.
@@ -60,9 +60,9 @@ The repo holds three separate things. Only the first is built and deployed.
 
 | Path | What it is |
 |---|---|
-| `src/pages`, `src/components`, `src/layouts` | Pages and UI |
-| `src/styles`, `src/scripts`, `src/lib`, `src/data` | CSS, browser code, content and i18n helpers, floor-plan and hero-film data |
-| `src/admin` | The site editor |
+| `src/pages`, `src/layouts` | Routes and the page shell |
+| `src/features` | One folder per part of the site, including the editor (`admin`) |
+| `src/shared` | Shared components, styles, browser code, content and i18n helpers |
 | `public/` | Files copied to the site as they are: optimised 3D (`public/models`), hero frames (`public/hero`), images, favicon |
 | `content/site-content.json` | Content snapshot from the last publish |
 | `functions/` | Cloud Functions (contact form, publish) and their tests |

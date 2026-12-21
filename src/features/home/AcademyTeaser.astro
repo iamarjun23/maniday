@@ -1,0 +1,28 @@
+---
+// Academy card on the home page. Flagship name, duration and price come from the Academy page;
+// the course count is the number of visible courses. A blank price hides the price line.
+import RichText from '../../shared/components/RichText.astro';
+import Icon from '../../shared/components/Icon.astro';
+import type { PageDoc } from '../../shared/lib/types';
+import { tr, href, plainText, type Locale } from '../../shared/lib/i18n';
+
+interface Props { block: PageDoc['academy']; flagship: PageDoc['flagship']; courseCount: number; locale: Locale }
+const { block: b, flagship: f, courseCount, locale } = Astro.props;
+const price = tr(f.price, locale);
+---
+<div class="flag" data-r="scale">
+  <div class="flag-l">
+    <p class="eyebrow">{tr(b.eyebrow, locale)}</p>
+    <RichText as="h3" text={b.heading} locale={locale} />
+    <p>{tr(b.intro, locale)}</p>
+    <ul class="ticks" data-stagger="left">{b.ticks.map((tick: any) => <li><Icon name="ok" />{tr(tick, locale)}</li>)}</ul>
+  </div>
+  <div class="flag-r">
+    <dl>
+      {f.visible !== false && <><dt>{tr(b.flagshipLabel, locale)}</dt><dd>{plainText(tr(f.title, locale))}</dd><dt>{tr(b.durationLabel, locale)}</dt><dd>{tr(f.duration, locale)}</dd></>}
+      <dt>{tr(b.coursesLabel, locale)}</dt><dd>{tr(b.coursesValue, locale).replace('{count}', String(courseCount))}</dd>
+    </dl>
+    {f.visible !== false && price && <p class="fee">{price}<small>{tr(f.homePriceNote, locale)}</small></p>}
+    <div class="ctas"><a class="btn btn-or" href={href('/academy', locale)}>{tr(b.buttonLabel, locale)}</a></div>
+  </div>
+</div>

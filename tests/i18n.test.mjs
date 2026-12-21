@@ -1,7 +1,7 @@
 // npm test  (Node 23.6+ runs the TypeScript module directly)
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { tr, href, switchLocale, accent, plainText, localePaths } from '../src/lib/i18n.ts';
+import { tr, href, switchLocale, accent, plainText, localePaths } from '../src/shared/lib/i18n.ts';
 
 test('Kannada falls back to English when blank', () => {
   assert.equal(tr({ en: 'Home', kn: 'ಮುಖಪುಟ' }, 'kn'), 'ಮುಖಪುಟ');

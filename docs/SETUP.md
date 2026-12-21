@@ -27,11 +27,11 @@ npm run dev            # http://localhost:4321  (content from content/site-conte
 | Where | What |
 |---|---|
 | `src/pages/[...locale]/` | The six pages. English at `/`, Kannada at `/kn` when switched on |
-| `src/components/` | Header, footer, cards and sections shared by the pages |
-| `src/styles/` | The stylesheet, split into numbered files in cascade order |
-| `src/scripts/` | Browser code: `site.ts` (every page), `home-scenes.js` (3D), `build-story.js`, `contact-form.ts` |
-| `src/lib/` | Content loading, Kannada/English helpers, image handling, icons |
-| `src/admin/` | The site editor |
+| `src/features/` | One folder per part of the site: `home`, `about`, `services`, `projects`, `academy`, `contact`, and `admin` (the site editor) |
+| `src/shared/components/` | Header, footer and sections shared by the pages |
+| `src/shared/styles/` | The stylesheets; the import order in `global.css` is the cascade |
+| `src/shared/scripts/` | Browser code for every page (`site.ts`) and device checks (`device.js`) |
+| `src/shared/lib/` | Content loading, Kannada/English helpers, image handling, icons |
 | `content/site-content.json` | The content as of the last publish (or the seed before the first one) |
 | `functions/` | `submitEnquiry` and `publishSite` |
 | `scripts/` | Seed/export Firestore, grant admin, optimise 3D assets, report publish status |
@@ -134,7 +134,7 @@ create a reCAPTCHA v3 key for `www.manidhay.com`, register it in Firebase → Ap
 
 Every text field in the admin has a Kannada box; a blank one shows the English text. When the translations are in:
 **Site settings → Languages → Publish the Kannada pages**, then Publish. That adds `/kn/...` pages, a language switch in
-the header and `hreflang` links. The few interface words in `src/lib/i18n.ts` (Menu, Call us, Next…) were drafted in
+the header and `hreflang` links. The few interface words in `src/shared/lib/i18n.ts` (Menu, Call us, Next…) were drafted in
 Kannada by the developer and need a native speaker's check.
 
 ## 7. Going live on www.manidhay.com
@@ -152,7 +152,7 @@ Kannada by the developer and need a native speaker's check.
 - **Undo a bad publish:** every publish commits `content/site-content.json`. Restore an older one with
   `git show <commit>:content/site-content.json > old.json`, then `npm run content:seed -- old.json`, then Publish.
 - **3D model:** run `3d-studio/house.py` in Blender to export `3d-studio/house.glb`, then `npm run assets:3d`.
-- **Floor plan ("How we work"):** edit `src/data/floorplan.json`, run `blender -b -P 3d-studio/floorplan.py -- 3d-studio/floorplan.glb 3d-studio/_tex`, then `npm run assets:3d -- floorplan`.
+- **Floor plan ("How we work"):** edit `src/features/home/floorplan/floorplan.json`, run `blender -b -P 3d-studio/floorplan.py -- 3d-studio/floorplan.glb 3d-studio/_tex`, then `npm run assets:3d -- floorplan`.
 
 ## 9. Before launch: placeholders to confirm with the client
 

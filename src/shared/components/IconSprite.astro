@@ -1,0 +1,7 @@
+---
+// The site's line icons, written once per page as an SVG sprite. Use with <Icon name="ph" /> or <use href="#i-ph"/>.
+// Icons are defined in src/shared/lib/icons.ts.
+import { ICONS } from '../lib/icons';
+const symbols = Object.entries(ICONS).map(([k, v]) => `<symbol id="i-${k}" viewBox="0 0 24 24">${v}</symbol>`).join('');
+---
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><Fragment set:html={symbols} /><symbol id="logo" viewBox="0 0 34 34"></symbol></svg>

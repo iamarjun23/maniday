@@ -1,0 +1,37 @@
+/* =========================================================================
+   Manidhay: shared styles, imported once by BaseLayout.astro.
+   Calm, warm and easy on the eyes: no pure black or pure white, soft
+   shadows instead of hard borders, generous line height, slow easing.
+   Light theme: espresso and gold. Dark theme: charcoal and copper.
+
+   The import order below is the cascade: keep it, and add new files where their rules should win.
+   Feature styles live with their feature in src/features/.
+   ========================================================================= */
+
+@import '@fontsource/young-serif/index.css';
+@import '@fontsource-variable/onest/index.css';
+/* Kannada glyphs: each face is split by unicode-range, so English pages never download these files */
+@import '@fontsource-variable/noto-sans-kannada/index.css';
+@import '@fontsource-variable/noto-serif-kannada/index.css';
+
+@import './tokens.css';
+@import './base.css';
+@import './typography.css';
+@import './layout.css';
+@import './motion.css';
+@import './components.css';
+@import './header.css';
+@import './page-hero.css';
+@import '../../features/home/home-hero.css';
+@import './sections.css';
+@import './forms.css';
+@import './cta-and-footer.css';
+@import './scrollbar-and-print.css';
+@import './reveal-and-build-story.css';
+@import './bottom-dock.css';
+@import './section-snapping.css';
+@import '../../features/about/about.css';
+@import './type-system.css';
+@import './responsive-scale.css';
+@import './language-announcement-map.css';
+@import './material-cards.css';

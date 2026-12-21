@@ -1,16 +1,16 @@
 ---
 // Home: the villa film hero, why one team, the build story, services, featured projects, academy teaser and closing call to action.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import HomeHero from '../../components/home/HomeHero.astro';
-import PhonePair from '../../components/home/PhonePair.astro';
-import BuildStory from '../../components/home/BuildStory.astro';
-import ServicesBento from '../../components/home/ServicesBento.astro';
-import AcademyTeaser from '../../components/home/AcademyTeaser.astro';
-import SectionHead from '../../components/SectionHead.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-import CtaBand from '../../components/CtaBand.astro';
-import { getContent, shown } from '../../lib/content';
-import { localePaths, type Locale } from '../../lib/i18n';
+import HomeHero from '../../features/home/HomeHero.astro';
+import PhonePair from '../../features/home/PhonePair.astro';
+import BuildStory from '../../features/home/BuildStory.astro';
+import ServicesBento from '../../features/home/ServicesBento.astro';
+import AcademyTeaser from '../../features/home/AcademyTeaser.astro';
+import SectionHead from '../../shared/components/SectionHead.astro';
+import ProjectCard from '../../features/projects/ProjectCard.astro';
+import CtaBand from '../../shared/components/CtaBand.astro';
+import { getContent, shown } from '../../shared/lib/content';
+import { localePaths, type Locale } from '../../shared/lib/i18n';
 
 export async function getStaticPaths() {
   const c = await getContent();
@@ -47,7 +47,7 @@ const featured = shown(content.projects).filter(p => p.home.featured).sort((a, b
 </BaseLayout>
 
 <script>
-  import { initBuildStory } from '../../scripts/build-story.js';
+  import { initBuildStory } from '../../features/home/build-story.js';
 
   const story = initBuildStory();
 
@@ -58,14 +58,14 @@ const featured = shown(content.projects).filter(p => p.home.featured).sort((a, b
     && (nav.deviceMemory ?? 8) >= 4
     && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // The floor plan (src/scripts/floorplan-scene.js, about 4 MB with its lightmaps) loads when the story is about one
+  // The floor plan (src/features/home/floorplan/floorplan-scene.js, about 4 MB with its lightmaps) loads when the story is about one
   // screen away; until then, and if it can't load, the frame shows its still image.
   const canvas = document.getElementById('build'), grid = document.getElementById('storyGrid');
   if (capable && canvas instanceof HTMLCanvasElement && grid) {
     const io = new IntersectionObserver(entries => {
       if (!entries.some(e => e.isIntersecting)) return;
       io.disconnect();
-      import('../../scripts/floorplan-scene.js').then(m => story.attachScene(m.makeFloorplanScene(canvas)));
+      import('../../features/home/floorplan/floorplan-scene.js').then(m => story.attachScene(m.makeFloorplanScene(canvas)));
     }, { rootMargin: '100% 0px' });
     io.observe(grid);
   }

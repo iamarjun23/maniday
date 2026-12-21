@@ -6,7 +6,7 @@ import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { MeshoptDecoder } from 'meshoptimizer';
 
-const plan = JSON.parse(readFileSync('src/data/floorplan.json', 'utf8'));
+const plan = JSON.parse(readFileSync('src/features/home/floorplan/floorplan.json', 'utf8'));
 const FILES = ['public/models/floorplan.glb', 'public/models/floorplan-light.webp', 'public/models/floorplan-light-furnished.webp',
   'public/models/floorplan-light-furniture.webp', 'public/models/floorplan-still.webp'];
 

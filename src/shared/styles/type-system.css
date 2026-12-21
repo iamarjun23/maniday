@@ -1,0 +1,11 @@
+/* TYPE SYSTEM ======================================================== */
+/* Two voices: Young Serif for headings, big numbers and quotes; Onest
+   for everything you read or click. Serif needs less negative tracking
+   than the old sans, so these reset the tight letter-spacing set further up. */
+
+.stat b,.nums b,.steps .n,.fee,.story-num,.pa-mid .n,.promise .k,.drawer a,
+.quote blockquote,.closing blockquote,.began .pull,.courses caption,.mate .portrait,
+.began .prose p:first-child::first-letter{font-family:var(--f-display);font-weight:400;letter-spacing:-.02em}
+.page-hero .ph-word,.pk-big{font-weight:600}
+.phone h4{font-family:var(--f);font-weight:600;letter-spacing:-.02em}   /* phone mock-up stays app-like */
+.quote blockquote,.closing blockquote,.began .pull{font-style:italic;font-weight:300}

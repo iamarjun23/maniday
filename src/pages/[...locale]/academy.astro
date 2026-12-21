@@ -1,16 +1,16 @@
 ---
 // Academy: hero collage, flagship programme, short courses (filter tabs and a dialog per course), instructors,
 // how you learn, and a closing band.
-import '../../styles/pages/academy.css';
+import '../../features/academy/academy.css';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import RichText from '../../components/RichText.astro';
-import SectionHead from '../../components/SectionHead.astro';
-import TeamCard from '../../components/TeamCard.astro';
-import Photo from '../../components/Photo.astro';
-import CourseCard from '../../components/academy/CourseCard.astro';
-import CourseDialog from '../../components/academy/CourseDialog.astro';
-import { getContent, shown } from '../../lib/content';
-import { localePaths, tr, href, type Locale } from '../../lib/i18n';
+import RichText from '../../shared/components/RichText.astro';
+import SectionHead from '../../shared/components/SectionHead.astro';
+import TeamCard from '../../features/academy/TeamCard.astro';
+import Photo from '../../shared/components/Photo.astro';
+import CourseCard from '../../features/academy/CourseCard.astro';
+import CourseDialog from '../../features/academy/CourseDialog.astro';
+import { getContent, shown } from '../../shared/lib/content';
+import { localePaths, tr, href, type Locale } from '../../shared/lib/i18n';
 
 export async function getStaticPaths() {
   const c = await getContent();

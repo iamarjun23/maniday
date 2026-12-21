@@ -7,7 +7,7 @@
 import { readFileSync } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
 import { admin } from './firebase-admin.mjs';
-import { writeContent, PAGE_IDS, COLLECTION_IDS } from '../src/lib/content-store.mjs';
+import { writeContent, PAGE_IDS, COLLECTION_IDS } from '../src/shared/lib/content-store.mjs';
 
 const file = process.argv.slice(2).find(a => !a.startsWith('--')) ?? 'content/site-content.json';
 const content = JSON.parse(readFileSync(file, 'utf8'));

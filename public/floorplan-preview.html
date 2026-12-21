@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Floor plan preview</title>
-<!-- PREVIEW ONLY, not committed: scrolls the real floor plan scene (src/scripts/floorplan-scene.js) without the home page. -->
+<!-- PREVIEW ONLY, not committed: scrolls the real floor plan scene (src/features/home/floorplan/floorplan-scene.js) without the home page. -->
 <style>
   html, body { margin: 0; background: #F7F1E6; color: #2B1F14; font: 15px/1.4 system-ui, sans-serif; }
   #scroll { height: 800vh; }
@@ -23,8 +23,8 @@
 <button id="look" hidden>Look around</button>
 <div class="cap"><b id="n">01 · Site</b><span id="s">Loading the model…</span></div>
 <script type="module">
-  import { makeFloorplanScene } from '/src/scripts/floorplan-scene.js';
-  import { openWalk } from '/src/scripts/floorplan-walk.js';
+  import { makeFloorplanScene } from '/src/features/home/floorplan/floorplan-scene.js';
+  import { openWalk } from '/src/features/home/floorplan/floorplan-walk.js';
   const CARDS = ['Site', 'Design', 'Approvals', 'Finance', 'Construction', 'Handover'];
   const scene = await makeFloorplanScene(document.getElementById('build'));
   if (!scene) document.getElementById('s').textContent = 'Model did not load (see console).';

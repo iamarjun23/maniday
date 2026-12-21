@@ -28,7 +28,7 @@ const cli = (...args) => execFileSync(process.execPath, ['node_modules/@gltf-tra
     const tmp = join(OUT, 'floorplan.tmp.glb'), tmp2 = join(OUT, 'floorplan.tmp2.glb'), to = join(OUT, 'floorplan.glb');
     cli('resize', src, tmp, '--width', '1024', '--height', '1024');
     cli('webp', tmp, tmp2, '--quality', '82');
-    // the story scene draws every surface with its colour and its baked light only (src/scripts/floorplan-scene.js):
+    // the story scene draws every surface with its colour and its baked light only (src/features/home/floorplan/floorplan-scene.js):
     // normal, roughness, occlusion and glow maps are never sampled, so they don't ship
     const { NodeIO } = await import('@gltf-transform/core'), { ALL_EXTENSIONS } = await import('@gltf-transform/extensions');
     const { prune, textureCompress } = await import('@gltf-transform/functions');

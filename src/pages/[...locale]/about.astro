@@ -1,13 +1,13 @@
 ---
 // About: hero, how it began, the people (grouped), how we work, and the closing quote.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
-import SectionHead from '../../components/SectionHead.astro';
-import RichText from '../../components/RichText.astro';
-import PeopleReel from '../../components/PeopleReel.astro';
-import Icon from '../../components/Icon.astro';
-import { getContent, shown } from '../../lib/content';
-import { localePaths, tr, href, type Locale } from '../../lib/i18n';
+import PageHero from '../../shared/components/PageHero.astro';
+import SectionHead from '../../shared/components/SectionHead.astro';
+import RichText from '../../shared/components/RichText.astro';
+import PeopleReel from '../../features/about/PeopleReel.astro';
+import Icon from '../../shared/components/Icon.astro';
+import { getContent, shown } from '../../shared/lib/content';
+import { localePaths, tr, href, type Locale } from '../../shared/lib/i18n';
 
 export async function getStaticPaths() {
   const c = await getContent();

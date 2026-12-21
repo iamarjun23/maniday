@@ -1,0 +1,23 @@
+/* MOTION ============================================================== */
+
+/* reveal: content drifts up gently as it enters */
+.js [data-r]{opacity:0;transform:translateY(18px);transition:opacity var(--t-slow) var(--ease),transform var(--t-slow) var(--ease);transition-delay:var(--d,0s)}
+.js [data-r].in{opacity:1;transform:none}
+
+/* page-to-page: a soft cross-fade (Chromium; other browsers navigate normally) */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .35s var(--ease-io) both}
+::view-transition-new(root){animation:vt-in .5s var(--ease) both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-6px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(8px)}}
+.top{view-transition-name:site-header}
+
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--accent-glow)}50%{box-shadow:0 0 0 7px transparent}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .js [data-r]{opacity:1;transform:none}
+  @view-transition{navigation:none}
+}

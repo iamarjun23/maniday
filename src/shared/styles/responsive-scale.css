@@ -1,0 +1,12 @@
+/* SAME LAYOUT ON SMALLER WINDOWS ====================================== */
+/* From 1024px to 1440px wide the page keeps its 1440px desktop layout and
+   shrinks as a whole (CSS zoom) instead of reflowing. --z is the shrink factor;
+   tan(atan2(a,b)) is just a/b as a plain number. Viewport units don't follow
+   zoom, so the stylesheet uses var(--vw) / var(--vh) / var(--svh), which undo
+   it. Below 1024px the normal responsive breakpoints take over (the old 1080 and
+   1100px ones now sit at 1023px). Change both 1440s to pick another base width. */
+
+:root{--z:1;--vw:calc(1vw / var(--z));--vh:calc(1vh / var(--z));--svh:calc(1svh / var(--z))}
+@media (min-width:1024px) and (max-width:1439.98px){
+  :root{--z:tan(atan2(100vw,1440px));zoom:var(--z)}
+}

@@ -1,13 +1,13 @@
 ---
 // Every page: <head> (SEO, share tags, hreflang, structured data), header, mobile drawer, bottom dock and footer.
-import '../styles/global.css';
-import IconSprite from '../components/IconSprite.astro';
-import SiteHeader from '../components/SiteHeader.astro';
-import MobileDrawer from '../components/MobileDrawer.astro';
-import BottomDock from '../components/BottomDock.astro';
-import SiteFooter from '../components/SiteFooter.astro';
-import type { SiteContent, Seo } from '../lib/types';
-import { tr, ui, href, switchLocale, type Locale } from '../lib/i18n';
+import '../shared/styles/global.css';
+import IconSprite from '../shared/components/IconSprite.astro';
+import SiteHeader from '../shared/components/SiteHeader.astro';
+import MobileDrawer from '../shared/components/MobileDrawer.astro';
+import BottomDock from '../shared/components/BottomDock.astro';
+import SiteFooter from '../shared/components/SiteFooter.astro';
+import type { SiteContent, Seo } from '../shared/lib/types';
+import { tr, ui, href, switchLocale, type Locale } from '../shared/lib/i18n';
 
 interface Props {
   content: SiteContent;
@@ -85,7 +85,7 @@ const ann = site.announcement;
 <SiteFooter content={content} locale={locale} />
 <BottomDock content={content} locale={locale} path={path} />
 <script>
-  import '../scripts/site.ts';
+  import '../shared/scripts/site.ts';
 </script>
 <slot name="scripts" />
 </body>

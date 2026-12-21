@@ -1,0 +1,15 @@
+/* SCROLLBAR, SELECTION, PRINT ========================================= */
+
+::selection{background:var(--accent-soft);color:var(--ink)}
+html{scrollbar-color:var(--line-2) transparent;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:10px;border:3px solid var(--bg)}
+::-webkit-scrollbar-track{background:transparent}
+
+@media print{
+  .top,.drawer,#house,#apts,.model-switch,.slider,.cta-band,.map,.form{display:none!important}
+  body{background:#fff;color:#000}
+  .hero-panel,.page-hero .panel{height:auto;background:none;padding:0}
+  .card,.svc-row,.person{box-shadow:none;border:1px solid #ccc}
+  a[href^="tel"]::after,a[href^="mailto"]::after{content:" (" attr(href) ")";font-size:.8em}
+}

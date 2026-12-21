@@ -7,7 +7,7 @@
 
 | Plan said | Built instead | Why |
 |---|---|---|
-| Admin forms written per page (§6) | One form builder that reads each document's shape (`src/admin/form.ts`); `src/admin/fields.ts` only adds labels, dropdowns and limits | Every field is editable with no per-page form code, including fields added later |
+| Admin forms written per page (§6) | One form builder that reads each document's shape (`src/features/admin/form.ts`); `src/features/admin/fields.ts` only adds labels, dropdowns and limits | Every field is editable with no per-page form code, including fields added later |
 | `revisions` collection, last 20 per document (§6.2) | Each publish commits the live content to `content/site-content.json`; `npm run content:seed -- <file>` restores any of them | Full history for free in git, no extra code in the admin |
 | Media library with "used by" (§6.1) | Photo picker on each field: resized to WebP in the browser, uploaded to Storage | Nobody needs the library yet |
 | Rate-limit enquiries by IP (§9) | Honeypot, server validation, App Check when a reCAPTCHA key is set | Rate limiting needs stored state; traffic does not justify it |

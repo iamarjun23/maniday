@@ -2,9 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { cueState } from '../src/scripts/hero-film.js';
+import { cueState } from '../src/features/home/unused/hero-film.js';
 
-const { cues } = JSON.parse(readFileSync('src/data/hero-film.json', 'utf8'));
+const { cues } = JSON.parse(readFileSync('src/features/home/unused/hero-film.json', 'utf8'));
 
 test('nothing is cued at the start', () => {
   assert.deepEqual(cueState(0, cues), { doorOpen: false, welcome: false, ended: false });

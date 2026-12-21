@@ -2,9 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { phases, solidBoxes, blocked, slide, nearestFree } from '../src/scripts/floorplan-logic.js';
+import { phases, solidBoxes, blocked, slide, nearestFree } from '../src/features/home/floorplan/floorplan-logic.js';
 
-const plan = JSON.parse(readFileSync('src/data/floorplan.json', 'utf8'));
+const plan = JSON.parse(readFileSync('src/features/home/floorplan/floorplan.json', 'utf8'));
 const B = solidBoxes(plan);
 
 test('phases follow the cards', () => {

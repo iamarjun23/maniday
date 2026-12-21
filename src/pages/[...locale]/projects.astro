@@ -1,11 +1,11 @@
 ---
 // Projects: hero, type filter, the full gallery and a closing band.
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
-import CtaBand from '../../components/CtaBand.astro';
-import { getContent, shown } from '../../lib/content';
-import { localePaths, tr, type Locale } from '../../lib/i18n';
+import PageHero from '../../shared/components/PageHero.astro';
+import ProjectCard from '../../features/projects/ProjectCard.astro';
+import CtaBand from '../../shared/components/CtaBand.astro';
+import { getContent, shown } from '../../shared/lib/content';
+import { localePaths, tr, type Locale } from '../../shared/lib/i18n';
 
 export async function getStaticPaths() {
   const c = await getContent();
