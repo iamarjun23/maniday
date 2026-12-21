@@ -26,7 +26,7 @@ $$('[data-stagger]').forEach(box => [...box.children].forEach((c, i) => {
 }));
 if (!still) $$('main p, main .eyebrow, main li, main .btn, main .link, main h3, main h4, main dl, main figure, main form, main .ctas, .ftr .fg > div').forEach(el => {
   // top-of-page heroes are excluded so their text paints at once (it is what the visitor sees first)
-  if (el.closest('[data-r], [data-stagger], .hero, .page-hero, .ac-hero, .pk-intro, .story-grid, .drawer, dialog') || el.parentElement?.closest('[data-r]')) return;
+  if (el.closest('[data-r], [data-stagger], .hero, .page-hero, .ac-hero, .pk-intro, .story-grid, .pr, .drawer, dialog') || el.parentElement?.closest('[data-r]')) return;
   const siblings = [...el.parentElement!.children];
   const before = siblings.slice(0, siblings.indexOf(el)).filter(s => s.hasAttribute('data-r')).length;
   el.setAttribute('data-r', '');
@@ -83,4 +83,15 @@ if (drawer && menuBtn && menuClose) {
   menuClose.addEventListener('click', () => setMenu(false));
   drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
   addEventListener('keydown', e => { if (e.key === 'Escape' && drawer.classList.contains('open')) setMenu(false); });
+}
+
+// ---- cards (src/styles/21-cards.css) tilt gently toward the pointer: mouse and trackpad only, not with reduced motion
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll<HTMLElement>('.proj.mix, .ac-card.mix, .mate.mix').forEach(card => {
+    card.addEventListener('pointermove', e => {
+      const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      card.style.transform = `perspective(1000px) rotateY(${(x * 8).toFixed(2)}deg) rotateX(${(-y * 6).toFixed(2)}deg)`;
+    });
+    card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+  });
 }

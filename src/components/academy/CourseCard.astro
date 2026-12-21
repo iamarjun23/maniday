@@ -1,7 +1,8 @@
 ---
-// A course in the grid: photo, level and duration tags, title, one-liner, instructor, fee and the "View course" button
-// that opens its dialog. data-for lists the audiences the filter tabs match. A blank fee hides the price.
-import Icon from '../Icon.astro';
+// A course in the grid (src/styles/21-cards.css): a tall photo with a swatch tag pinned on it (level and length), and a
+// frosted panel overlapping its foot, on a strip of teak, with the instructor, the title and one-liner, the fee and the
+// "View course" button that opens its dialog. data-for lists the audiences the filter tabs match. A blank fee hides
+// the fee.
 import Photo from '../Photo.astro';
 import type { Course, TeamMember, PageDoc } from '../../lib/types';
 import { tr, type Locale } from '../../lib/i18n';
@@ -10,20 +11,20 @@ interface Props { course: Course; instructor?: TeamMember; labels: PageDoc['cour
 const { course: c, instructor, labels, index, locale } = Astro.props;
 const fee = tr(c.fee, locale);
 ---
-<article class="ac-card" data-for={c.audiences.join(' ')} data-r style={`--d:${((index % 3) * 0.08).toFixed(2)}s`}>
-  <div class="pic">
+<article class="ac-card mix m-teak" data-for={c.audiences.join(' ')} data-r style={`--d:${((index % 3) * 0.08).toFixed(2)}s`}>
+  <div class="mx-photo pic">
     <Photo photo={c.photo} locale={locale} decorative sizes="(max-width: 640px) 100vw, (max-width: 1000px) 50vw, 33vw" widths={[480, 800]} />
-    <span class="tagc glass">{tr(c.level, locale)}</span><span class="wk glass">{tr(c.duration, locale)}</span>
+    <span class="mx-tag"><small>{tr(c.level, locale)}</small><b>{tr(c.duration, locale)}</b></span>
   </div>
-  <div class="body">
+  <div class="mx-panel">
+    {instructor && (
+      <span class="mx-k who"><Photo photo={instructor.photo} locale={locale} decorative sizes="24px" widths={[48]} />{tr(labels.withLabel, locale)} {tr(instructor.name, locale)}</span>
+    )}
     <h3>{tr(c.title, locale)}</h3>
     <p>{tr(c.summary, locale)}</p>
-    {instructor && (
-      <div class="who"><Photo photo={instructor.photo} locale={locale} decorative sizes="30px" widths={[60]} /><span>{tr(labels.withLabel, locale)} <b>{tr(instructor.name, locale)}</b></span></div>
-    )}
     <div class="ft">
-      <b>{fee}</b>
-      <button type="button" class="ac-open" data-open={`dlg-${c.id}`} aria-haspopup="dialog">{tr(labels.viewLabel, locale)}<Icon name="r" /></button>
+      {fee && <b class="fee">{fee}</b>}
+      <button type="button" class="ac-open" data-open={`dlg-${c.id}`} aria-haspopup="dialog">{tr(labels.viewLabel, locale)}</button>
     </div>
   </div>
 </article>

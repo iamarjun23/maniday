@@ -63,19 +63,16 @@
         "shareDescription": { "en": "Seven building services from one team in Karnataka, and an academy for engineers and homeowners." }
       },
       "hero": {
-        "kicker": { "en": "Civil engineering · Karnataka" },
-        "headlineStart": { "en": "Your *plot.*" },
-        "headlineEnd": { "en": "Your *keys.*" },
-        "summary": { "en": "Your keys. Everything in between, handled by one team." },
-        "startCaption": { "en": "Where we start" },
-        "finishCaption": { "en": "Where we finish" },
-        "journey": { "en": "Everything in between, *one team.*" },
-        "pinLabels": [{ "en": "Design" }, { "en": "Construction" }, { "en": "Compound walls" }],
         "scrollLabel": { "en": "Scroll to see how we build" },
         "ctaKicker": { "en": "Start here" },
         "ctaLabel": { "en": "Book a site visit" },
         "ctaHref": "/contact",
-        "sceneDescription": { "en": "3D model of a modern home being built on its plot. A car drives in and parks, the front door opens and the rooms light up." }
+        "sceneDescription": { "en": "Film: a modern villa is built on its plot from bare earth to finished home, then the camera walks up the steps as its carved double doors open onto a warmly lit hall." },
+        "welcomeTitle": { "en": "Welcome to *Manidhay*", "kn": "ಮಣಿಧಯ್‌ಗೆ *ಸುಸ್ವಾಗತ*" },
+        "welcomeLine": { "en": "Your home, built by one team.", "kn": "ನಿಮ್ಮ ಮನೆ, ಒಂದೇ ತಂಡದಿಂದ ನಿರ್ಮಾಣ." },
+        "soundOn": { "en": "Sound on", "kn": "ಧ್ವನಿ ಆನ್" },
+        "soundOff": { "en": "Sound off", "kn": "ಧ್ವನಿ ಆಫ್" },
+        "replay": { "en": "Watch again", "kn": "ಮತ್ತೆ ನೋಡಿ" }
       },
       "whyOneTeam": {
         "eyebrow": { "en": "Why one team" },
@@ -108,7 +105,11 @@
         "scrollHint": { "en": "Scroll" },
         "ctaLabel": { "en": "Start your home" },
         "ctaHref": "/contact?service=complete",
-        "sceneDescription": { "en": "3D model of a home that is built step by step as you scroll" }
+        "sceneDescription": { "en": "3D floor plan of a three-bedroom home that is drawn, built and furnished as you scroll, then toured room by room" },
+        "lookLabel": { "en": "Look around" },
+        "closeLabel": { "en": "Close" },
+        "walkHelp": { "en": "Drag to look around · tap the floor to walk · arrow keys work too" },
+        "modelCredit": { "en": "Furniture 3D models: Amazon Berkeley Objects and Objaverse artists, CC BY 4.0." }
       },
       "services": {
         "eyebrow": { "en": "What we do" },

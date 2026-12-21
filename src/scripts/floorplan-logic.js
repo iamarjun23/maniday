@@ -23,3 +23,12 @@ export function slide(x, z, dx, dz, boxes) {
   if (!blocked(x, z + dz, boxes)) z += dz;
   return { x, z };
 }
+
+/** The closest point to (x, z) the walker can stand on, searching outward in 0.1 m rings (the point itself if free). */
+export function nearestFree(x, z, boxes) {
+  for (let r = 0; r <= 3; r += .1) for (let k = 0, n = Math.max(1, Math.round(r * 40)); k < n; k++) {
+    const a = 2 * Math.PI * k / n, p = { x: x + r * Math.cos(a), z: z + r * Math.sin(a) };
+    if (!blocked(p.x, p.z, boxes)) return p;
+  }
+  return { x, z };
+}

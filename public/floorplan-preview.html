@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Floor plan preview</title>
+<!-- PREVIEW ONLY, not committed: scrolls the real floor plan scene (src/scripts/floorplan-scene.js) without the home page. -->
+<style>
+  html, body { margin: 0; background: #F7F1E6; color: #2B1F14; font: 15px/1.4 system-ui, sans-serif; }
+  #scroll { height: 800vh; }
+  #stage { position: sticky; top: 0; height: 100vh; }
+  canvas { display: block; width: 100%; height: 100%; }
+  .cap { position: fixed; left: 16px; bottom: 16px; background: #fffe; padding: 10px 14px; border-radius: 10px; box-shadow: 0 4px 20px #0001; }
+  .deck { position: fixed; right: 24px; top: 50%; transform: translateY(-50%); width: min(420px, 34vw); height: 60vh; border-radius: 18px; background: #fff9; border: 1px dashed #a07a3c; display: grid; place-items: center; color: #a07a3c; }
+  @media (max-width: 900px) { .deck { display: none; } }
+  #look { position: fixed; right: 16px; bottom: 16px; padding: 12px 20px; border: 0; border-radius: 999px; background: #2B1F14; color: #F7F1E6; font: inherit; cursor: pointer; }
+  .cap b { display: block; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #a07a3c; }
+</style>
+</head>
+<body>
+<div id="scroll"><div id="stage"><canvas id="build" data-stamp="Approved"></canvas></div></div>
+<div class="deck">Process cards sit here on the real page</div>
+<button id="look" hidden>Look around</button>
+<div class="cap"><b id="n">01 · Site</b><span id="s">Loading the model…</span></div>
+<script type="module">
+  import { makeFloorplanScene } from '/src/scripts/floorplan-scene.js';
+  import { openWalk } from '/src/scripts/floorplan-walk.js';
+  const CARDS = ['Site', 'Design', 'Approvals', 'Finance', 'Construction', 'Handover'];
+  const scene = await makeFloorplanScene(document.getElementById('build'));
+  if (!scene) document.getElementById('s').textContent = 'Model did not load (see console).';
+  else {
+    // the first 80% of the scroll is the six cards, the rest is the tour, as on the real page
+    // the scene follows the scroll with a little glide, so wheel notches and trackpad flicks read as one smooth move
+    let shown = 0, raf = 0;
+    const target = () => scrollY / (document.documentElement.scrollHeight - innerHeight);
+    const glide = () => {
+      const d = target() - shown; shown += Math.abs(d) < 1e-4 ? d : d * .12;
+      draw(shown); raf = Math.abs(target() - shown) > 1e-5 ? requestAnimationFrame(glide) : 0;
+    };
+    const update = () => { if (!raf) raf = requestAnimationFrame(glide); };
+    const draw = p => {
+      const s = Math.min(6, p / .8 * 6), t = Math.max(0, (p - .8) / .2);
+      document.querySelector('.deck').style.opacity = t > 0 ? 0 : 1;   // the cards have gone by the time the tour starts
+      scene.setBuild(s); scene.setTour(t); scene.place(); scene.render();
+      const i = Math.min(5, Math.floor(s));
+      document.getElementById('n').textContent = t > 0 ? 'After the cards · Tour' : `0${i + 1} · ${CARDS[i]}`;
+      look.hidden = t < .97;
+      document.getElementById('s').textContent = `build ${s.toFixed(2)} / 6 · tour ${t.toFixed(2)}`;
+    };
+    const look = document.getElementById('look');
+    look.onclick = async () => {
+      await openWalk(scene, { from: scene.camera, close: 'Close', help: 'Drag to look around · tap the floor to walk · arrow keys work too' });
+      look.focus();
+    };
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', () => { scene.fit(); draw(shown); });
+    shown = target(); draw(shown);
+  }
+</script>
+</body>
+</html>

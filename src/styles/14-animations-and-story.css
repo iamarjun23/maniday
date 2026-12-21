@@ -32,8 +32,8 @@
   @keyframes drift{from{translate:0 -5%}to{translate:0 5%}}
 
   .hero-panel{view-timeline:--hero}
-  .hero-head,.hero .pins,.hero .scroll,.hero .go{animation:hero-out linear both;animation-timeline:--hero;animation-range:exit 5% exit 75%}
-  #house.ready{animation:house-out linear both;animation-timeline:--hero;animation-range:exit 0% exit 90%}
+  .hero .pins,.hero .scroll,.hero .go{animation:hero-out linear both;animation-timeline:--hero;animation-range:exit 5% exit 75%}
+  #house.ready,#apts.ready{animation:house-out linear both;animation-timeline:--hero;animation-range:exit 0% exit 90%}
   @keyframes hero-out{to{opacity:0;translate:0 -70px}}
   @keyframes house-out{to{opacity:.25;scale:.9}}
 
@@ -186,7 +186,7 @@
 @media (prefers-reduced-motion:reduce){
   .js .words .w>span{transform:none}
   .mq{animation:none}
-  .photo img,.proj img,.hero-head,.hero .pins,.hero .scroll,.hero .go,#house.ready,.timeline::before,.steps li::after,.cta-band{animation:none!important}
+  .photo img,.proj img,.hero .pins,.hero .scroll,.hero .go,#house.ready,#apts.ready,.timeline::before,.steps li::after,.cta-band{animation:none!important}
   .story-card li,.stamp,.keys{opacity:1;transform:none}
   .stamp{transform:rotate(-8deg)}
 }

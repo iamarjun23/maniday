@@ -22,7 +22,9 @@ const LABELS: Record<string, string> = {
   tint: 'Portrait background',initials: 'Initials (shown while the photo loads)', learn: 'What you will learn', checklist: 'Checklist',
   ctaHref: 'Button link', primaryHref: 'Main button link', secondaryHref: 'Second button link', wholeProjectHref: '"Whole project" tile link',
   coursesValue: 'Courses line ({count} becomes the number of courses)', word: 'Big outlined word behind the heading',
-  pinLabels: 'Labels on the 3D model (3)', sceneDescription: 'Description of the 3D scene (for screen readers)', missedCalls: 'Missed calls (left phone)',
+  sceneDescription: 'Description of the scene (for screen readers)',
+  lookLabel: '"Look around" button', closeLabel: 'Close button (walk mode)', walkHelp: 'Help line in the walk mode', modelCredit: 'Credit line for the 3D furniture models', missedCalls: 'Missed calls (left phone)',
+  welcomeTitle: 'Welcome title (shown as the doors open)', welcomeLine: 'Line under the welcome', soundOn: 'Sound button: turn on', soundOff: 'Sound button: turn off', replay: 'Replay button',
   messages: 'Messages (right phone)', serviceOptions: 'Options in "I need help with"', value: 'Value (do not change for existing options)',
   enabled: 'Show it', announcement: 'Announcement bar (top of every page)', languages: 'Languages',
 };
@@ -69,7 +71,7 @@ export const MULTI: Record<string, Options> = {
 const T = () => ({ en: '', kn: '' });
 /** Shapes for new list items when the list is empty (otherwise the first item is copied and blanked). */
 export const TEMPLATES: Record<string, () => unknown> = {
-  checklist: T, ticks: T, learn: T, tags: T, paragraphs: T, messages: T, pinLabels: T,
+  checklist: T, ticks: T, learn: T, tags: T, paragraphs: T, messages: T,
   steps: () => ({ title: T(), detail: T(), weeks: T() }),
   facts: () => ({ value: T(), label: T() }),
   items: () => ({ title: T(), text: T() }),

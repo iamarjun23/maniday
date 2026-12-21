@@ -1,5 +1,5 @@
 ---
-// Home: 3D hero, why one team, the build story, services, featured projects, academy teaser and closing call to action.
+// Home: the villa film hero, why one team, the build story, services, featured projects, academy teaser and closing call to action.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import HomeHero from '../../components/home/HomeHero.astro';
 import PhonePair from '../../components/home/PhonePair.astro';
@@ -51,20 +51,22 @@ const featured = shown(content.projects).filter(p => p.home.featured).sort((a, b
 
   const story = initBuildStory();
 
-  // The 3D scenes are the heaviest thing on the site (Three.js plus a 2.5 MB model), so they load only after the page
-  // is up, and not at all when the visitor asked for less data, less motion, or is on a low-memory device.
+  // The 3D build-story scene is heavy (Three.js), so it loads only when the story is near,
+  // and not at all when the visitor asked for less data, less motion, or is on a low-memory device.
   const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
   const capable = !nav.connection?.saveData
     && (nav.deviceMemory ?? 8) >= 4
     && !matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (capable) {
-    const start = () => import('../../scripts/home-scenes.js').then(scenes => {
-      scenes.startHero();
-      const canvas = document.getElementById('build');
-      if (canvas) story.attachScene(scenes.makeStoryScene(canvas));
-    });
-    const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 600));
-    if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+  // The floor plan (src/scripts/floorplan-scene.js, about 4 MB with its lightmaps) loads when the story is about one
+  // screen away; until then, and if it can't load, the frame shows its still image.
+  const canvas = document.getElementById('build'), grid = document.getElementById('storyGrid');
+  if (capable && canvas instanceof HTMLCanvasElement && grid) {
+    const io = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      import('../../scripts/floorplan-scene.js').then(m => story.attachScene(m.makeFloorplanScene(canvas)));
+    }, { rootMargin: '100% 0px' });
+    io.observe(grid);
   }
 </script>

@@ -101,7 +101,7 @@ const chap = () => String(++n).padStart(2, '0');
     <section class="sec" id="team">
       <div class="wrap">
         <SectionHead locale={locale} chapter={{ n: chap(), label: teamBlock.chapter }} heading={teamBlock.heading} intro={teamBlock.intro} />
-        <div class="ac-team" data-stagger>{instructors.map(m => <TeamCard member={m} locale={locale} showBio={false} academy />)}</div>
+        <div class="ac-team" data-stagger>{instructors.map(m => { const c = courses.find(x => x.instructor === m.id); return <TeamCard member={m} locale={locale} showBio={false} academy teaches={c && { id: c.id, title: tr(c.title, locale) }} />; })}</div>
       </div>
     </section>
   )}

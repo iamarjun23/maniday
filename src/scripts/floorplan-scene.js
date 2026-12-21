@@ -77,6 +77,15 @@ export async function makeFloorplanScene(canvas) {
     return { g, y: g.position.y };
   });
 
+  // a soft warm shadow under the house, so it sits on the page instead of floating above it
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(15, 15), new THREE.MeshBasicMaterial({
+    transparent: true, depthWrite: false, toneMapped: false, opacity: 0,
+    map: canvasTexture(256, 256, (g, w, h) => {
+      g.filter = 'blur(22px)'; g.fillStyle = 'rgba(70, 50, 30, .32)'; g.beginPath(); g.roundRect(44, 44, w - 88, h - 88, 24); g.fill();
+    }),
+  }));
+  ground.rotation.x = -Math.PI / 2; ground.position.set(5.5, -.05, 5.5); onPlan.add(ground);
+
   // the drawing: ink lines on the paper, a faint grid, and the approval stamp
   const inkMat = new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false });
   const inkGeo = new THREE.BoxGeometry(1, 1, 1).translate(0, .5, 0);
@@ -114,6 +123,7 @@ export async function makeFloorplanScene(canvas) {
     stamp.scale.setScalar(1.5 - .5 * ease(p.stamp)); stamp.material.opacity = ease(p.stamp) * (1 - p.rise);
     const r = easeIO(p.rise);
     walls.forEach(w => { w.visible = p.rise > 0; w.scale.y = .01 + .99 * r; });
+    ground.material.opacity = ease(p.rise);
     floorMats.forEach(m => { m.opacity = ease(p.rise); m.visible = p.rise > 0; });   // a see-through floor would still hide the grid
     const N = items.length;
     items.forEach(({ g, y }, k) => {
@@ -125,8 +135,11 @@ export async function makeFloorplanScene(canvas) {
 
   // camera: top-down over the drawing, easing to the bird's-eye view as the walls rise, then the tour after the cards
   const top = { pos: V([5.5, 19, 6.6]), look: V([5.5, 0, 5.5]) }, bird = { pos: V(plan.tour[0].pos), look: V(plan.tour[0].look) };
-  const tourPos = new THREE.CatmullRomCurve3(plan.tour.map(s => V(s.pos)));
-  const tourLook = new THREE.CatmullRomCurve3(plan.tour.map(s => V(s.look)));
+  // the tour gives every stop (a room) the same share of the scroll and eases into each one, so it pauses on every room
+  const tourPos = new THREE.CatmullRomCurve3(plan.tour.map(s => V(s.pos)), false, 'centripetal');
+  const tourLook = new THREE.CatmullRomCurve3(plan.tour.map(s => V(s.look)), false, 'centripetal');
+  const stops = plan.tour.length - 1;
+  const tourParam = t => { const x = clamp01(t) * stops, i = Math.min(stops - 1, Math.floor(x)); return (i + easeIO(x - i)) / stops; };
   const look = new THREE.Vector3(), off = new THREE.Vector3();
   function setTour(t) { T = clamp01(t); }
   function place() {
@@ -136,12 +149,13 @@ export async function makeFloorplanScene(canvas) {
     const zone = innerWidth > 900 ? Math.min(w * .42, 500) * (1 - clamp01(T * 8)) : 0;
     const aspect = (w - zone) / h;
     if (T > 0) {
-      const u = easeIO(T); tourPos.getPoint(u, camera.position); tourLook.getPoint(u, look);
+      const u = tourParam(T); tourPos.getPoint(u, camera.position); tourLook.getPoint(u, look);
     } else {
       const k = easeIO((S - 2) / 3);
       camera.position.lerpVectors(top.pos, bird.pos, k); look.lerpVectors(top.look, bird.look, k);
       off.subVectors(camera.position, look).multiplyScalar(Math.max(1, 1.25 / aspect)); camera.position.copy(look).add(off);   // narrow frames: back off to fit
     }
+    camera.fov = 42 + 14 * easeIO((T - .08) / .12);   // wider once inside, so each room fits the frame
     camera.lookAt(look);
     if (zone) camera.setViewOffset(w, h, zone / 2, 0, w, h); else camera.clearViewOffset();
     camera.updateProjectionMatrix();

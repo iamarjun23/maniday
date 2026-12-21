@@ -1,0 +1,56 @@
+---
+// About, chapter 2: the team as a reel of drawing-sheet cards. The page pins while you scroll, the cards
+// drift slowly in a loop, and the name under them slides with its card. Behaviour: src/scripts/people-reel.js.
+import Photo from './Photo.astro';
+import RichText from './RichText.astro';
+import type { TeamMember } from '../lib/types';
+import { tr, ui, type Locale } from '../lib/i18n';
+
+interface Props { team: TeamMember[]; people: any; locale: Locale }
+const { team, people, locale } = Astro.props;
+const t = ui(locale);
+const groupTitle = (id: string) => tr(people.groups.find((g: any) => g.id === id)?.title, locale);
+// keep the order of the groups, then the order inside each group
+const order = people.groups.map((g: any) => g.id);
+const members = [...team].sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group));
+---
+<section class="sec alt pr" id="people">
+  <div class="pr-pin" style={`--n:${members.length}`}>
+    <div class="pr-stage">
+      <div class="wrap head" data-r>
+        <div>
+          <span class="chap"><b>02</b>{tr(people.chapter, locale)}</span>
+          <RichText as="h2" text={people.heading} locale={locale} words />
+        </div>
+        <p>{tr(people.intro, locale)}</p>
+      </div>
+
+      <ul class="pr-track">
+        {members.map((m, i) => (
+          <li class="pr-card" style={`--i:${i}`}>
+            <i class="mk" /><i class="mk" /><i class="mk" /><i class="mk" />
+            <div class="ph"><Photo photo={m.photo} locale={locale} decorative sizes="(max-width: 760px) 64vw, 380px" widths={[320, 480, 768]} /></div>
+            <div class="cap">
+              <span class="vh">{tr(m.name, locale)}, </span>
+              <span class="role">{tr(m.role, locale)}</span>
+              <span class="grp">{groupTitle(m.group)}</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+
+      <div class="pr-ctrl">
+        <button class="pr-btn prev" type="button" aria-label={t('prevPerson')}>‹</button>
+        <div class="pr-name" aria-hidden="true">{members.map(m => <span>{tr(m.name, locale)}</span>)}</div>
+        <button class="pr-btn next" type="button" aria-label={t('nextPerson')}>›</button>
+      </div>
+      <div class="pr-bar" aria-hidden="true"><i /></div>
+      <p class="vh pr-live" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initPeopleReel } from '../scripts/people-reel.js';
+  initPeopleReel();
+</script>

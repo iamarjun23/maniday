@@ -7,7 +7,7 @@ html{scrollbar-color:var(--line-2) transparent;scrollbar-width:thin}
 ::-webkit-scrollbar-track{background:transparent}
 
 @media print{
-  .top,.drawer,#house,.slider,.cta-band,.map,.form{display:none!important}
+  .top,.drawer,#house,#apts,.model-switch,.slider,.cta-band,.map,.form{display:none!important}
   body{background:#fff;color:#000}
   .hero-panel,.page-hero .panel{height:auto;background:none;padding:0}
   .card,.svc-row,.person{box-shadow:none;border:1px solid #ccc}

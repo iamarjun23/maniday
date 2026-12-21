@@ -40,3 +40,13 @@ test('stripMeta drops bookkeeping fields only', () => {
   assert.deepEqual(stripMeta(withMeta), stripMeta(content));
   assert.equal(stripMeta(withMeta).team[0].name.en, content.team[0].name.en);
 });
+
+test('the home hero has the film text, and every still the hero uses exists', () => {
+  const hero = content.pages.home.hero;
+  for (const k of ['welcomeTitle', 'welcomeLine', 'sceneDescription']) assert.ok(hero[k]?.en, k);
+  assert.equal(hero.pinLabels, undefined, 'pinLabels belonged to the 3D model');
+  const astro = readFileSync('src/components/home/HomeHero.astro', 'utf8');
+  const files = [...astro.matchAll(/\/hero\/([\w.-]+\.webp)/g)].map(m => m[1]);
+  assert.ok(files.length >= 3, 'the wide, 4K and tall end stills are referenced');
+  for (const f of files) assert.ok(existsSync(`public/hero/${f}`), f);   // the scroll frames are checked in hero-seq.test
+});

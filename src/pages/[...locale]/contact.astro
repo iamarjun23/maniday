@@ -4,13 +4,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
 import { getContent } from '../../lib/content';
-import { localePaths, tr, type Locale } from '../../lib/i18n';
+import { localePaths, tr, ui, type Locale } from '../../lib/i18n';
 
 export async function getStaticPaths() {
   const c = await getContent();
   return localePaths(c.settings.site.languages.kannadaEnabled);
 }
 const { locale } = Astro.props as { locale: Locale };
+const t = ui(locale);
 const content = await getContent();
 const site = content.settings.site;
 const page = content.pages.contact;
@@ -25,20 +26,20 @@ const appCheckKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY ?? '';
   <section class="sec">
     <div class="wrap">
       <div class="contact-panel">
-        <div data-r>
+        <div class="office mix m-concrete" data-r>
           <h2 class="sr">{tr(d.heading, locale)}</h2>
-          <ul class="lines" data-stagger="left">
-            <li><span class="sq"><Icon name="ph" /></span><div><small>{tr(d.phoneLabel, locale)}</small><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></div></li>
+          <div class="call"><span>{tr(d.phoneLabel, locale)}</span><a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></div>
+          <dl class="tb rows">
             {site.whatsapp && (
-              <li><span class="sq"><Icon name="wa" /></span><div><small>{tr(d.whatsappLabel, locale)}</small><a href={`https://wa.me/${site.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener">{site.whatsappDisplay || site.whatsapp}</a></div></li>
+              <div><dt>{tr(d.whatsappLabel, locale)}</dt><dd>{site.whatsappDisplay || site.whatsapp}</dd><a class="do" href={`https://wa.me/${site.whatsapp.replace(/\D/g, '')}`} target="_blank" rel="noopener" aria-label={`${t('tbWrite')}: WhatsApp ${site.whatsappDisplay || site.whatsapp}`}>{t('tbWrite')}</a></div>
             )}
-            <li><span class="sq"><Icon name="mail" /></span><div><small>{tr(d.emailLabel, locale)}</small><a href={`mailto:${site.email}`}>{site.email}</a></div></li>
-            {site.offices.map((o, i) => (
-              <li><span class:list={['sq', i > 0 && 'soft']}><Icon name="pin" /></span><div><small>{tr(o.label, locale)}</small>
-                {o.mapQuery ? <a href={mapsLink(o.mapQuery)} target="_blank" rel="noopener">{tr(o.address, locale)}</a> : <p>{tr(o.address, locale)}</p>}
-              </div></li>
+            <div><dt>{tr(d.emailLabel, locale)}</dt><dd>{site.email}</dd><a class="do" href={`mailto:${site.email}`} aria-label={`${t('tbWrite')}: ${site.email}`}>{t('tbWrite')}</a></div>
+            {site.offices.map(o => (
+              <div><dt>{tr(o.label, locale)}</dt><dd>{tr(o.address, locale)}</dd>
+                {o.mapQuery ? <a class="do" href={mapsLink(o.mapQuery)} target="_blank" rel="noopener" aria-label={`${t('tbMap')}: ${tr(o.label, locale)}`}>{t('tbMap')}</a> : <span></span>}
+              </div>
             ))}
-          </ul>
+          </dl>
           {map.visible !== false && head?.mapQuery && (
             <div class="map" data-map-query={head.mapQuery} data-map-title={tr(map.title, locale)}>
               <button type="button" class="map-load">
@@ -47,10 +48,9 @@ const appCheckKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY ?? '';
               </button>
             </div>
           )}
-          {head?.mapQuery && <a class="link map-alt" href={mapsLink(head.mapQuery)} target="_blank" rel="noopener">{tr(map.openLabel, locale)} <Icon name="arr" /></a>}
         </div>
 
-        <form class="form" id="form" data-r style="--d:.1s" method="post" action="/api/enquiry" data-app-check-key={appCheckKey} novalidate>
+        <form class="form mix m-concrete" id="form" data-r style="--d:.1s" method="post" action="/api/enquiry" data-app-check-key={appCheckKey} novalidate>
           <h2>{tr(f.heading, locale)}</h2>
           <div class="field"><label for="f-name">{tr(f.nameLabel, locale)}</label><input id="f-name" name="name" required maxlength="80" autocomplete="name"></div>
           <div class="field"><label for="f-phone">{tr(f.phoneLabel, locale)}</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9+\s\-]{8,20}"></div>
@@ -63,7 +63,7 @@ const appCheckKey = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY ?? '';
           <div class="field full"><label for="f-msg">{tr(f.messageLabel, locale)} <span>{tr(f.optional, locale)}</span></label><textarea id="f-msg" name="message" maxlength="2000" placeholder={tr(f.messagePlaceholder, locale)}></textarea></div>
           <div class="hp" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
           <input type="hidden" name="locale" value={locale}>
-          <button class="btn btn-or" type="submit" data-sending={tr(f.sendingLabel, locale)}>{tr(f.submitLabel, locale)} <Icon name="arr" /></button>
+          <button class="btn btn-or" type="submit" data-sending={tr(f.sendingLabel, locale)}>{tr(f.submitLabel, locale)}</button>
           {tr(f.privacyNote, locale) && <p class="note">{tr(f.privacyNote, locale)}</p>}
           <p class="ok" id="ok" role="status" hidden><Icon name="ok" />{tr(f.thanks, locale)}</p>
           <p class="err" id="err" role="alert" hidden>{tr(f.error, locale)} <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></p>

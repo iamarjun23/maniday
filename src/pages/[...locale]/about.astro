@@ -4,9 +4,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import RichText from '../../components/RichText.astro';
-import TeamCard from '../../components/TeamCard.astro';
+import PeopleReel from '../../components/PeopleReel.astro';
 import Icon from '../../components/Icon.astro';
-import Photo from '../../components/Photo.astro';
 import { getContent, shown } from '../../lib/content';
 import { localePaths, tr, href, type Locale } from '../../lib/i18n';
 
@@ -44,31 +43,7 @@ const team = shown(content.team);
     </div>
   </section>
 
-  <section class="sec alt" id="people">
-    <div class="wrap">
-      <div class="crew-intro" data-r>
-        <div>
-          <span class="chap"><b>02</b>{tr(page.people.chapter, locale)}</span>
-          <RichText as="h2" text={page.people.heading} locale={locale} words />
-          <div class="faces" aria-hidden="true">
-            {team.map(m => <Photo photo={m.photo} locale={locale} decorative class="av" sizes="48px" widths={[96]} />)}
-          </div>
-        </div>
-        <p>{tr(page.people.intro, locale)}</p>
-      </div>
-      <div class="crew-groups">
-        {page.people.groups.map((g: any, i: number) => {
-          const members = team.filter(m => m.group === g.id);
-          return members.length > 0 && (
-            <div class="crew-group">
-              <div class="crew-h" data-r><span class="n">{String(i + 1).padStart(2, '0')}</span><h3>{tr(g.title, locale)}</h3></div>
-              <div class="crew">{members.map(m => <TeamCard member={m} locale={locale} />)}</div>
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  </section>
+  <PeopleReel team={team} people={page.people} locale={locale} />
 
   <section class="sec" id="work">
     <div class="wrap">

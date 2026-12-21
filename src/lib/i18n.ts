@@ -62,14 +62,21 @@ const UI = {
     menu: 'Menu', close: 'Close', callUs: 'Call us', call: 'Call', switchTheme: 'Switch theme', toLight: 'Switch to light theme',
     toDark: 'Switch to dark theme', backToTop: 'Back to top', language: 'ಕನ್ನಡ', languageLabel: 'ಕನ್ನಡದಲ್ಲಿ ಓದಿ (Read in Kannada)',
     stepOf: 'Step of', next: 'Next', scroll: 'Scroll', notFoundTitle: 'Page not found', notFoundText: "We couldn't find that page. It may have moved when the site was rebuilt.",
-    notFoundHome: 'Go to the home page',
+    notFoundHome: 'Go to the home page', modelSwitch: 'Show model', modelHouse: 'House', modelApartments: 'Apartments',
+    prevPerson: 'Previous person', nextPerson: 'Next person',
+    // title-block labels on the cards (services, projects, academy, contact)
+    tbFor: "Who it's for", tbScope: 'Scope of work', tbSite: 'Site', tbWork: 'Work', tbStatus: 'Status', tbComplete: 'Complete',
+    tbLevel: 'Level', tbTaughtBy: 'Taught by', tbFee: 'Fee', tbTeaches: 'Teaches', tbWrite: 'Write', tbMap: 'Map', tbLength: 'Length',
   },
   kn: {
     skip: 'ವಿಷಯಕ್ಕೆ ಹೋಗಿ', home: 'Manidhay Business Services, ಮುಖಪುಟ', mainNav: 'ಮುಖ್ಯ', mobileNav: 'ಮೊಬೈಲ್', quickLinks: 'ತ್ವರಿತ ಕೊಂಡಿಗಳು',
     menu: 'ಮೆನು', close: 'ಮುಚ್ಚಿ', callUs: 'ಕರೆ ಮಾಡಿ', call: 'ಕರೆ', switchTheme: 'ಥೀಮ್ ಬದಲಿಸಿ', toLight: 'ತಿಳಿ ಥೀಮ್‌ಗೆ ಬದಲಿಸಿ',
     toDark: 'ಗಾಢ ಥೀಮ್‌ಗೆ ಬದಲಿಸಿ', backToTop: 'ಮೇಲಕ್ಕೆ', language: 'English', languageLabel: 'Read in English',
     stepOf: 'ಹಂತ', next: 'ಮುಂದೆ', scroll: 'ಸ್ಕ್ರಾಲ್ ಮಾಡಿ', notFoundTitle: 'ಪುಟ ಸಿಗಲಿಲ್ಲ', notFoundText: 'ಆ ಪುಟ ಸಿಗಲಿಲ್ಲ.',
-    notFoundHome: 'ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ',
+    notFoundHome: 'ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ', modelSwitch: 'ಮಾದರಿ ತೋರಿಸಿ', modelHouse: 'ಮನೆ', modelApartments: 'ಅಪಾರ್ಟ್‌ಮೆಂಟ್',
+    prevPerson: 'ಹಿಂದಿನ ವ್ಯಕ್ತಿ', nextPerson: 'ಮುಂದಿನ ವ್ಯಕ್ತಿ',
+    tbFor: 'ಯಾರಿಗಾಗಿ', tbScope: 'ಕೆಲಸದ ವ್ಯಾಪ್ತಿ', tbSite: 'ಸ್ಥಳ', tbWork: 'ಕೆಲಸ', tbStatus: 'ಸ್ಥಿತಿ', tbComplete: 'ಪೂರ್ಣಗೊಂಡಿದೆ',
+    tbLevel: 'ಮಟ್ಟ', tbTaughtBy: 'ಕಲಿಸುವವರು', tbFee: 'ಶುಲ್ಕ', tbTeaches: 'ಕಲಿಸುವ ಕೋರ್ಸ್', tbWrite: 'ಬರೆಯಿರಿ', tbMap: 'ನಕ್ಷೆ', tbLength: 'ಅವಧಿ',
   },
 } as const;
 

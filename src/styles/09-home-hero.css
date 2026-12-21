@@ -1,6 +1,5 @@
-/* 9. HOME HERO (3D street scene) ========================================== */
-/* The scene is a dusk street in both themes, so the panel carries its own dark tokens. Text waits for the camera:
-   "built" when it pulls back from the door, "open" at the end. */
+/* 9. HOME HERO (the villa film) ============================================ */
+/* The film ends at golden hour in both themes, so the panel carries its own dark tokens. */
 
 .hero-panel{
   --ink:#F4EFE6;--ink-2:#D8D1C5;--muted:#A29B91;--soft:#A29B91;--line:rgba(244,239,230,.14);--line-2:rgba(244,239,230,.22);
@@ -8,44 +7,32 @@
 }
 .hero{padding:var(--gut)}
 .hero-panel{position:relative;height:clamp(720px,calc(calc(100*var(--svh)) - 2*var(--gut)),940px);border-radius:var(--r-lg);overflow:hidden;background:#1A1612;color:var(--ink)}
-#house{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.4s var(--ease)}
-#house.ready{opacity:1}
+/* scroll film: the section is a tall runway (six screens) and the panel stays pinned while it scrolls through */
+main>section.hero.scrub{display:block;height:calc(600*var(--vh))}
+.hero.scrub .hero-panel{position:sticky;top:var(--gut)}
+/* the film fills the panel; a soft top scrim keeps the headline readable over a bright sky */
+.hero-film canvas,.hero-film .still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero-film .still{display:none}
+.hero-film[data-still="true"] canvas{display:none}
+.hero-film[data-still="true"] .still{display:block}
+.hero-film::before{content:"";position:absolute;inset:0 0 auto;height:42%;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(20,17,14,.55),transparent)}
+/* the welcome sits in the open doorway (the centre of the last frame) */
+.hero-welcome{position:absolute;z-index:2;left:50%;top:52%;width:min(92%,720px);translate:-50% -50%;text-align:center;pointer-events:none;
+  opacity:0;transform:translateY(14px) scale(.98);transition:opacity 1.4s var(--ease),transform 1.6s var(--ease);text-shadow:0 2px 24px rgba(20,12,4,.55)}
+.hero-film[data-welcome="true"] .hero-welcome{opacity:1;transform:none}
+.hero-welcome .w-title{margin:0;font:500 clamp(2.1rem,calc(5*var(--vw)),4.6rem)/1.02 var(--f);letter-spacing:-.035em;color:#FFF8EC}
+.hero-welcome .w-title em{font-style:italic;font-weight:300;color:var(--accent-2)}
+.hero-welcome .w-line{margin:14px 0 0;font-size:clamp(.95rem,calc(1.3*var(--vw)),1.15rem);letter-spacing:.02em;color:#F4EFE6}
+/* sound and replay: small, top right, out of the headline's way */
+.hero-ctrl{position:absolute;z-index:3;right:clamp(16px,calc(5*var(--vw)),72px);top:calc(84px + calc(2*var(--vh)));display:flex;gap:8px}
+.hero-ctrl button{display:flex;align-items:center;gap:8px;font:500 .78rem/1 inherit;letter-spacing:.04em;color:var(--ink);cursor:pointer;
+  background:rgba(16,13,10,.55);border:1px solid rgba(237,182,85,.35);padding:9px 13px;backdrop-filter:blur(8px);transition:background-color var(--t),color var(--t)}
+.hero-ctrl button:hover,.hero-ctrl button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.hero-ctrl button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero-film:not([data-ended="true"]) [data-replay]{display:none}
+.hero-film[data-still="true"] .hero-ctrl,.hero-film[data-fallback="true"] .hero-ctrl{display:none}
 .hero [data-at]{opacity:0;transform:translateY(16px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .hero-panel.built [data-at="built"],.hero-panel.open [data-at]{opacity:1;transform:none}
-.hero .m{display:block;overflow:hidden;padding-bottom:.08em;margin:0}
-/* The panel ships with .built and .open already set, so the headline is visible on first paint (it is the page's
-   largest text) and rises in with CSS alone; the 3D scene fades in behind it once it has loaded. */
-.hero .m>span{display:block;animation:hero-rise 1.3s var(--ease) both calc(var(--i,0) * 160ms)}
-@keyframes hero-rise{from{transform:translateY(110%)}}
-
-/* your plot -> your keys, joined by a dashed journey line over the house */
-.hero-head{position:absolute;z-index:2;left:clamp(16px,calc(5*var(--vw)),72px);right:clamp(16px,calc(5*var(--vw)),72px);top:calc(84px + calc(6*var(--vh)));display:flex;align-items:flex-start;gap:28px;pointer-events:none}
-.hero .blk{flex:none}
-.hero .blk.right{text-align:right}
-.hero .kick{display:block;min-height:1.1em;margin:0 0 6px;font-size:.7rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--accent)}
-.hero .big{display:block;font:500 clamp(3rem,calc(6.2*var(--vw)),6.6rem)/.95 var(--f);letter-spacing:-.045em;color:var(--ink)}
-.hero .big em{font-style:italic;font-weight:300;color:var(--muted);letter-spacing:-.03em}
-.hero .dim{display:flex;align-items:center;gap:10px;height:12px;margin:16px 0 0;border-left:1px solid var(--accent);border-right:1px solid var(--accent);
-  font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
-.hero .dim::before,.hero .dim::after{content:"";flex:1;height:1px;background:rgba(237,182,85,.5)}
-.hero .journey{flex:1;position:relative;height:1px;margin-top:calc(1.1em + 6px + clamp(1.43rem,calc(2.95*var(--vw)),3.13rem));
-  background:repeating-linear-gradient(90deg,rgba(237,182,85,.65) 0 6px,transparent 6px 12px)}
-.hero .journey::after{content:"";position:absolute;right:0;top:-4px;width:8px;height:8px;border-top:1px solid var(--accent);border-right:1px solid var(--accent);transform:rotate(45deg)}
-.hero .journey p{position:absolute;left:50%;bottom:14px;margin:0;transform:translateX(-50%);white-space:nowrap;font-size:.95rem;font-weight:500;color:var(--ink)}
-.hero .journey em{color:var(--muted)}
-.hero .journey i{position:absolute;top:-3px;left:0;width:7px;height:7px;background:var(--accent);animation:travel 5.5s var(--ease) infinite}
-@keyframes travel{0%{left:0;opacity:0}12%,88%{opacity:1}100%{left:calc(100% - 7px);opacity:0}}
-
-/* callouts pinned to the model (positioned by the hero script) */
-.hero .pins{position:absolute;inset:0;z-index:1;pointer-events:none}
-.hero-panel:not(.pinned) .pins{display:none}
-.hero .leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.hero .leaders path{fill:none;stroke:rgba(237,182,85,.9);stroke-width:1}
-.hero .leaders .dot{fill:var(--accent)}
-.hero .leaders .ring{fill:none;stroke:var(--accent);transform-box:fill-box;transform-origin:center;animation:ping 2.4s var(--ease) infinite}
-@keyframes ping{from{transform:scale(.7);opacity:1}to{transform:scale(2.6);opacity:0}}
-.hero .pin{position:absolute;left:0;top:0;white-space:nowrap;font-size:.8rem;font-weight:500;color:var(--ink);background:rgba(16,13,10,.82);
-  border:1px solid rgba(237,182,85,.4);padding:6px 11px;will-change:transform}
 
 /* bottom: scroll cue on the left, one square call to action on the right */
 .hero .scroll{position:absolute;z-index:2;left:clamp(16px,calc(5*var(--vw)),72px);bottom:calc(5*var(--vh));display:flex;align-items:center;gap:14px;font-size:.78rem;letter-spacing:.06em;color:var(--ink-2);text-decoration:none}
@@ -59,10 +46,9 @@
 .hero .go:hover b{background:var(--accent);color:var(--on-accent)}
 
 @media (max-width:860px){
-  .hero-head{flex-direction:column;gap:2px;top:calc(84px + calc(2*var(--vh)))}
-  .hero .journey,.hero .pins,.hero .scroll,.hero .dim,.hero .blk.right .kick{display:none}
-  .hero .blk.right{text-align:left}
+  .hero .scroll{display:none}
   .hero .go{left:16px;right:16px;bottom:16px}
+  .hero-ctrl{top:auto;right:16px;bottom:88px}   /* above the button, clear of the headline */
   .hero .go span{flex:1}
 }
 

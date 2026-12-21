@@ -26,7 +26,7 @@ const filters = ['all', 'building', 'wall', 'ongoing'] as const;
         {filters.map(f => <button type="button" data-f={f} aria-pressed={f === 'all' ? 'true' : 'false'}>{tr(page.filters[f], locale)}</button>)}
       </div>
       <div class="gallery" data-stagger="tile">
-        {shown(content.projects).map(p => <ProjectCard project={p} tags={page.tags} locale={locale} />)}
+        {shown(content.projects).map(p => <ProjectCard project={p} tags={page.tags} locale={locale} feature />)}
       </div>
     </div>
   </section>

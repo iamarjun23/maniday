@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { phases, solidBoxes, blocked, slide } from '../src/scripts/floorplan-logic.js';
+import { phases, solidBoxes, blocked, slide, nearestFree } from '../src/scripts/floorplan-logic.js';
 
 const plan = JSON.parse(readFileSync('src/data/floorplan.json', 'utf8'));
 const B = solidBoxes(plan);
@@ -28,8 +28,14 @@ test('slide stops at a wall and keeps the free axis', () => {
   assert.equal(p.x, 2.3); assert.ok(p.z < 3.5);
 });
 
-test('every tour stop inside the house is walkable, every item inside the plot', () => {
+test('every tour stop inside the house is walkable, every item on the plot or its front garden', () => {
   for (const { pos } of plan.tour) if (pos[1] < 3) assert.ok(!blocked(pos[0], pos[2], B), String(pos));
-  for (const i of plan.items) { const [a, b, c, d] = i.rect; assert.ok(a >= 0 && b >= 0 && c <= 11 && d <= 11 && a < c && b < d, i.id); }
+  for (const i of plan.items) { const [a, b, c, d] = i.rect; assert.ok(a >= 0 && b >= 0 && c <= 11 && d <= (i.room === 'outside' ? 12 : 11) && a < c && b < d, i.id); }
   assert.equal(new Set(plan.items.map(i => i.id)).size, plan.items.length);
+});
+
+test('nearestFree moves a start point off a wall to the closest open floor', () => {
+  assert.deepEqual(nearestFree(5, 5.5, B), { x: 5, z: 5.5 });   // already free: unchanged
+  const p = nearestFree(5.5, 8.5, B);                            // on the master bedroom wall
+  assert.ok(!blocked(p.x, p.z, B)); assert.ok(Math.hypot(p.x - 5.5, p.z - 8.5) < 1);
 });

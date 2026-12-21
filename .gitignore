@@ -11,3 +11,20 @@ service-account*.json
 # raw 3D sources stay on the developer's disk; the optimised copies in public/models are committed
 models/tex/
 live/models/
+models/env/
+models/plants/
+models/furniture/
+models/tex2k/
+
+# film frames and previews (models/film.py)
+models/renders/film/
+models/renders/villa/
+
+# local only: not needed to build the public site (kept on disk, not in git)
+archive/
+docs/archive/
+docs/previews/
+docs/superpowers/
+models/
+live/
+.claude/

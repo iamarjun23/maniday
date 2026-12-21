@@ -1,13 +1,80 @@
 # Manidhay Business Services website
 
-Astro static site on Firebase Hosting, edited at `/admin`, published by GitHub Actions.
+A static marketing site for a construction and academy business in Karnataka. Pages are built with Astro, content is edited in a browser admin at `/admin`, and the result is served by Firebase Hosting. Pressing **Publish** in the admin rebuilds and redeploys the site through GitHub Actions in 1 to 3 minutes.
+
+## Tech
+
+| Layer | Tech |
+|---|---|
+| Site generator | Astro 7 (static output to `dist/`), TypeScript, plain CSS |
+| 3D and motion | three.js 0.160 (home hero, floor-plan "How we work" story), scroll-scrubbed hero film frames |
+| Fonts | Fontsource: Young Serif, Onest, Noto Sans/Serif Kannada (self-hosted) |
+| Content | Firestore (live) with `content/site-content.json` as the snapshot used for local builds |
+| Editor | `src/admin/`, a small Firebase Auth + Firestore + Storage app served at `/admin` |
+| Backend | Firebase Cloud Functions (`functions/`, Node, region `asia-south1`): `submitEnquiry`, `publishSite` |
+| Hosting and CI | Firebase Hosting, GitHub Actions (`.github/workflows/publish-site.yml`) |
+| Tests | Node's built-in test runner (`tests/`, `functions/test/`) |
+
+## Run it
 
 ```powershell
 npm ci
-npm run dev        # http://localhost:4321, and /admin?demo for the editor without Firebase
-npm test
-npm run build
+npm run dev        # http://localhost:4321
+npm test           # unit tests
+npm run check      # astro type check
+npm run build      # writes dist/
+npm run preview    # serve dist/
 ```
 
-Setup, publishing, email, Kannada and launch steps: [docs/SETUP.md](docs/SETUP.md).
-Why it is built this way: [docs/MIGRATION-ASTRO-FIREBASE.md](docs/MIGRATION-ASTRO-FIREBASE.md).
+`http://localhost:4321/admin?demo` opens the editor on an in-memory copy of the content, so nothing is saved. Without `CONTENT_SOURCE=firestore`, builds read `content/site-content.json`.
+
+## How it is built
+
+```
+Editor ── /admin (Firebase Auth) ── saves to Firestore / Storage
+                │ Publish
+                ▼
+        publishSite function ── GitHub repository_dispatch
+                                       ▼
+        publish-site.yml: npm ci → astro build (content from Firestore)
+                          → firebase deploy --only hosting
+                          → export Firestore to content/site-content.json and commit it
+Visitor ── Firebase Hosting (static HTML) ── /api/enquiry ── submitEnquiry function ── Firestore + email
+```
+
+1. **Content.** Every page and list (projects, services, team, academy courses) is a document in Firestore. `src/lib/content.ts` loads it at build time, from Firestore in CI or from `content/site-content.json` locally. Each item can be hidden; Kannada text sits beside English and is shown at `/kn` when switched on.
+2. **Pages.** `src/pages/[...locale]/` holds the six pages (home, about, services, projects, academy, contact). The `[...locale]` segment produces English at `/` and Kannada at `/kn/...`. `src/layouts/BaseLayout.astro` adds the header, footer, SEO tags and the sitemap entry.
+3. **Components.** `src/components/` has shared cards and sections. `home/` holds the hero and the build story, `academy/` the course cards.
+4. **Styles.** `src/styles/` is one stylesheet split into numbered files that load in cascade order. Colour tokens live in `01-tokens.css`: espresso and gold in light mode, deep black and gold in dark mode.
+5. **Browser code.** `src/scripts/site.ts` runs on every page. `home-scenes.js` and `floorplan-scene.js` drive the three.js scenes, `hero-film.js` and `hero-seq.js` scrub the hero frames with scroll, and `build-story.js` runs the "How we work" floor-plan story. `contact-form.ts` posts enquiries.
+6. **3D assets.** The scenes load optimised files from `public/models/` (meshopt/Draco geometry, WebP textures) and `public/draco/`. Hero frames are in `public/hero/`. `npm run assets:3d` rebuilds the web copies from the raw sources (see below).
+7. **Enquiries.** The contact form posts to `/api/enquiry`, which Hosting rewrites to the `submitEnquiry` function. It validates the input, stores it in Firestore and emails the team. `functions/.env.example` lists the mail settings.
+8. **Publish.** `publishSite` checks the caller is an admin, then triggers the GitHub workflow. The workflow builds from Firestore, deploys to Hosting, and commits a fresh `content/site-content.json`. `scripts/report-publish.mjs` writes the build status back so the admin shows progress.
+9. **Access rules.** `firestore.rules` and `storage.rules` allow public reads of content and admin-only writes. Admin rights are a custom claim set with `npm run admin:grant`.
+
+## Folders
+
+| Path | What it is |
+|---|---|
+| `src/pages`, `src/components`, `src/layouts` | Pages and UI |
+| `src/styles`, `src/scripts`, `src/lib`, `src/data` | CSS, browser code, content and i18n helpers, floor-plan and hero-film data |
+| `src/admin` | The site editor |
+| `public/` | Files copied to the site as they are: optimised 3D, hero frames, images, favicon |
+| `content/site-content.json` | Content snapshot from the last publish |
+| `functions/` | Cloud Functions and their tests |
+| `scripts/` | Firestore seed and export, admin grant, 3D optimiser, publish reporter |
+| `tests/` | Content, i18n and floor-plan tests |
+| `firebase.json` | Hosting config: `dist/` as the public folder, clean URLs, old WordPress URL redirects, `/api/enquiry` rewrite |
+
+## Local only (not in git)
+
+These stay on the developer's disk and are listed in `.gitignore`. The site builds without them.
+
+- `models/`: Blender and Python sources for the house and floor-plan models, the villa film pipeline (ComfyUI prompts, cuts, sound, doors) and raw textures and renders. After re-exporting a model, run `npm run assets:3d` to refresh `public/models/`.
+- `archive/`: the old static site, for reference.
+- `docs/archive/`, `docs/previews/`, `docs/superpowers/`: old briefs, design previews and plans.
+- `live/`, `.claude/`: scratch and tooling config.
+
+## Setting it up from scratch
+
+Firebase project, GitHub secrets, mail, admin users, Kannada and launch steps are in [docs/SETUP.md](docs/SETUP.md). Why the site moved from WordPress to Astro and Firebase is in [docs/MIGRATION-ASTRO-FIREBASE.md](docs/MIGRATION-ASTRO-FIREBASE.md).
