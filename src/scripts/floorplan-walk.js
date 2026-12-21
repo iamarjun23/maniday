@@ -2,6 +2,7 @@
 // Drag to turn, WASD / arrow keys to walk, tap the floor to walk there; walls and big furniture stop you.
 // A <dialog> gives focus trapping and Esc; the back gesture closes it too, and the page comes back where it was.
 import * as THREE from 'three';
+import { pixelRatio } from './device.js';
 import { solidBoxes, slide, nearestFree } from './floorplan-logic.js';
 
 const EYE = 1.6, SPEED = 2.2, TURN = .004, PITCH = 1.2, TAP = 6;
@@ -29,7 +30,7 @@ export function openWalk(sc, { from, close = 'Close', help = '' }) {
   dlg.append(canvas, x, tip); document.body.append(dlg);
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(pixelRatio());
   renderer.outputColorSpace = sc.renderer.outputColorSpace;
   renderer.toneMapping = sc.renderer.toneMapping; renderer.toneMappingExposure = sc.renderer.toneMappingExposure;
   renderer.setClearColor(new THREE.Color(getComputedStyle(document.body).backgroundColor), 1);

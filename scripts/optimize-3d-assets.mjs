@@ -1,15 +1,15 @@
-// Builds the web copies of the 3D assets into public/models from the raw sources in models/.
-//   models/house.glb  -> public/models/house.glb   (embedded textures resized to 1024 px and re-encoded as WebP)
-//   models/tex/*.jpg  -> public/models/textures/*.webp (only the maps the scenes load; diffuse 1024 px, others 512 px)
+// Builds the web copies of the 3D assets into public/models from the raw sources in 3d-studio/.
+//   3d-studio/house.glb  -> public/models/house.glb   (embedded textures resized to 1024 px and re-encoded as WebP)
+//   3d-studio/tex/*.jpg  -> public/models/textures/*.webp (only the maps the scenes load; diffuse 1024 px, others 512 px)
 // Geometry is left alone: it is already Draco-compressed, and the hero script cuts the door out of the
 // ground-floor mesh by vertex position, which re-quantising would break.
-// Run after re-exporting the model from models/house.py:  npm run assets:3d
+// Run after re-exporting the model from 3d-studio/house.py:  npm run assets:3d
 import { execFileSync } from 'node:child_process';
 import { mkdirSync, statSync, existsSync, rmSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 
-const SRC = 'models', OUT = 'public/models', TEX_OUT = join(OUT, 'textures');
+const SRC = '3d-studio', OUT = 'public/models', TEX_OUT = join(OUT, 'textures');
 // the materials index.html's scenes load at runtime: story house (plaster, woods, stone) and hero street (grass, asphalt)
 const RUNTIME_TEXTURES = ['white_plaster_rough_01', 'fine_grained_wood', 'dark_wood', 'aerial_grass_rock', 'clean_asphalt', 'leafy_grass', 'concrete_wall_008', 'concrete_tiles'];   // stacked_stone_wall: 2k set below
 const MAPS = { diffuse: 1024, nor_gl: 512, rough: 512 };
@@ -18,7 +18,7 @@ mkdirSync(TEX_OUT, { recursive: true });
 const kb = f => (statSync(f).size / 1024).toFixed(0) + ' KB';
 const cli = (...args) => execFileSync(process.execPath, ['node_modules/@gltf-transform/cli/bin/cli.js', ...args], { stdio: 'inherit' });
 
-// floorplan.glb (models/floorplan.py) for the "How we work" story: WebP textures and meshopt geometry (the story scene
+// floorplan.glb (3d-studio/floorplan.py) for the "How we work" story: WebP textures and meshopt geometry (the story scene
 // and tests/floorplan-glb.test.mjs decode meshopt), plus its three baked lightmaps and its still as WebP.
 // `npm run assets:3d -- floorplan` does only this and leaves the other models alone.
 {
@@ -49,7 +49,7 @@ const cli = (...args) => execFileSync(process.execPath, ['node_modules/@gltf-tra
   if (process.argv[2] === 'floorplan') process.exit(0);
 }
 
-// house.glb (models/house.py) and apartments.glb (models/apartments.py); a model not exported yet is skipped
+// house.glb (3d-studio/house.py) and apartments.glb (3d-studio/apartments.py); a model not exported yet is skipped
 for (const name of ['house', 'apartments']) {
   const src = join(SRC, `${name}.glb`);
   if (!existsSync(src)) { console.warn('missing', src); continue; }
@@ -70,7 +70,7 @@ for (const name of RUNTIME_TEXTURES) for (const [map, size] of Object.entries(MA
   console.log(to, kb(from), '->', kb(to));
 }
 
-// Daylight for the hero (Poly Haven CC0, models/env): the 1k HDR lights the scene and makes reflections.
+// Daylight for the hero (Poly Haven CC0, 3d-studio/env): the 1k HDR lights the scene and makes reflections.
 const ENV_OUT = join(OUT, 'env');
 mkdirSync(ENV_OUT, { recursive: true });
 for (const name of ['suburban_garden']) {
@@ -78,7 +78,7 @@ for (const name of ['suburban_garden']) {
   if (existsSync(hdr)) { copyFileSync(hdr, join(ENV_OUT, `${name}_1k.hdr`)); console.log(join(ENV_OUT, `${name}_1k.hdr`), kb(hdr)); }
 }
 
-// Scanned plants (Poly Haven CC0, models/plants/<name>/<name>_1k.gltf) -> one .glb each, WebP textures, Draco geometry
+// Scanned plants (Poly Haven CC0, 3d-studio/plants/<name>/<name>_1k.gltf) -> one .glb each, WebP textures, Draco geometry
 const PLANT_OUT = join(OUT, 'plants');
 mkdirSync(PLANT_OUT, { recursive: true });
 for (const name of ['shrub_04']) {
@@ -90,7 +90,7 @@ for (const name of ['shrub_04']) {
   console.log(to, kb(to));
 }
 
-// Scanned furniture for the living and dining room the hero ends in (Poly Haven CC0, models/furniture/<name>/<name>_1k.gltf)
+// Scanned furniture for the living and dining room the hero ends in (Poly Haven CC0, 3d-studio/furniture/<name>/<name>_1k.gltf)
 const FURN_OUT = join(OUT, 'furniture');
 mkdirSync(FURN_OUT, { recursive: true });
 for (const name of ['sofa_02', 'mid_century_lounge_chair', 'modern_coffee_table_01', 'side_table_01', 'dining_table', 'dining_chair_02', 'modern_ceiling_lamp_01', 'potted_plant_02']) {
@@ -102,7 +102,7 @@ for (const name of ['sofa_02', 'mid_century_lounge_chair', 'modern_coffee_table_
   console.log(to, kb(to));
 }
 
-// 2k scans (models/tex2k) for the hero's finish: painted exterior render,
+// 2k scans (3d-studio/tex2k) for the hero's finish: painted exterior render,
 // smooth interior paint, sharper stone. The finish surfaces seen in close-up keep 2048 px colour.
 const TEX2K = { painted_plaster_wall: 2048, stacked_stone_wall: 2048, white_plaster_02: 1024 };
 for (const [name, size] of Object.entries(TEX2K)) for (const map of Object.keys(MAPS)) {

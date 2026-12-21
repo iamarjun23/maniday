@@ -1,16 +1,17 @@
-// "How we work": the 3BHK from src/data/floorplan.json (model: models/floorplan.py -> public/models/floorplan.glb).
+// "How we work": the 3BHK from src/data/floorplan.json (model: 3d-studio/floorplan.py -> public/models/floorplan.glb).
 // build-story.js drives it: setBuild(s) with s 0..6 (one unit per process card), then setTour(t) 0..1 after the last card.
 // Every visual is a pure function of s and t, so jumping anywhere in the scroll leaves nothing half-dropped.
-// Walls, floors and furniture are unlit, with the sunlight baked into lightmaps (UV set 1) by models/floorplan.py.
+// Walls, floors and furniture are unlit, with the sunlight baked into lightmaps (UV set 1) by 3d-studio/floorplan.py.
 // The background is transparent: the page colour is the paper.
 import * as THREE from 'three';
+import { pixelRatio } from './device.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import plan from '../data/floorplan.json';
 import { phases } from './floorplan-logic.js';
 
-const LIGHT_K = 3.3;   // models/floorplan.py divides the baked light by this before saving it
+const LIGHT_K = 3.3;   // 3d-studio/floorplan.py divides the baked light by this before saving it
 const clamp01 = t => Math.min(1, Math.max(0, t));
 const ease = t => 1 - Math.pow(1 - clamp01(t), 3);
 const easeIO = t => { t = clamp01(t); return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
@@ -34,7 +35,7 @@ export async function makeFloorplanScene(canvas) {
       ...['', '-furnished', '-furniture'].map(k => tl.loadAsync(`/models/floorplan-light${k}.webp`))]);
   } catch (e) { console.warn('floor plan: model did not load', e); renderer.dispose(); return null; }
 
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(pixelRatio());
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = .95;

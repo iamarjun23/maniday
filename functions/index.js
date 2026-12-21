@@ -25,10 +25,11 @@ const MAIL_FROM = defineString('MAIL_FROM', { default: 'Manidhay website <websit
 const GITHUB_REPO = defineString('GITHUB_REPO');
 const SITE_URL = defineString('SITE_URL', { default: 'https://www.manidhay.com' });
 const ENFORCE_APP_CHECK = defineBoolean('ENFORCE_APP_CHECK', { default: false });
+const EMAILS_PER_HOUR = 30;   // far above real enquiry volume
 
 export const submitEnquiry = onRequest({ secrets: [SMTP_URL], memory: '256MiB', timeoutSeconds: 30 }, async (req, res) => {
   if (req.method !== 'POST') { res.set('Allow', 'POST').status(405).send('Method not allowed'); return; }
-  if (req.get('content-length') > 10000) { res.status(413).send('Too large'); return; }
+  if (Number(req.get('content-length') || 0) > 10000 || JSON.stringify(req.body ?? '').length > 10000) { res.status(413).send('Too large'); return; }
 
   // App Check proves the request came from our own page. Off until a reCAPTCHA key is configured.
   const token = req.get('X-Firebase-AppCheck');
@@ -48,6 +49,14 @@ export const submitEnquiry = onRequest({ secrets: [SMTP_URL], memory: '256MiB', 
   const smtp = SMTP_URL.value();
   if (smtp) {
     try {
+      // a bot flood must not bury the office inbox: past the hourly cap enquiries are only stored (admin inbox)
+      const cap = db.doc(`limits/enquiry-email-${new Date().toISOString().slice(0, 13)}`);   // one doc per UTC hour
+      const allowed = await db.runTransaction(async t => {
+        const n = (await t.get(cap)).get('n') ?? 0;
+        if (n >= EMAILS_PER_HOUR) return false;
+        t.set(cap, { n: n + 1 }); return true;
+      });
+      if (!allowed) { logger.warn('enquiry email cap reached', { id: ref.id }); res.json({ ok: true }); return; }
       const { subject, text } = enquiryEmail(e, SITE_URL.value());
       await nodemailer.createTransport(smtp).sendMail({ from: MAIL_FROM.value(), to: ENQUIRY_EMAIL_TO.value(), replyTo: e.email || undefined, subject, text });
       await ref.update({ emailed: true });

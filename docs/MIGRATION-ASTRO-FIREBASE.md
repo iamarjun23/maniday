@@ -47,8 +47,8 @@ Note on sources: the Astro-versus-others ratings in the earlier chat came from w
 | `js/main.js` | Shared behaviour for all pages (see 2.4) | 15 KB |
 | `js/projects.js` | A `window.PROJECTS` array of 11 projects. **Not loaded by any page** (the project cards on the pages are hand-written HTML). | 3 KB |
 | `admin/index.html` | Current "Site Editor" | 20 KB |
-| `models/house.glb` | The 3D house, car and street, exported from `models/house.py` | 4.7 MB |
-| `models/tex/` | 33 Poly Haven texture files (11 materials × diffuse, normal, roughness) | 22 MB |
+| `3d-studio/house.glb` | The 3D house, car and street, exported from `3d-studio/house.py` | 4.7 MB |
+| `3d-studio/tex/` | 33 Poly Haven texture files (11 materials × diffuse, normal, roughness) | 22 MB |
 | `img/logo.png`, `img/team/*.jpg` | Logo and 8 team portraits | 32 KB + 416 KB |
 | `live/` | A second copy of the whole site that adds `js/content.js` and `js/cms.js` and a bigger admin (33 KB). Started by `live/start.bat` on port 5186. | |
 | `previews/`, `branch-review/` | About 25 design experiments and screenshots | |
@@ -89,7 +89,7 @@ Tokens (light and dark themes), base, typography, layout, motion, components, he
 - **The contact form does not send anything.** It only shows a thank-you message.
 
 ### 2.5 The 3D scenes (inline in `index.html`, about 450 lines)
-- `makeHouse`: a procedural house built from boxes, used by the scroll story. Loads PBR textures from `models/tex`.
+- `makeHouse`: a procedural house built from boxes, used by the scroll story. Loads PBR textures from `3d-studio/tex`.
 - `modelHero`: loads `house.glb` plus a car model, builds a street with passing cars, and animates a car driving home, a door opening and rooms lighting up. On wide screens it adds ambient occlusion and bloom post-processing.
 - Three.js 0.160 and its add-ons are loaded from the jsDelivr CDN through an import map. `index.html` also still references a Ferrari model on the same CDN.
 
@@ -116,7 +116,7 @@ Problems for a real client:
 | 8 | `js/projects.js` is dead code that duplicates the 11 projects already hand-written in `projects.html`. | |
 | 9 | `docs/BRIEF.md` and `docs/DESIGN.md` describe the older Hoysala-temple design and are partly out of date. | docs/ |
 | 10 | `live/` is a stale fork of the site. Five files differ from the root copies. | live/ |
-| 11 | The 22 MB texture folder is far heavier than a landing page should load. | models/tex |
+| 11 | The 22 MB texture folder is far heavier than a landing page should load. | 3d-studio/tex |
 | 12 | Page copy is hidden until JavaScript runs (`.js` class, word-split headings, `data-r` reveals). This delays visible text and can cause layout shift. | main.js + CSS |
 | 13 | Two WebGL contexts run on the home page (hero and story). | index.html |
 | 14 | The wheel-hijack that snaps one section per gesture is hostile to keyboard users, trackpads and accessibility tools. | main.js |
@@ -390,8 +390,8 @@ Collecting phone numbers means the privacy side needs a line: a short privacy no
 | `js/projects.js` | **Deleted** | Replaced by the `projects` collection. |
 | `admin/index.html` | `src/pages/admin/*` | Rebuilt on Firebase. |
 | `live/` (whole folder, `cms.js`, `content.js`, `start.bat`) | **Deleted** after content is seeded | Its `content.js` seed is a useful source for the migration script. |
-| `models/house.glb`, `models/house.py` | `public/models/` (compressed) | Keep `house.py` in `tools/` so the model can be regenerated. |
-| `models/tex/` (22 MB) | Trimmed and compressed | Only the maps the scenes use. |
+| `3d-studio/house.glb`, `3d-studio/house.py` | `public/models/` (compressed) | Keep `house.py` in `tools/` so the model can be regenerated. |
+| `3d-studio/tex/` (22 MB) | Trimmed and compressed | Only the maps the scenes use. |
 | `img/logo.png`, `img/team/*` | `src/assets/` | Optimised by Astro. |
 | `previews/`, `branch-review/` | Moved to `archive/` or deleted | About 25 design experiments. Not part of the site. |
 | `docs/BRIEF.md`, `docs/DESIGN.md` | Updated or archived | Both describe the older design. |

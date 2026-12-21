@@ -23,6 +23,6 @@ test('frames never run backwards as the visitor scrolls down', () => {
 });
 
 test('every frame the steps name exists in every set', () => {
-  for (const set of ['wide', 'wide4k', 'tall'])
+  for (const set of ['wide', 'tall'])
     for (let i = 0; i < seq.images; i++) assert.ok(existsSync(`public/hero/seq/${set}/${String(i).padStart(3, '0')}.webp`), `${set} ${i}`);
 });

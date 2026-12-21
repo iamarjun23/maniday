@@ -1,4 +1,4 @@
-// The home hero film (models/villa -> public/video/hero-villa*.mp4): autoplays muted, plays once and holds on the open
+// The home hero film (3d-studio/villa -> public/video/hero-villa*.mp4): autoplays muted, plays once and holds on the open
 // doors; the welcome text is cued by the video's own clock (src/data/hero-film.json), pauses off-screen, unmutes only
 // on a tap. If the video can't play (blocked autoplay, a 404, a stall), the poster stays and the welcome shows.
 

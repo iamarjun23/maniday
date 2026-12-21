@@ -54,26 +54,30 @@ Visitor ── Firebase Hosting (static HTML) ── /api/enquiry ── submitE
 
 ## Folders
 
+The repo holds three separate things. Only the first is built and deployed.
+
+**1. The website** (everything at the top level except the two folders below)
+
 | Path | What it is |
 |---|---|
 | `src/pages`, `src/components`, `src/layouts` | Pages and UI |
 | `src/styles`, `src/scripts`, `src/lib`, `src/data` | CSS, browser code, content and i18n helpers, floor-plan and hero-film data |
 | `src/admin` | The site editor |
-| `public/` | Files copied to the site as they are: optimised 3D, hero frames, images, favicon |
+| `public/` | Files copied to the site as they are: optimised 3D (`public/models`), hero frames (`public/hero`), images, favicon |
 | `content/site-content.json` | Content snapshot from the last publish |
-| `functions/` | Cloud Functions and their tests |
+| `functions/` | Cloud Functions (contact form, publish) and their tests |
 | `scripts/` | Firestore seed and export, admin grant, 3D optimiser, publish reporter |
 | `tests/` | Content, i18n and floor-plan tests |
-| `firebase.json` | Hosting config: `dist/` as the public folder, clean URLs, old WordPress URL redirects, `/api/enquiry` rewrite |
+| `docs/` | Setup guide and migration notes |
+| `firebase.json`, `*.rules` | Hosting config, security headers, Firestore and Storage access rules |
 
-## Local only (not in git)
+**2. `3d-studio/`: the 3D and film workshop** (local only, not in git)
 
-These stay on the developer's disk and are listed in `.gitignore`. The site builds without them.
+Blender and Python sources for the house, apartments and floor-plan models, the villa film pipeline (photo passes, cuts, sound, doors), raw textures, HDRs, furniture and plant scans, and renders. Nothing here is served. After re-exporting a model, `npm run assets:3d` writes the web copies into `public/models/`; the scripts write hero frames into `public/hero/`.
 
-- `models/`: Blender and Python sources for the house and floor-plan models, the villa film pipeline (ComfyUI prompts, cuts, sound, doors) and raw textures and renders. After re-exporting a model, run `npm run assets:3d` to refresh `public/models/`.
-- `archive/`: the old static site, for reference.
-- `docs/archive/`, `docs/previews/`, `docs/superpowers/`: old briefs, design previews and plans.
-- `live/`, `.claude/`: scratch and tooling config.
+**3. `archive/`: old things, kept for reference** (local only, not in git)
+
+The old static site (`static-site/`), old briefs (`docs/`), design previews (`previews/`) and an older house model (`old-house-model/`). Nothing here is built or used.
 
 ## Setting it up from scratch
 

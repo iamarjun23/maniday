@@ -3,6 +3,7 @@
 // scrolls. (The hero is a film now: src/scripts/hero-film.js.) Textures are the trimmed WebP copies made by
 // scripts/optimize-3d-assets.mjs.
 import * as THREE from 'three';
+import { pixelRatio } from './device.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const TEX = '/models/textures';
@@ -19,7 +20,7 @@ function makeHouse(canvas, frame) {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
   catch { canvas.remove(); return null; }
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(pixelRatio());
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
@@ -31,7 +32,7 @@ function makeHouse(canvas, frame) {
   const camera = new THREE.PerspectiveCamera(26, 1, 0.1, 300);
 
   const M = (color, roughness = .88, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness: 0, envMapIntensity: .35, ...extra });
-  // photo-scanned CC0 maps from Poly Haven (models/tex); tile = metres per texture repeat, see b().
+  // photo-scanned CC0 maps from Poly Haven (3d-studio/tex); tile = metres per texture repeat, see b().
   // The scans are darker and muddier than this house's palette, so each diffuse is recoloured to the old flat colour:
   // greyed by sat, then scaled so its average lands on that colour. Grain stays, palette stays.
   const tl = new THREE.TextureLoader(), aniso = renderer.capabilities.getMaxAnisotropy();

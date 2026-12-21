@@ -41,3 +41,8 @@ test('email body has a WhatsApp link with the Indian country code added to 10-di
   assert.match(subject, /Asha K \(walls\)/);
   assert.match(text, /wa\.me\/919845012345/);
 });
+
+test('line breaks in single-line fields are flattened (no header injection via the subject)', () => {
+  const { enquiry } = validateEnquiry({ ...good, name: 'Asha\r\nBcc: x@evil.com' });
+  assert.equal(enquiry.name, 'Asha Bcc: x@evil.com');
+});

@@ -8,23 +8,14 @@ functions/node_modules/
 .env.*
 !.env.example
 service-account*.json
-# raw 3D sources stay on the developer's disk; the optimised copies in public/models are committed
-models/tex/
-live/models/
-models/env/
-models/plants/
-models/furniture/
-models/tex2k/
+# 3d-studio/: Blender sources, raw textures and renders. Stays on the developer's disk; npm run assets:3d
+# writes the optimised web copies into public/models, and those are committed.
+3d-studio/
+# shortcut: new files in public/models stay untracked (the old "models/" rule did this by accident); tracked ones
+# stay committed. To ship a new optimised model, add it with: git add -f public/models/<file>
+public/models/**
 
-# film frames and previews (models/film.py)
-models/renders/film/
-models/renders/villa/
-
-# local only: not needed to build the public site (kept on disk, not in git)
+# archive/: the old static site, old docs and previews, an old house model. Kept for reference, never built.
 archive/
-docs/archive/
-docs/previews/
 docs/superpowers/
-models/
-live/
 .claude/

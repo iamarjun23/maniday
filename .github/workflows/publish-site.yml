@@ -54,7 +54,7 @@ jobs:
           CONTENT_SOURCE: firestore   # a failed read stops here; the live site is untouched
 
       - name: Deploy to Firebase Hosting
-        run: npx --yes firebase-tools@latest deploy --only hosting --project "$FIREBASE_PROJECT_ID" --non-interactive
+        run: npx --yes firebase-tools@16.0.1 deploy --only hosting --project "$FIREBASE_PROJECT_ID" --non-interactive
 
       - name: Mark the publish as live
         run: node scripts/report-publish.mjs live

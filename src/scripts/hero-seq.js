@@ -1,7 +1,8 @@
-// The home hero as a scroll film (public/hero/seq, from models/villa via the 4K preview): the hero panel stays pinned
+// The home hero as a scroll film (public/hero/seq, from 3d-studio/villa via the 4K preview): the hero panel stays pinned
 // while the visitor scrolls through its runway, and the scroll position picks the frame drawn on a canvas: the house is
 // built from bare earth, the camera walks up to the carved doors, they open, and the welcome shows on the last frames.
-// Frame sets: 'tall' for portrait screens, 'wide4k' (3840 px) only where the screen is that sharp, else 'wide' (1600 px).
+// Frame sets: 'tall' for portrait screens, else 'wide' (1600 px). Frames load as the visitor scrolls near them, so a
+// visitor who never scrolls downloads a few frames, not the whole film.
 
 /** The image for scroll progress p (0..1) through the runway. Pure, so any scroll position always shows the same frame. */
 export function frameAt(p, steps) {
@@ -14,17 +15,19 @@ export const WELCOME_AT = .97;   // the last few percent of the runway: doors op
 export function startHeroSeq(root, runway, seq, base = '/hero/seq/') {
   const cv = root.querySelector('canvas');
   const ctx = cv.getContext('2d');
-  const set = matchMedia('(orientation: portrait)').matches ? 'tall'
-    : innerWidth * devicePixelRatio >= 2400 ? 'wide4k' : 'wide';
+  const set = matchMedia('(orientation: portrait)').matches ? 'tall' : 'wide';
   let want = 0, shown = -1, ticking = false;
 
-  const imgs = Array.from({ length: seq.images }, (_, i) => {
-    const im = new Image(); im.decoding = 'async';
-    if (i) im.fetchPriority = 'low';                       // the first frame paints first, the rest stream in behind it
+  const imgs = new Array(seq.images);
+  const load = i => {
+    if (i < 0 || i >= imgs.length || imgs[i]) return;
+    const im = imgs[i] = new Image(); im.decoding = 'async';
+    if (i !== want) im.fetchPriority = 'low';              // the frame on screen first, the ones ahead behind it
     im.onload = () => { if (Math.abs(i - want) < 3) draw(); };
     im.src = `${base}${set}/${String(i).padStart(3, '0')}.webp`;
-    return im;
-  });
+  };
+  // a window of frames around the one on screen, mostly ahead: enough that normal scrolling never waits
+  const preload = () => { for (let i = want - 8; i <= want + 30; i++) load(i); };
 
   function draw() {
     const w = Math.round(cv.clientWidth * devicePixelRatio), h = Math.round(cv.clientHeight * devicePixelRatio);
@@ -46,6 +49,7 @@ export function startHeroSeq(root, runway, seq, base = '/hero/seq/') {
       const r = runway.getBoundingClientRect();
       const p = -r.top / Math.max(1, r.height - innerHeight);
       want = frameAt(p, seq.steps);
+      preload();
       const end = p >= WELCOME_AT;
       root.dataset.welcome = String(end); root.dataset.ended = String(end);
       // the page snaps to whole sections; while the film is on screen that would jump past its frames
