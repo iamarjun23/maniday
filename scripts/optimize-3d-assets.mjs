@@ -2,7 +2,7 @@
 //   3d-studio/floorplan.glb -> public/models/floorplan.glb, with its lightmaps and still as WebP
 // Run after re-exporting the model from 3d-studio/floorplan.py:  npm run assets:3d
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, statSync, existsSync, rmSync, copyFileSync } from 'node:fs';
+import { mkdirSync, statSync, existsSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 
@@ -14,7 +14,6 @@ const cli = (...args) => execFileSync(process.execPath, ['node_modules/@gltf-tra
 
 // floorplan.glb (3d-studio/floorplan.py) for the "How we work" story: WebP textures and meshopt geometry (the story scene
 // and tests/floorplan-glb.test.mjs decode meshopt), plus its three baked lightmaps and its still as WebP.
-// `npm run assets:3d -- floorplan` does only this and leaves the other models alone.
 {
   const src = join(SRC, 'floorplan.glb');
   if (!existsSync(src)) console.warn('missing', src);
@@ -40,50 +39,4 @@ const cli = (...args) => execFileSync(process.execPath, ['node_modules/@gltf-tra
     await sharp(join(SRC, 'renders', 'floorplan-still.png')).webp({ quality: 80 }).toFile(join(OUT, 'floorplan-still.webp'));
     for (const f of ['floorplan.glb', 'floorplan-light.webp', 'floorplan-light-furnished.webp', 'floorplan-light-furniture.webp', 'floorplan-still.webp']) console.log(f, kb(join(OUT, f)));
   }
-  if (process.argv[2] === 'floorplan') process.exit(0);
-}
-
-// apartments.glb (3d-studio/apartments.py); a model not exported yet is skipped
-for (const name of ['apartments']) {
-  const src = join(SRC, `${name}.glb`);
-  if (!existsSync(src)) { console.warn('missing', src); continue; }
-  const tmp = join(OUT, `${name}.tmp.glb`), tmp2 = join(OUT, `${name}.tmp2.glb`);
-  cli('resize', src, tmp, '--width', '1024', '--height', '1024');
-  cli('webp', tmp, tmp2, '--quality', '82');
-  // Draco again: it decodes back to float positions in the same space, so the door cut still lines up
-  cli('draco', tmp2, join(OUT, `${name}.glb`));
-  for (const f of [tmp, tmp2]) rmSync(f);
-  console.log(`${name}.glb`, kb(src), '->', kb(join(OUT, `${name}.glb`)));
-}
-
-// Daylight for the hero (Poly Haven CC0, 3d-studio/env): the 1k HDR lights the scene and makes reflections.
-const ENV_OUT = join(OUT, 'env');
-mkdirSync(ENV_OUT, { recursive: true });
-for (const name of ['suburban_garden']) {
-  const hdr = join(SRC, 'env', `${name}_1k.hdr`);
-  if (existsSync(hdr)) { copyFileSync(hdr, join(ENV_OUT, `${name}_1k.hdr`)); console.log(join(ENV_OUT, `${name}_1k.hdr`), kb(hdr)); }
-}
-
-// Scanned plants (Poly Haven CC0, 3d-studio/plants/<name>/<name>_1k.gltf) -> one .glb each, WebP textures, Draco geometry
-const PLANT_OUT = join(OUT, 'plants');
-mkdirSync(PLANT_OUT, { recursive: true });
-for (const name of ['shrub_04']) {
-  const src = join(SRC, 'plants', name, `${name}_1k.gltf`), tmp = join(PLANT_OUT, `${name}.tmp.glb`), to = join(PLANT_OUT, `${name}.glb`);
-  if (!existsSync(src)) { console.warn('missing', src); continue; }
-  cli('webp', src, tmp, '--quality', '82');
-  cli('draco', tmp, to);
-  rmSync(tmp);
-  console.log(to, kb(to));
-}
-
-// Scanned furniture for the living and dining room the hero ends in (Poly Haven CC0, 3d-studio/furniture/<name>/<name>_1k.gltf)
-const FURN_OUT = join(OUT, 'furniture');
-mkdirSync(FURN_OUT, { recursive: true });
-for (const name of ['sofa_02', 'mid_century_lounge_chair', 'modern_coffee_table_01', 'side_table_01', 'dining_table', 'dining_chair_02', 'modern_ceiling_lamp_01', 'potted_plant_02']) {
-  const src = join(SRC, 'furniture', name, `${name}_1k.gltf`), tmp = join(FURN_OUT, `${name}.tmp.glb`), to = join(FURN_OUT, `${name}.glb`);
-  if (!existsSync(src)) { console.warn('missing', src); continue; }
-  cli('webp', src, tmp, '--quality', '82');
-  cli('draco', tmp, to);
-  rmSync(tmp);
-  console.log(to, kb(to));
 }

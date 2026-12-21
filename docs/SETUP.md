@@ -151,7 +151,7 @@ Kannada by the developer and need a native speaker's check.
 - **New editor:** Authentication → Add user, then `npm run admin:grant -- their@email`. Remove with `--remove`.
 - **Undo a bad publish:** every publish commits `content/site-content.json`. Restore an older one with
   `git show <commit>:content/site-content.json > old.json`, then `npm run content:seed -- old.json`, then Publish.
-- **Floor plan ("How we work"):** edit `src/features/home/floorplan/floorplan.json`, run `blender -b -P 3d-studio/floorplan.py -- 3d-studio/floorplan.glb 3d-studio/_tex`, then `npm run assets:3d -- floorplan`.
+- **Floor plan ("How we work"):** edit `src/features/home/floorplan/floorplan.json`, run `blender -b -P 3d-studio/floorplan.py -- 3d-studio/floorplan.glb 3d-studio/_tex`, then `npm run assets:3d`.
 
 ## 9. Before launch: placeholders to confirm with the client
 

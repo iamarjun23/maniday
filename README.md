@@ -73,7 +73,7 @@ The repo holds three separate things. Only the first is built and deployed.
 
 **2. `3d-studio/`: the 3D and film workshop** (local only, not in git)
 
-Blender and Python sources for the house, apartments and floor-plan models, the villa film pipeline (photo passes, cuts, sound, doors), raw textures, HDRs, furniture and plant scans, and renders. Nothing here is served. After re-exporting a model, `npm run assets:3d` writes the web copies into `public/models/`; the scripts write hero frames into `public/hero/`.
+Blender and Python sources for the house, apartments and floor-plan models, the villa film pipeline (photo passes, cuts, sound, doors), raw textures, HDRs, furniture and plant scans, and renders. Nothing here is served. `optimised/` holds the compressed furniture, plants and textures the Blender scripts load. After re-exporting the floor plan, `npm run assets:3d` writes its web copies into `public/models/`; the scripts write hero frames into `public/hero/`.
 
 **3. `archive/`: old things, kept for reference** (local only, not in git)
 

@@ -1,5 +1,5 @@
 {
-  "_about": "The 3BHK in the home page's 'How we work' section. Plan metres: x to the right, z toward the front door (front wall at z = 11). Read by 3d-studio/floorplan.py and src/features/home/floorplan/floorplan-*.js. Item 'rot' (degrees, about the vertical) is which way a chair, sofa or imported model faces: 0 the front door, 180 the back wall, 90 / -90 right / left. Furniture taller than the walls is cut at wall height. Assets: a kind modelled in 3d-studio/floorplan.py, 'polyhaven:<file>' (public/models/furniture) or 'real:<file>' (3d-studio/furniture-real, CC BY 4.0 models). 'y' lifts an item off the floor.",
+  "_about": "The 3BHK in the home page's 'How we work' section. Plan metres: x to the right, z toward the front door (front wall at z = 11). Read by 3d-studio/floorplan.py and src/features/home/floorplan/floorplan-*.js. Item 'rot' (degrees, about the vertical) is which way a chair, sofa or imported model faces: 0 the front door, 180 the back wall, 90 / -90 right / left. Furniture taller than the walls is cut at wall height. Assets: a kind modelled in 3d-studio/floorplan.py, 'polyhaven:<file>' (3d-studio/optimised/furniture) or 'real:<file>' (3d-studio/furniture-real, CC BY 4.0 models). 'y' lifts an item off the floor.",
   "size": [
     11,
     11

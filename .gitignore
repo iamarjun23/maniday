@@ -1,21 +1,17 @@
+# installed and generated
 node_modules/
 dist/
 .astro/
 .firebase/
-functions/node_modules/
 *.log
+
+# secrets: never commit
 .env
 .env.*
 !.env.example
 service-account*.json
-# 3d-studio/: Blender sources, raw textures and renders. Stays on the developer's disk; npm run assets:3d
-# writes the optimised web copies into public/models, and those are committed.
-3d-studio/
-# shortcut: new files in public/models stay untracked (the old "models/" rule did this by accident); tracked ones
-# stay committed. To ship a new optimised model, add it with: git add -f public/models/<file>
-public/models/**
 
-# archive/: the old static site, old docs and previews, an old house model. Kept for reference, never built.
+# local only, not needed to build the site
+3d-studio/
 archive/
-docs/superpowers/
 .claude/
