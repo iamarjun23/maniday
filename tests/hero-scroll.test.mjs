@@ -1,8 +1,8 @@
 // The scroll film picks its frame from the scroll position alone, and every step points at a frame that exists.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
-import { frameAt } from '../src/features/home/hero-scroll.js';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
+import { frameAt, stageAt, glide } from '../src/features/home/hero-scroll.js';
 
 const seq = JSON.parse(readFileSync('src/features/home/hero-scroll.json', 'utf8'));
 
@@ -25,4 +25,34 @@ test('frames never run backwards as the visitor scrolls down', () => {
 test('every frame the steps name exists in every set', () => {
   for (const set of ['wide', 'tall'])
     for (let i = 0; i < seq.images; i++) assert.ok(existsSync(`public/hero/seq/${set}/${String(i).padStart(3, '0')}.webp`), `${set} ${i}`);
+});
+
+test('the steps use every image, in order', () => {
+  assert.deepEqual([...new Set(seq.steps)], Array.from({ length: seq.images }, (_, i) => i));
+});
+
+test('build stages start at the first image, run in order and each has a name', () => {
+  const words = readFileSync('src/shared/lib/i18n.ts', 'utf8');
+  assert.equal(seq.stages[0][1], 0);
+  seq.stages.forEach(([id, from], i) => {
+    if (i) assert.ok(from > seq.stages[i - 1][1], id);
+    assert.equal(stageAt(from, seq.stages), i);
+    assert.equal(words.split(`film${id[0].toUpperCase()}${id.slice(1)}:`).length - 1, 2, `${id} in English and Kannada`);
+  });
+  assert.equal(stageAt(seq.images - 1, seq.stages), seq.stages.length - 1);
+});
+
+test('the playhead reaches the scroll position without overshooting, at any refresh rate', () => {
+  for (const ms of [4, 8, 16, 33, 50]) {
+    let p = 0, n = 0;
+    while (p !== 1) { const q = glide(p, 1, ms); assert.ok(q > p && q <= 1); p = q; assert.ok(++n < 400); }
+    assert.ok(n * ms < 1200, `${ms} ms: ${n * ms}`);
+  }
+});
+
+test('no CSS rule sets both translate and transform: the production minifier drops translate', () => {
+  const files = readdirSync('src', { recursive: true }).filter(f => f.endsWith('.css'));
+  for (const f of files)
+    for (const [rule] of readFileSync(`src/${f}`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/\{[^{}]*\}/g))
+      assert.ok(!(/[{;]\s*translate\s*:/.test(rule) && /[{;]\s*transform\s*:/.test(rule)), `${f}: ${rule.slice(0, 90)}`);
 });

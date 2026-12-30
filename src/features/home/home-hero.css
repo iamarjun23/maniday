@@ -10,18 +10,48 @@
 /* scroll film: the section is a tall runway (six screens) and the panel stays pinned while it scrolls through */
 main>section.hero.scrub{display:block;height:calc(600*var(--vh))}
 .hero.scrub .hero-panel{position:sticky;top:var(--gut)}
+/* the first frame is also the panel's background, so the street shows before the script runs */
+.hero-film{background:#1A1612 url("/hero/seq/wide/000.webp") 50%/cover}
+@media (orientation:portrait){.hero-film{background-image:url("/hero/seq/tall/000.webp")}}
 /* the film fills the panel; a soft top scrim keeps the headline readable over a bright sky */
 .hero-film canvas,.hero-film .still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .hero-film .still{display:none}
 .hero-film[data-still="true"] canvas{display:none}
 .hero-film[data-still="true"] .still{display:block}
-.hero-film::before{content:"";position:absolute;inset:0 0 auto;height:42%;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(20,17,14,.55),transparent)}
-/* the welcome sits in the open doorway (the centre of the last frame) */
-.hero-welcome{position:absolute;z-index:2;left:50%;top:52%;width:min(92%,720px);translate:-50% -50%;text-align:center;pointer-events:none;
+.hero-film::before{content:"";position:absolute;inset:0 0 auto;height:42%;z-index:1;pointer-events:none;background:linear-gradient(to bottom,rgba(20,17,14,.55),transparent);transition:opacity .8s var(--ease)}
+/* and a bottom one carries the headline, the stage names and the button */
+.hero-film::after{content:"";position:absolute;inset:auto 0 0;height:62%;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(20,14,9,.9),rgba(20,14,9,.55) 45%,transparent);transition:opacity .8s var(--ease)}
+.hero-film[data-playing="true"]::before{opacity:0}
+.hero-film[data-playing="true"]::after{opacity:.55}
+.hero-film[data-opening="true"]::after{opacity:.25}
+
+/* opening headline: there on first paint, gives way to the stage names once the film moves */
+.hero-open,.hero-stages{position:absolute;z-index:2;left:clamp(16px,calc(5*var(--vw)),72px);bottom:calc(5*var(--vh) + 76px)}
+.hero-open{max-width:min(760px,60%);transition:opacity .5s var(--ease),transform .7s var(--ease),visibility 0s}
+.hero-open h1{margin:0;font:400 clamp(2.5rem,calc(5.4*var(--vw)),5.2rem)/1.02 var(--f-display);letter-spacing:-.025em;color:#FFF8EC;text-wrap:balance}
+.hero-open h1 em{font-style:normal;color:var(--accent-2)}
+.hero-open p{margin:18px 0 0;max-width:46ch;font-size:var(--fs-lg);line-height:1.5;color:var(--ink)}
+.hero-film[data-playing="true"]:not([data-still]) .hero-open{opacity:0;visibility:hidden;transform:translateY(-22px);transition:opacity .4s var(--ease),transform .6s var(--ease),visibility 0s .4s}
+
+/* the stage on screen, bottom left; every name shares one spot and they pass upwards */
+.hero-stages{bottom:calc(5*var(--vh));margin:0;padding:0;list-style:none;display:grid;opacity:0;transition:opacity .5s var(--ease)}
+.hero-film[data-playing="true"]:not([data-opening="true"]) .hero-stages{opacity:1}
+.hero-stages li{grid-area:1/1;font:400 clamp(1.7rem,calc(2.9*var(--vw)),2.7rem)/1.1 var(--f-display);letter-spacing:-.02em;color:#FFF8EC;opacity:0;transform:translateY(60%);transition:opacity .45s var(--ease),transform .6s var(--ease)}
+.hero-stages li.on{opacity:1;transform:none}
+.hero-stages li.past{transform:translateY(-60%)}
+.hero-progress{position:absolute;z-index:2;left:0;right:0;bottom:0;height:3px;background:var(--accent);transform:scaleX(var(--film,0));transform-origin:0 50%}
+.hero .hero-film[data-playing="true"]:not([data-still]) .scroll{visibility:hidden}
+.hero-film[data-still="true"] :is(.hero-stages,.hero-progress,.hero-welcome){display:none}
+
+/* The welcome sits in the open doorway (the centre of the last frame). Centred with margins on purpose: the production
+   CSS minifier drops `translate` when the same rule also sets `transform`. */
+.hero-welcome{position:absolute;z-index:2;inset:0;margin:auto;width:min(92%,900px);height:fit-content;text-align:center;pointer-events:none;
   opacity:0;transform:translateY(14px) scale(.98);transition:opacity 1.4s var(--ease),transform 1.6s var(--ease);text-shadow:0 2px 24px rgba(20,12,4,.55)}
+/* a soft pool of shade behind the words, so the room around them keeps its light */
+.hero-welcome::before{content:"";position:absolute;inset:-70% -12%;z-index:-1;background:radial-gradient(closest-side,rgba(24,14,6,.72),rgba(24,14,6,.4) 55%,transparent)}
 .hero-film[data-welcome="true"] .hero-welcome{opacity:1;transform:none}
-.hero-welcome .w-title{margin:0;font:500 clamp(2.1rem,calc(5*var(--vw)),4.6rem)/1.02 var(--f);letter-spacing:-.035em;color:#FFF8EC}
-.hero-welcome .w-title em{font-style:italic;font-weight:300;color:var(--accent-2)}
+.hero-welcome .w-title{margin:0;font:400 clamp(2.3rem,calc(5.4*var(--vw)),5.2rem)/1.05 var(--f-display);letter-spacing:-.025em;color:#FFF8EC}
+.hero-welcome .w-title em{font-style:normal;color:var(--accent-2)}
 .hero-welcome .w-line{margin:14px 0 0;font-size:clamp(.95rem,calc(1.3*var(--vw)),1.15rem);letter-spacing:.02em;color:#F4EFE6}
 /* sound and replay: small, top right, out of the headline's way */
 .hero-ctrl{position:absolute;z-index:3;right:clamp(16px,calc(5*var(--vw)),72px);top:calc(84px + calc(2*var(--vh)));display:flex;gap:8px}
@@ -48,6 +78,9 @@ main>section.hero.scrub{display:block;height:calc(600*var(--vh))}
 @media (max-width:860px){
   .hero .scroll{display:none}
   .hero .go{left:16px;right:16px;bottom:16px}
+  .hero-open{right:16px;max-width:none;bottom:112px}
+  .hero-open p{margin-top:12px;font-size:1rem}
+  .hero-stages{bottom:104px}
   .hero-ctrl{top:auto;right:16px;bottom:88px}   /* above the button, clear of the headline */
   .hero .go span{flex:1}
 }

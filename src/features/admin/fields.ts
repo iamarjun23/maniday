@@ -24,6 +24,7 @@ const LABELS: Record<string, string> = {
   coursesValue: 'Courses line ({count} becomes the number of courses)', word: 'Big outlined word behind the heading',
   sceneDescription: 'Description of the scene (for screen readers)',
   lookLabel: '"Look around" button', closeLabel: 'Close button (walk mode)', walkHelp: 'Help line in the walk mode', modelCredit: 'Credit line for the 3D furniture models', missedCalls: 'Missed calls (left phone)',
+  openTitle: 'Opening headline', openLine: 'Line under the opening headline',
   welcomeTitle: 'Welcome title (shown as the doors open)', welcomeLine: 'Line under the welcome', soundOn: 'Sound button: turn on', soundOff: 'Sound button: turn off', replay: 'Replay button',
   messages: 'Messages (right phone)', serviceOptions: 'Options in "I need help with"', value: 'Value (do not change for existing options)',
   enabled: 'Show it', announcement: 'Announcement bar (top of every page)', languages: 'Languages',

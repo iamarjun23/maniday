@@ -1,27 +1,37 @@
 ---
 // Home hero: the headline is real HTML and visible on first paint. Behind it runs the villa film as a scroll film
-// (public/hero/seq): the panel stays pinned while the visitor scrolls, the house is built from bare earth, the camera
-// walks up to the carved doors, they open and the welcome appears. src/features/home/hero-scroll.js runs it; with reduced
+// (public/hero/seq): the panel stays pinned while the visitor scrolls, the headline gives way to the name of each build
+// stage, the camera walks up to the carved doors, they open and the welcome appears. src/features/home/hero-scroll.js runs it; with reduced
 // motion or data saver it is the final still.
 import type { PageDoc } from '../../shared/lib/types';
-import { accent, tr, href, type Locale } from '../../shared/lib/i18n';
+import seq from './hero-scroll.json';
+import { accent, tr, ui, href, type Locale, type UiKey } from '../../shared/lib/i18n';
 
 interface Props { hero: PageDoc['hero']; locale: Locale }
 const { hero, locale } = Astro.props;
+const t = ui(locale);
+const stageName = (id: string) => t(`film${id[0].toUpperCase()}${id.slice(1)}` as UiKey);
 ---
 <section class="hero scrub">
-  <div class="hero-panel built open hero-film" data-welcome="false">
+  <div class="hero-panel built open hero-film" data-welcome="false" data-playing="false">
     <canvas role="img" aria-label={tr(hero.sceneDescription, locale)}></canvas>
     <picture class="still" aria-hidden="true">
       <source media="(orientation: portrait)" srcset="/hero/end-tall.webp" />
       <img src="/hero/end.webp" srcset="/hero/end.webp 1600w, /hero/end-4k.webp 3840w" sizes="100vw" alt="" loading="lazy" decoding="async" />
     </picture>
 
-    <div class="hero-welcome" aria-live="polite">
-      <h1 class="w-title" set:html={accent(tr(hero.welcomeTitle, locale))} />
+    <div class="hero-open">
+      <h1 set:html={accent(tr(hero.openTitle, locale) || t('filmTitle'))} />
+      <p>{tr(hero.openLine, locale) || t('filmLine')}</p>
+    </div>
+    <ol class="hero-stages" aria-hidden="true">{seq.stages.map(([id]) => <li>{stageName(String(id))}</li>)}</ol>
+    <i class="hero-progress" aria-hidden="true"></i>
+
+    <div class="hero-welcome">
+      <p class="w-title" set:html={accent(tr(hero.welcomeTitle, locale))} />
       <p class="w-line">{tr(hero.welcomeLine, locale)}</p>
     </div>
-    <noscript><style>.hero.scrub{height:auto}.hero-film canvas{display:none}.hero-film .still{display:block}.hero-welcome{opacity:1;transform:none}</style></noscript>
+    <noscript><style>.hero.scrub{height:auto}.hero-film canvas{display:none}.hero-film .still{display:block}.hero-stages,.hero-progress,.hero-welcome{display:none}</style></noscript>
 
     <a class="scroll" href="#story" data-at="open"><i aria-hidden="true"></i>{tr(hero.scrollLabel, locale)}</a>
     <a class="go" href={href(hero.ctaHref, locale)} data-at="open"><span><small>{tr(hero.ctaKicker, locale)}</small>{tr(hero.ctaLabel, locale)}</span><b aria-hidden="true">→</b></a>
@@ -36,7 +46,7 @@ const { hero, locale } = Astro.props;
   if (runway && root) {
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     if (saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      root.dataset.welcome = 'true'; root.dataset.still = 'true'; runway.classList.remove('scrub');
+      root.dataset.still = 'true'; runway.classList.remove('scrub');
     } else startHeroScroll(root, runway, seq);
   }
 </script>

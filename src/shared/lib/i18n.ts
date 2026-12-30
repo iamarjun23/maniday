@@ -64,6 +64,10 @@ const UI = {
     stepOf: 'Step of', next: 'Next', scroll: 'Scroll', notFoundTitle: 'Page not found', notFoundText: "We couldn't find that page. It may have moved when the site was rebuilt.",
     notFoundHome: 'Go to the home page', modelSwitch: 'Show model', modelHouse: 'House', modelApartments: 'Apartments',
     prevPerson: 'Previous person', nextPerson: 'Next person',
+    // home hero: used until the headline is saved in the admin, and the build stages named while the film scrolls
+    filmTitle: 'From bare plot to front door', filmLine: 'Design, approvals, loans and construction across Karnataka, handled by one team.',
+    filmPlot: 'Bare plot', filmFoundation: 'Foundation', filmFrame: 'Concrete frame', filmWalls: 'Brick walls',
+    filmPlaster: 'Plaster', filmFinishing: 'Finishing', filmHome: 'Finished home', filmDoor: 'Front door',
     // title-block labels on the cards (services, projects, academy, contact)
     tbFor: "Who it's for", tbScope: 'Scope of work', tbSite: 'Site', tbWork: 'Work', tbStatus: 'Status', tbComplete: 'Complete',
     tbLevel: 'Level', tbTaughtBy: 'Taught by', tbFee: 'Fee', tbTeaches: 'Teaches', tbWrite: 'Write', tbMap: 'Map', tbLength: 'Length',
@@ -75,6 +79,9 @@ const UI = {
     stepOf: 'ಹಂತ', next: 'ಮುಂದೆ', scroll: 'ಸ್ಕ್ರಾಲ್ ಮಾಡಿ', notFoundTitle: 'ಪುಟ ಸಿಗಲಿಲ್ಲ', notFoundText: 'ಆ ಪುಟ ಸಿಗಲಿಲ್ಲ.',
     notFoundHome: 'ಮುಖಪುಟಕ್ಕೆ ಹೋಗಿ', modelSwitch: 'ಮಾದರಿ ತೋರಿಸಿ', modelHouse: 'ಮನೆ', modelApartments: 'ಅಪಾರ್ಟ್‌ಮೆಂಟ್',
     prevPerson: 'ಹಿಂದಿನ ವ್ಯಕ್ತಿ', nextPerson: 'ಮುಂದಿನ ವ್ಯಕ್ತಿ',
+    filmTitle: 'ಖಾಲಿ ನಿವೇಶನದಿಂದ ಮನೆ ಬಾಗಿಲವರೆಗೆ', filmLine: 'ವಿನ್ಯಾಸ, ಅನುಮೋದನೆ, ಸಾಲ ಮತ್ತು ನಿರ್ಮಾಣ. ಕರ್ನಾಟಕದಾದ್ಯಂತ, ಒಂದೇ ತಂಡದಿಂದ.',
+    filmPlot: 'ಖಾಲಿ ನಿವೇಶನ', filmFoundation: 'ಅಡಿಪಾಯ', filmFrame: 'ಕಾಂಕ್ರೀಟ್ ಚೌಕಟ್ಟು', filmWalls: 'ಇಟ್ಟಿಗೆ ಗೋಡೆಗಳು',
+    filmPlaster: 'ಪ್ಲಾಸ್ಟರ್', filmFinishing: 'ಅಂತಿಮ ಕೆಲಸ', filmHome: 'ಸಿದ್ಧವಾದ ಮನೆ', filmDoor: 'ಮುಂಬಾಗಿಲು',
     tbFor: 'ಯಾರಿಗಾಗಿ', tbScope: 'ಕೆಲಸದ ವ್ಯಾಪ್ತಿ', tbSite: 'ಸ್ಥಳ', tbWork: 'ಕೆಲಸ', tbStatus: 'ಸ್ಥಿತಿ', tbComplete: 'ಪೂರ್ಣಗೊಂಡಿದೆ',
     tbLevel: 'ಮಟ್ಟ', tbTaughtBy: 'ಕಲಿಸುವವರು', tbFee: 'ಶುಲ್ಕ', tbTeaches: 'ಕಲಿಸುವ ಕೋರ್ಸ್', tbWrite: 'ಬರೆಯಿರಿ', tbMap: 'ನಕ್ಷೆ', tbLength: 'ಅವಧಿ',
   },

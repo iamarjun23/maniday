@@ -1,6 +1,7 @@
 // The home hero as a scroll film (public/hero/seq, from 3d-studio/villa via the 4K preview): the hero panel stays pinned
 // while the visitor scrolls through its runway, and the scroll position picks the frame drawn on a canvas: the house is
-// built from bare earth, the camera walks up to the carved doors, they open, and the welcome shows on the last frames.
+// built from bare earth stage by stage, the camera walks up to the carved doors, they open, and the welcome shows on the
+// last frames.
 // Frame sets: 'tall' for portrait screens, else 'wide' (1600 px). Frames load as the visitor scrolls near them, so a
 // visitor who never scrolls downloads a few frames, not the whole film.
 
@@ -10,13 +11,28 @@ export function frameAt(p, steps) {
   return steps[Math.round(q * (steps.length - 1))];
 }
 
-export const WELCOME_AT = .97;   // the last few percent of the runway: doors open, welcome on
+/** Which build stage image i belongs to: the last one that has started. stages is [[id, first image], …]. */
+export function stageAt(i, stages) {
+  let s = 0;
+  while (s + 1 < stages.length && i >= stages[s + 1][1]) s++;
+  return s;
+}
+
+/** The playhead's next position: it closes most of the gap to the scroll position every 1/60 s, at any refresh rate. */
+export function glide(pos, target, ms) {
+  const next = pos + (target - pos) * (1 - Math.exp(-ms / 95));
+  return Math.abs(target - next) < .0004 ? target : next;
+}
+
+export const PLAYING_AT = .012;  // the headline steps aside as soon as the film moves
+export const WELCOME_AT = .955;  // the last few percent of the runway: doors open, welcome on
 
 export function startHeroScroll(root, runway, seq, base = '/hero/seq/') {
   const cv = root.querySelector('canvas');
   const ctx = cv.getContext('2d');
   const set = matchMedia('(orientation: portrait)').matches ? 'tall' : 'wide';
-  let want = 0, shown = -1, ticking = false;
+  const names = [...root.querySelectorAll('.hero-stages li')];
+  let want = 0, shown = -1, stage = -1, pos = 0, target = 0, last = 0, raf = 0;
 
   const imgs = new Array(seq.images);
   const load = i => {
@@ -42,22 +58,35 @@ export function startHeroScroll(root, runway, seq, base = '/hero/seq/') {
     ctx.drawImage(im, (w - dw) / 2, (h - dh) / 2, dw, dh); shown = i;
   }
 
+  function show(p) {
+    want = frameAt(p, seq.steps);
+    preload();
+    const now = stageAt(want, seq.stages);
+    if (now !== stage) { stage = now; names.forEach((n, i) => { n.classList.toggle('on', i === now); n.classList.toggle('past', i < now); }); }
+    const end = p >= WELCOME_AT;
+    root.dataset.playing = String(p > PLAYING_AT);
+    root.dataset.opening = String(want >= seq.opens);        // the doors part: the stage names have done their job
+    root.dataset.welcome = String(end); root.dataset.ended = String(end);
+    root.style.setProperty('--film', p.toFixed(4));
+    draw();
+  }
+
+  // The film glides to the scroll position, so a mouse wheel's jumps read as one steady camera move.
+  function tick(now) {
+    pos = glide(pos, target, Math.min(50, now - last)); last = now;
+    show(pos);
+    raf = pos === target ? 0 : requestAnimationFrame(tick);
+  }
+
   function onScroll() {
-    if (ticking) return; ticking = true;
-    requestAnimationFrame(() => {
-      ticking = false;
-      const r = runway.getBoundingClientRect();
-      const p = -r.top / Math.max(1, r.height - innerHeight);
-      want = frameAt(p, seq.steps);
-      preload();
-      const end = p >= WELCOME_AT;
-      root.dataset.welcome = String(end); root.dataset.ended = String(end);
-      // the page snaps to whole sections; while the film is on screen that would jump past its frames
-      document.documentElement.style.scrollSnapType = r.bottom > innerHeight * .5 ? 'none' : '';
-      draw();
-    });
+    const r = runway.getBoundingClientRect();
+    target = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)));
+    // the page snaps to whole sections; while the film is on screen that would jump past its frames
+    document.documentElement.style.scrollSnapType = r.bottom > innerHeight * .5 ? 'none' : '';
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
   }
   addEventListener('scroll', onScroll, { passive: true });
   addEventListener('resize', () => { shown = -1; onScroll(); });
   onScroll();
+  pos = target; show(pos);                                 // a reload halfway down starts there, not at the bare plot
 }

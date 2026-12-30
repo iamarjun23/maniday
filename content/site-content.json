@@ -63,6 +63,8 @@
         "shareDescription": { "en": "Seven building services from one team in Karnataka, and an academy for engineers and homeowners." }
       },
       "hero": {
+        "openTitle": { "en": "From bare plot to front door" },
+        "openLine": { "en": "Design, approvals, loans and construction across Karnataka, handled by one team." },
         "scrollLabel": { "en": "Scroll to see how we build" },
         "ctaKicker": { "en": "Start here" },
         "ctaLabel": { "en": "Book a site visit" },

@@ -28,7 +28,7 @@ const stamp = tr(steps.find(s => s.decoration === 'stamp')?.decorationLabel, loc
         <img class="story-still" src="/models/floorplan-still.webp" alt={tr(b.sceneDescription, locale)} width="1600" height="1000" loading="lazy" decoding="async" />
         <canvas id="build" role="img" aria-label={tr(b.sceneDescription, locale)} data-stamp={stamp} data-close={tr(b.closeLabel, locale)} data-help={tr(b.walkHelp, locale)}></canvas>
         <button class="story-look btn btn-or" type="button" hidden>{tr(b.lookLabel, locale)}</button>
-        <p class="story-now" aria-hidden="true"><span class="story-num" id="storyNum">01</span><span><small>{t('stepOf')} {total}</small><b id="storyLabel">{tr(steps[0]?.title, locale)}</b></span></p>
+        <p class="story-now glass" aria-hidden="true"><span class="story-num" id="storyNum">01</span><span><small>{t('stepOf')} {total}</small><b id="storyLabel">{tr(steps[0]?.title, locale)}</b></span></p>
         <ol class="story-rail glass" aria-hidden="true">{steps.map(s => <li>{tr(s.railLabel, locale)}</li>)}</ol>
       </div>
     </div>
