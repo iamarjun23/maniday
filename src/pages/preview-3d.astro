@@ -1,0 +1,69 @@
+---
+// Preview of the home page with the real-time 3D hero in place of the film. Not linked and not in the sitemap.
+// Otherwise the same as [...locale]/index.astro: the why one team, the build story, services, featured projects, academy teaser and closing call to action.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero3D from '../features/home/villa3d/Hero3D.astro';
+import PhonePair from '../features/home/PhonePair.astro';
+import BuildStory from '../features/home/BuildStory.astro';
+import ServicesBento from '../features/home/ServicesBento.astro';
+import AcademyTeaser from '../features/home/AcademyTeaser.astro';
+import SectionHead from '../shared/components/SectionHead.astro';
+import ProjectCard from '../features/projects/ProjectCard.astro';
+import CtaBand from '../shared/components/CtaBand.astro';
+import { getContent, shown } from '../shared/lib/content';
+import type { Locale } from '../shared/lib/i18n';
+
+const locale: Locale = 'en';
+const content = await getContent();
+const site = content.settings.site;
+const page = content.pages.home;
+const academy = content.pages.academy;
+const featured = shown(content.projects).filter(p => p.home.featured).sort((a, b) => a.home.order - b.home.order);
+---
+<BaseLayout content={content} locale={locale} seo={page.seo} path="/">
+  <Hero3D hero={page.hero} locale={locale} />
+  <PhonePair block={page.whyOneTeam} site={site} locale={locale} />
+  <BuildStory block={page.story} steps={shown(content.process)} locale={locale} />
+  <ServicesBento block={page.services} services={shown(content.services)} locale={locale} />
+
+  <section class="sec tight">
+    <div class="wrap">
+      <SectionHead locale={locale} eyebrow={page.projects.eyebrow} heading={page.projects.heading} intro={page.projects.intro} link={{ label: page.projects.linkLabel, href: '/projects' }} />
+      <div class="gallery" data-stagger="tile">
+        {featured.map(p => <ProjectCard project={p} tags={content.pages.projects.tags} locale={locale} layout={p.home.layout} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      {page.academy.visible !== false && <AcademyTeaser block={page.academy} flagship={academy.flagship} courseCount={shown(content.courses).length} locale={locale} />}
+      <CtaBand locale={locale} cta={page.cta} phone={site.phone} phoneDisplay={site.phoneDisplay} />
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initBuildStory } from '../features/home/build-story.js';
+
+  const story = initBuildStory();
+
+  // The 3D build-story scene is heavy (Three.js), so it loads only when the story is near,
+  // and not at all when the visitor asked for less data, less motion, or is on a low-memory device.
+  const nav = navigator as Navigator & { connection?: { saveData?: boolean }; deviceMemory?: number };
+  const capable = !nav.connection?.saveData
+    && (nav.deviceMemory ?? 8) >= 4
+    && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // The floor plan (src/features/home/floorplan/floorplan-scene.js, about 4 MB with its lightmaps) loads when the story is about one
+  // screen away; until then, and if it can't load, the frame shows its still image.
+  const canvas = document.getElementById('build'), grid = document.getElementById('storyGrid');
+  if (capable && canvas instanceof HTMLCanvasElement && grid) {
+    const io = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      import('../features/home/floorplan/floorplan-scene.js').then(m => story.attachScene(m.makeFloorplanScene(canvas)));
+    }, { rootMargin: '100% 0px' });
+    io.observe(grid);
+  }
+</script>

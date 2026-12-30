@@ -1,0 +1,52 @@
+---
+// The home hero as a real-time 3D scene (scene.js): the villa is built on its plot as the visitor scrolls, then the camera
+// walks to the carved doors and they open. Same words, stages and layout as the film hero (HomeHero.astro).
+// With reduced motion, data saver or no WebGL it shows the final still.
+import type { PageDoc } from '../../../shared/lib/types';
+import { accent, tr, ui, href, type Locale, type UiKey } from '../../../shared/lib/i18n';
+import { STAGES } from './stages.js';
+
+interface Props { hero: PageDoc['hero']; locale: Locale }
+const { hero, locale } = Astro.props;
+const t = ui(locale);
+const stageName = (id: string) => t(`film${id[0].toUpperCase()}${id.slice(1)}` as UiKey);
+---
+<section class="hero scrub hero-3d">
+  <div class="hero-panel built open hero-film" data-welcome="false" data-playing="false" data-ready="false">
+    <canvas role="img" aria-label={tr(hero.sceneDescription, locale)}></canvas>
+    <picture class="still" aria-hidden="true">
+      <source media="(orientation: portrait)" srcset="/hero/end-tall.webp" />
+      <img src="/hero/end.webp" alt="" loading="lazy" decoding="async" />
+    </picture>
+    <div class="hero-open">
+      <h1 set:html={accent(tr(hero.openTitle, locale) || t('filmTitle'))} />
+      <p>{tr(hero.openLine, locale) || t('filmLine')}</p>
+    </div>
+    <ol class="hero-stages" aria-hidden="true">{STAGES.map(([id]) => <li>{stageName(String(id))}</li>)}</ol>
+    <i class="hero-progress" aria-hidden="true"></i>
+    <div class="hero-welcome">
+      <p class="w-title" set:html={accent(tr(hero.welcomeTitle, locale))} />
+      <p class="w-line">{tr(hero.welcomeLine, locale)}</p>
+    </div>
+    <a class="scroll" href="#story" data-at="open"><i aria-hidden="true"></i>{tr(hero.scrollLabel, locale)}</a>
+    <a class="go" href={href(hero.ctaHref, locale)} data-at="open"><span><small>{tr(hero.ctaKicker, locale)}</small>{tr(hero.ctaLabel, locale)}</span><b aria-hidden="true">→</b></a>
+  </div>
+</section>
+
+<style is:global>
+  /* the first photograph stays up until the scene is drawn, then the scene fades in over it */
+  .hero-3d .hero-film canvas{opacity:0;transition:opacity .9s var(--ease)}
+  .hero-3d .hero-film[data-ready="true"] canvas{opacity:1}
+  .hero-3d .hero-film[data-ready="false"] .hero-progress{transform:scaleX(var(--load,0));opacity:.6}
+</style>
+
+<script>
+  import { startVilla } from './player.js';
+  const runway = document.querySelector<HTMLElement>('.hero-3d'), root = runway?.querySelector<HTMLElement>('.hero-film');
+  if (runway && root) {
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    const still = () => { root.dataset.still = 'true'; runway.classList.remove('scrub'); };
+    if (saveData || matchMedia('(prefers-reduced-motion: reduce)').matches) still();
+    else startVilla(root, runway).catch(e => { console.warn('3D hero:', e); still(); });
+  }
+</script>

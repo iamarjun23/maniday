@@ -56,3 +56,15 @@ test('no CSS rule sets both translate and transform: the production minifier dro
     for (const [rule] of readFileSync(`src/${f}`, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/\{[^{}]*\}/g))
       assert.ok(!(/[{;]\s*translate\s*:/.test(rule) && /[{;]\s*transform\s*:/.test(rule)), `${f}: ${rule.slice(0, 90)}`);
 });
+
+test('the 3D hero: stages run in order, are named, and the model file matches its index', async () => {
+  const { STAGES, DOORS_AT, WELCOME_AT } = await import('../src/features/home/villa3d/stages.js');
+  const words = readFileSync('src/shared/lib/i18n.ts', 'utf8');
+  STAGES.forEach(([id, from], i) => {
+    assert.ok(i === 0 ? from === 0 : from > STAGES[i - 1][1], id);
+    assert.ok(words.includes(`film${id[0].toUpperCase()}${id.slice(1)}:`), id);
+  });
+  assert.ok(STAGES.at(-1)[1] < DOORS_AT && DOORS_AT < WELCOME_AT);
+  const groups = JSON.parse(readFileSync('src/features/home/villa3d/villa.json', 'utf8')), size = readFileSync('public/villa3d/villa.bin').length;
+  assert.equal(Math.max(...groups.map(g => g.q + g.n * 4)), size);
+});

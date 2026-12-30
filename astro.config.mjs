@@ -17,7 +17,7 @@ export default defineConfig({
     ],
   },
   integrations: [
-    sitemap({ filter: page => !page.includes('/admin') && !page.includes('/404') }),
+    sitemap({ filter: page => !page.includes('/admin') && !page.includes('/404') && !page.includes('/preview-3d') }),
   ],
   vite: {
     build: { assetsInlineLimit: 0 },
